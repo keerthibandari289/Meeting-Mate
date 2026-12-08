@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" fill="none">
+  <defs>
+    <radialGradient id="heroOrb1" cx="0.28" cy="0.32" r="0.65">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#0B1126" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="heroOrb2" cx="0.78" cy="0.68" r="0.6">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0B1126" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="cardGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E293B" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.92" />
+    </linearGradient>
+    <linearGradient id="waveStroke" x1="40" y1="165" x2="480" y2="165" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="48%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#F43F5E" />
+    </linearGradient>
+    <linearGradient id="pillCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+  </defs>
+
+  <rect width="520" height="340" rx="24" fill="#080E23" />
+  <rect width="520" height="340" rx="24" fill="url(#heroOrb1)" />
+  <rect width="520" height="340" rx="24" fill="url(#heroOrb2)" />
+  <rect x="0.5" y="0.5" width="519" height="339" rx="23.5" stroke="#FFFFFF" stroke-opacity="0.1" />
+
+  <!-- Subtle grid lines -->
+  <g stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1">
+    <line x1="40" y1="70" x2="480" y2="70" />
+    <line x1="40" y1="140" x2="480" y2="140" />
+    <line x1="40" y1="210" x2="480" y2="210" />
+    <line x1="40" y1="280" x2="480" y2="280" />
+    <line x1="130" y1="24" x2="130" y2="316" />
+    <line x1="260" y1="24" x2="260" y2="316" />
+    <line x1="390" y1="24" x2="390" y2="316" />
+  </g>
+
+  <!-- Central AI Voice Waveform -->
+  <path
+    d="M36 168 C78 168, 92 128, 120 128 C148 128, 156 212, 184 212 C212 212, 224 88, 258 88 C292 88, 304 236, 336 236 C368 236, 382 118, 412 118 C442 118, 452 168, 484 168"
+    stroke="url(#waveStroke)"
+    stroke-width="3.5"
+    stroke-linecap="round"
+    opacity="0.9"
+  />
+  <path
+    d="M36 168 C82 168, 96 146, 126 146 C154 146, 166 194, 198 194 C230 194, 240 122, 272 122 C304 122, 314 206, 348 206 C380 206, 394 142, 424 142 C452 142, 460 168, 484 168"
+    stroke="#38BDF8"
+    stroke-opacity="0.35"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+
+  <!-- Top-left Live Transcript Card -->
+  <g transform="translate(28, 28)">
+    <rect width="204" height="96" rx="14" fill="url(#cardGlass)" stroke="#FFFFFF" stroke-opacity="0.14" />
+    <circle cx="20" cy="22" r="5" fill="#F43F5E" />
+    <rect x="34" y="17" width="84" height="10" rx="5" fill="#E2E8F0" fill-opacity="0.85" />
+    <rect x="16" y="42" width="166" height="8" rx="4" fill="#94A3B8" fill-opacity="0.45" />
+    <rect x="16" y="58" width="142" height="8" rx="4" fill="#94A3B8" fill-opacity="0.35" />
+    <rect x="16" y="74" width="96" height="8" rx="4" fill="#38BDF8" fill-opacity="0.55" />
+  </g>
+
+  <!-- Center AI Core Node -->
+  <g transform="translate(222, 126)">
+    <circle cx="38" cy="38" r="36" fill="#0B132D" stroke="url(#pillCyan)" stroke-width="2" />
+    <circle cx="38" cy="38" r="28" fill="url(#pillCyan)" fill-opacity="0.18" />
+    <rect x="20" y="30" width="4.5" height="16" rx="2.25" fill="#A5B4FC" />
+    <rect x="28" y="22" width="4.5" height="32" rx="2.25" fill="#60A5FA" />
+    <rect x="36" y="16" width="4.5" height="44" rx="2.25" fill="#38BDF8" />
+    <rect x="44" y="24" width="4.5" height="28" rx="2.25" fill="#22D3EE" />
+    <rect x="52" y="31" width="4.5" height="14" rx="2.25" fill="#FB7185" />
+  </g>
+
+  <!-- Top-right Multilingual Pill Card -->
+  <g transform="translate(296, 36)">
+    <rect width="194" height="82" rx="14" fill="url(#cardGlass)" stroke="#FFFFFF" stroke-opacity="0.14" />
+    <rect x="16" y="16" width="64" height="20" rx="10" fill="#6366F1" fill-opacity="0.3" stroke="#818CF8" stroke-opacity="0.5" />
+    <rect x="88" y="16" width="54" height="20" rx="10" fill="#06B6D4" fill-opacity="0.25" stroke="#22D3EE" stroke-opacity="0.45" />
+    <rect x="150" y="16" width="28" height="20" rx="10" fill="#F43F5E" fill-opacity="0.25" stroke="#FB7185" stroke-opacity="0.45" />
+    <rect x="16" y="48" width="154" height="8" rx="4" fill="#CBD5E1" fill-opacity="0.55" />
+    <rect x="16" y="62" width="112" height="7" rx="3.5" fill="#94A3B8" fill-opacity="0.35" />
+  </g>
+
+  <!-- Bottom Action & Summary Cards -->
+  <g transform="translate(36, 224)">
+    <rect width="214" height="88" rx="14" fill="url(#cardGlass)" stroke="#FFFFFF" stroke-opacity="0.14" />
+    <rect x="16" y="18" width="18" height="18" rx="6" fill="#10B981" fill-opacity="0.25" stroke="#34D399" />
+    <path d="M21 27l3.2 3.2L30 24" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="44" y="21" width="118" height="10" rx="5" fill="#E2E8F0" fill-opacity="0.82" />
+    <rect x="16" y="48" width="18" height="18" rx="6" fill="#6366F1" fill-opacity="0.28" stroke="#818CF8" />
+    <rect x="44" y="51" width="144" height="10" rx="5" fill="#94A3B8" fill-opacity="0.5" />
+  </g>
+
+  <g transform="translate(278, 224)">
+    <rect width="206" height="88" rx="14" fill="url(#cardGlass)" stroke="#FFFFFF" stroke-opacity="0.14" />
+    <rect x="16" y="18" width="94" height="10" rx="5" fill="#38BDF8" fill-opacity="0.8" />
+    <rect x="16" y="38" width="170" height="8" rx="4" fill="#94A3B8" fill-opacity="0.42" />
+    <rect x="16" y="54" width="136" height="8" rx="4" fill="#94A3B8" fill-opacity="0.32" />
+    <rect x="148" y="64" width="42" height="12" rx="6" fill="url(#pillCyan)" />
+  </g>
+</svg>

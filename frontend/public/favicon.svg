@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="mmFavGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="52%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <linearGradient id="mmFavWave" x1="16" y1="32" x2="48" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#BAE6FD" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#070B1E" />
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#mmFavGrad)" />
+  <path d="M16 32h4l3-9 5 18 4-24 5 28 4-16 3 3h4" stroke="url(#mmFavWave)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

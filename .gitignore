@@ -1,0 +1,59 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Audio and uploaded files
+*.mp3
+*.wav
+*.webm
+*.m4a
+*.flac
+*.ogg
+backend/uploads/
+backend/temp/
+backend/cache/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+# Backend environment files
+backend/.env
+frontend/.env
+backend/data/
+backend/uploads/
+backend/temp/
+backend/cache/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Audio files
+*.mp3
+*.wav
+*.webm
