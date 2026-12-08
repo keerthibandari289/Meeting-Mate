@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 import os
 import struct
+from urllib.parse import urlparse
 import wave
 
 from fastapi import (
@@ -216,11 +217,39 @@ DEFAULT_CORS_ORIGINS = [
 ]
 
 
+def _normalize_origin(value: str) -> str:
+    cleaned = (value or "").strip()
+    if not cleaned:
+        return ""
+    if cleaned == "*":
+        return "*"
+    parsed = urlparse(cleaned)
+    if parsed.scheme and parsed.netloc:
+        return f"{parsed.scheme}://{parsed.netloc}"
+    return cleaned.rstrip("/")
+
+
 def _get_cors_origins():
     raw = os.getenv("CORS_ORIGINS", "")
     if not raw.strip():
-        return DEFAULT_CORS_ORIGINS
-    return [origin.strip() for origin in raw.split(",") if origin.strip()]
+        origins = list(DEFAULT_CORS_ORIGINS)
+    else:
+        origins = []
+        for origin in raw.split(","):
+            normalized = _normalize_origin(origin)
+            if normalized and normalized not in origins:
+                origins.append(normalized)
+
+    frontend_public_url = _normalize_origin(os.getenv("FRONTEND_PUBLIC_URL", ""))
+    if "*" not in origins and frontend_public_url and frontend_public_url not in origins:
+        origins.append(frontend_public_url)
+
+    return origins
+
+
+def _get_cors_origin_regex():
+    raw = os.getenv("CORS_ORIGIN_REGEX", "").strip()
+    return raw or None
 
 
 def _env_int(name, default):
@@ -369,6 +398,7 @@ def create_app(
     api.add_middleware(
         CORSMiddleware,
         allow_origins=_get_cors_origins(),
+        allow_origin_regex=_get_cors_origin_regex(),
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["*"],

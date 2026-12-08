@@ -57,5 +57,6 @@ backend/cache/
 *.mp3
 *.wav
 *.webm
+
 # Meeting Mate persistent data
 backend/data/
