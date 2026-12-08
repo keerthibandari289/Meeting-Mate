@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Calendar as CalendarIcon, X } from 'lucide-react'
 import { useTranslation } from '../../hooks/useTranslation'
 import { Button } from '../common/Button'
@@ -74,6 +75,32 @@ export function CalendarEventModal({
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [open, submitting, onClose])
 
+  useEffect(() => {
+    if (!open || typeof document === 'undefined') return undefined
+
+    const htmlEl = document.documentElement
+    const bodyEl = document.body
+    const mainScrollEl = document.querySelector('[data-app-scroll-container="true"]')
+
+    const prevHtmlOverflow = htmlEl.style.overflow
+    const prevBodyOverflow = bodyEl.style.overflow
+    const prevMainOverflow = mainScrollEl ? mainScrollEl.style.overflow : ''
+
+    htmlEl.style.overflow = 'hidden'
+    bodyEl.style.overflow = 'hidden'
+    if (mainScrollEl) {
+      mainScrollEl.style.overflow = 'hidden'
+    }
+
+    return () => {
+      htmlEl.style.overflow = prevHtmlOverflow
+      bodyEl.style.overflow = prevBodyOverflow
+      if (mainScrollEl) {
+        mainScrollEl.style.overflow = prevMainOverflow
+      }
+    }
+  }, [open])
+
   if (!open) return null
 
   const handleFormSubmit = async (event) => {
@@ -117,15 +144,16 @@ export function CalendarEventModal({
 
   const displayError = validationError || apiError
 
-  return (
+  const modalMarkup = (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="calendar-event-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#030511]/75 p-4 backdrop-blur-md"
+      data-calendar-event-modal="true"
+      className="fixed inset-0 z-[70] flex items-center justify-center overflow-hidden overscroll-contain bg-[#030511]/75 p-3 backdrop-blur-md sm:p-6"
     >
-      <div className="mm-scale-in mm-glass-card max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/15 p-6 shadow-2xl">
-        <div className="flex items-start justify-between gap-3">
+      <div className="mm-scale-in mm-glass-card mm-modal-panel flex w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-white/15 shadow-2xl">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-white/[0.08] px-5 py-4 sm:px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-500/15 text-cyan-300">
               <CalendarIcon className="h-5 w-5" aria-hidden="true" />
@@ -153,144 +181,146 @@ export function CalendarEventModal({
           </button>
         </div>
 
-        <form onSubmit={handleFormSubmit} className="mt-5 space-y-4">
-          <InputField
-            id="calendar-event-title"
-            label={t('calendar.modal.eventTitleLabel')}
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder={t('calendar.modal.eventTitlePlaceholder')}
-            required
-          />
-
-          <div className="grid gap-4 sm:grid-cols-3">
+        <form onSubmit={handleFormSubmit} className="flex min-h-0 flex-1 flex-col">
+          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6">
             <InputField
-              id="calendar-event-date"
-              label={t('calendar.modal.dateLabel')}
-              type="date"
-              value={eventDate}
-              onChange={(e) => setEventDate(e.target.value)}
+              id="calendar-event-title"
+              label={t('calendar.modal.eventTitleLabel')}
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder={t('calendar.modal.eventTitlePlaceholder')}
               required
             />
-            <InputField
-              id="calendar-event-start"
-              label={t('calendar.modal.startLabel')}
-              type="time"
-              value={startTime}
-              onChange={(e) => setStartTime(e.target.value)}
-              required
-            />
-            <InputField
-              id="calendar-event-end"
-              label={t('calendar.modal.endLabel')}
-              type="time"
-              value={endTime}
-              onChange={(e) => setEndTime(e.target.value)}
-              required
-            />
-          </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-3">
+              <InputField
+                id="calendar-event-date"
+                label={t('calendar.modal.dateLabel')}
+                type="date"
+                value={eventDate}
+                onChange={(e) => setEventDate(e.target.value)}
+                required
+              />
+              <InputField
+                id="calendar-event-start"
+                label={t('calendar.modal.startLabel')}
+                type="time"
+                value={startTime}
+                onChange={(e) => setStartTime(e.target.value)}
+                required
+              />
+              <InputField
+                id="calendar-event-end"
+                label={t('calendar.modal.endLabel')}
+                type="time"
+                value={endTime}
+                onChange={(e) => setEndTime(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="calendar-event-status"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-300"
+                >
+                  {t('calendar.modal.statusLabel')}
+                </label>
+                <select
+                  id="calendar-event-status"
+                  value={status}
+                  onChange={(e) => setStatus(e.target.value)}
+                  className="w-full rounded-xl border border-white/12 bg-[#090F24]/90 px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-400/70 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
+                >
+                  {EVENT_STATUS_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value} className="bg-[#0B1228] text-slate-100">
+                      {t(opt.labelKey)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="calendar-event-timezone"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-300"
+                >
+                  {t('calendar.modal.timezoneLabel')}
+                </label>
+                <select
+                  id="calendar-event-timezone"
+                  value={timezone}
+                  onChange={(e) => setTimezone(e.target.value)}
+                  className="w-full rounded-xl border border-white/12 bg-[#090F24]/90 px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-400/70 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
+                >
+                  {timezones.map((tz) => (
+                    <option key={tz} value={tz} className="bg-[#0B1228] text-slate-100">
+                      {tz}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {mode === 'create' ? (
+              <div>
+                <label
+                  htmlFor="calendar-event-meeting"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-300"
+                >
+                  {t('calendar.modal.relatedMeetingLabel')}
+                </label>
+                <select
+                  id="calendar-event-meeting"
+                  value={meetingId}
+                  onChange={(e) => setMeetingId(e.target.value)}
+                  className="w-full rounded-xl border border-white/12 bg-[#090F24]/90 px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-400/70 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
+                >
+                  <option value="" className="bg-[#0B1228] text-slate-100">
+                    {t('calendar.modal.standaloneOption')}
+                  </option>
+                  {meetings.map((m) => (
+                    <option key={m.id} value={String(m.id)} className="bg-[#0B1228] text-slate-100">
+                      #{m.id} — {m.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : (
+              initialEvent?.meeting_id && (
+                <p className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-slate-300">
+                  {t('calendar.modal.linkedMeeting', { id: initialEvent.meeting_id })}
+                </p>
+              )
+            )}
+
             <div>
               <label
-                htmlFor="calendar-event-status"
+                htmlFor="calendar-event-description"
                 className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-300"
               >
-                {t('calendar.modal.statusLabel')}
+                {t('calendar.modal.descriptionLabel')}
               </label>
-              <select
-                id="calendar-event-status"
-                value={status}
-                onChange={(e) => setStatus(e.target.value)}
-                className="w-full rounded-xl border border-white/12 bg-[#090F24]/90 px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-400/70 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
-              >
-                {EVENT_STATUS_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value} className="bg-[#0B1228] text-slate-100">
-                    {t(opt.labelKey)}
-                  </option>
-                ))}
-              </select>
+              <textarea
+                id="calendar-event-description"
+                rows={3}
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder={t('calendar.modal.descriptionPlaceholder')}
+                className="w-full rounded-xl border border-white/12 bg-[#090F24]/90 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400/70 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
+              />
             </div>
 
-            <div>
-              <label
-                htmlFor="calendar-event-timezone"
-                className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-300"
-              >
-                {t('calendar.modal.timezoneLabel')}
-              </label>
-              <select
-                id="calendar-event-timezone"
-                value={timezone}
-                onChange={(e) => setTimezone(e.target.value)}
-                className="w-full rounded-xl border border-white/12 bg-[#090F24]/90 px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-400/70 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
-              >
-                {timezones.map((tz) => (
-                  <option key={tz} value={tz} className="bg-[#0B1228] text-slate-100">
-                    {tz}
-                  </option>
-                ))}
-              </select>
-            </div>
+            {displayError && (
+              <div className="rounded-xl border border-rose-400/35 bg-rose-500/15 px-3 py-2.5 text-xs font-medium text-rose-200">
+                {displayError}
+              </div>
+            )}
           </div>
 
-          {mode === 'create' ? (
-            <div>
-              <label
-                htmlFor="calendar-event-meeting"
-                className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-300"
-              >
-                {t('calendar.modal.relatedMeetingLabel')}
-              </label>
-              <select
-                id="calendar-event-meeting"
-                value={meetingId}
-                onChange={(e) => setMeetingId(e.target.value)}
-                className="w-full rounded-xl border border-white/12 bg-[#090F24]/90 px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-400/70 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
-              >
-                <option value="" className="bg-[#0B1228] text-slate-100">
-                  {t('calendar.modal.standaloneOption')}
-                </option>
-                {meetings.map((m) => (
-                  <option key={m.id} value={String(m.id)} className="bg-[#0B1228] text-slate-100">
-                    #{m.id} — {m.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-          ) : (
-            initialEvent?.meeting_id && (
-              <p className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-slate-300">
-                {t('calendar.modal.linkedMeeting', { id: initialEvent.meeting_id })}
-              </p>
-            )
-          )}
-
-          <div>
-            <label
-              htmlFor="calendar-event-description"
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-300"
-            >
-              {t('calendar.modal.descriptionLabel')}
-            </label>
-            <textarea
-              id="calendar-event-description"
-              rows={3}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder={t('calendar.modal.descriptionPlaceholder')}
-              className="w-full rounded-xl border border-white/12 bg-[#090F24]/90 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400/70 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
-            />
-          </div>
-
-          {displayError && (
-            <div className="rounded-xl border border-rose-400/35 bg-rose-500/15 px-3 py-2.5 text-xs font-medium text-rose-200">
-              {displayError}
-            </div>
-          )}
-
-          <div className="flex items-center justify-end gap-2.5 border-t border-white/[0.08] pt-4">
+          <div className="flex shrink-0 items-center justify-end gap-2.5 border-t border-white/[0.08] bg-[#0B1228]/60 px-5 py-3.5 sm:px-6">
             <Button type="button" variant="secondary" onClick={onClose} disabled={submitting}>
               {t('common.cancel')}
             </Button>
@@ -302,4 +332,8 @@ export function CalendarEventModal({
       </div>
     </div>
   )
+
+  return typeof document !== 'undefined' && document.body
+    ? createPortal(modalMarkup, document.body)
+    : modalMarkup
 }

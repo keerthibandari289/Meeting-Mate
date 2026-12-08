@@ -47,7 +47,9 @@ const gu = {
     "errorTitle": "પૃષ્ઠ લોડ કરવામાં નિષ્ફળ",
     "errorFallback": "આ પૃષ્ઠ લોડ કરી શકાયું નથી.",
     "tryAgain": "ફરી પ્રયાસ કરો",
-    "reloadApp": "એપ ફરી લોડ કરો"
+    "reloadApp": "એપ ફરી લોડ કરો",
+    "analytics": "મીટિંગ વિશ્લેષણ",
+    "reminders": "રિમાઇન્ડર્સ"
   },
   "nav": {
     "primaryNavigation": "મુખ્ય નેવિગેશન",
@@ -61,7 +63,10 @@ const gu = {
     "openMenu": "નેવિગેશન મેનુ ખોલો",
     "closeMenu": "નેવિગેશન મેનુ બંધ કરો",
     "authenticatedUser": "પ્રમાણિત વપરાશકર્તા",
-    "account": "ખાતું"
+    "account": "ખાતું",
+    "analytics": "મીટિંગ વિશ્લેષણ",
+    "reminders": "રિમાઇન્ડર્સ",
+    "loginButton": "લૉગિન"
   },
   "topbar": {
     "apiConnected": "API કનેક્ટેડ",
@@ -146,7 +151,10 @@ const gu = {
       "invalidOrExpiredToken": "આ પાસવર્ડ રીસેટ લિંક અમાન્ય છે અથવા તેની સમયમર્યાદા સમાપ્ત થઈ ગઈ છે.",
       "requestNewLink": "નવી રીસેટ લિંકની વિનંતી કરો",
       "resetErrorFallback": "પાસવર્ડ અપડેટ કરી શકાયો નથી. નવી લિંકની વિનંતી કરીને ફરી પ્રયાસ કરો.",
-      "resetSuccess": "પાસવર્ડ સફળતાપૂર્વક અપડેટ થયો. તમારા નવા પાસવર્ડથી સાઇન ઇન કરો."
+      "resetSuccess": "પાસવર્ડ સફળતાપૂર્વક અપડેટ થયો. તમારા નવા પાસવર્ડથી સાઇન ઇન કરો.",
+      "resendLinkSubmit": "રીસેટ લિંક ફરી મોકલો",
+      "resendLinkIn": "{{seconds}} સેકન્ડમાં ફરી મોકલો",
+      "resendAvailableIn": "{{seconds}} સેકન્ડમાં ફરી મોકલી શકાશે"
     },
     "notices": {
       "sessionExpired": "તમારું સત્ર સમાપ્ત થઈ ગયું છે. કૃપા કરીને ફરી સાઇન ઇન કરો.",
@@ -192,15 +200,16 @@ const gu = {
     "recentMeetingsTitle": "તાજેતરની મીટિંગ્સ",
     "recentMeetingsSubtitle": "તમારા કાર્યક્ષેત્રના તાજેતરના રેકોર્ડિંગ",
     "viewAll": "બધું જુઓ",
-    "noMeetingsTitle": "હજુ સુધી કોઈ મીટિંગ નથી",
+    "noMeetingsTitle": "હજી સુધી કોઈ મીટિંગ અપલોડ થઈ નથી.",
     "noMeetingsBody": "ટ્રાન્સક્રિપ્ટ, સારાંશ અને કાર્ય મુદ્દાઓ બનાવવા માટે ઑડિયો રેકોર્ડિંગ અપલોડ કરો.",
     "recentActivityTitle": "તાજેતરની પ્રવૃત્તિ",
     "recentActivitySubtitle": "તાજેતરની મીટિંગ્સ અને કાઢેલા કાર્ય મુદ્દાઓ",
-    "noActivityTitle": "હજુ સુધી કોઈ તાજેતરની પ્રવૃત્તિ નથી",
+    "noActivityTitle": "તાજેતરની કોઈ પ્રવૃત્તિ નથી.",
     "noActivityBody": "તમે તમારી પ્રથમ મીટિંગ અપલોડ કે પ્રોસેસ કરશો ત્યારે પ્રવૃત્તિ અહીં દેખાશે.",
     "activityMeetingSubtitle": "મીટિંગ • {{date}}",
     "activityActionFrom": "{{title}} માંથી કાર્ય મુદ્દો",
-    "activityActionMeeting": "કાર્ય મુદ્દો • મીટિંગ #{{id}}"
+    "activityActionMeeting": "કાર્ય મુદ્દો • મીટિંગ #{{id}}",
+    "welcomeGuest": "Meeting Mate માં સ્વાગત છે"
   },
   "meetings": {
     "heading": "તમારી મીટિંગ્સ",
@@ -308,7 +317,8 @@ const gu = {
       "emptyFile": "પસંદ કરેલી ઑડિયો ફાઇલ ખાલી છે (0 બાઇટ્સ).",
       "exceedsLimit": "ફાઇલનું કદ ({{size}}) 1 GB (1,000,000,000 બાઇટ્સ) બેકએન્ડ મર્યાદા કરતાં વધુ છે.",
       "invalidHeader": "ફાઇલ હેડર માન્ય {{format}} રેકોર્ડિંગ સાથે મેળ ખાતું નથી."
-    }
+    },
+    "loginRequired": "તમારી મીટિંગ રેકોર્ડિંગ્સ અપલોડ અને પ્રોસેસ કરવા માટે કૃપા કરીને લૉગિન કરો."
   },
   "meetingDetails": {
     "backToMeetings": "મીટિંગ્સ પર પાછા જાઓ",
@@ -675,7 +685,8 @@ const gu = {
       "validDateError": "કૃપા કરીને માન્ય ઇવેન્ટ તારીખ (YYYY-MM-DD) પસંદ કરો.",
       "timesRequiredError": "શરૂઆત અને અંતિમ સમય જરૂરી છે.",
       "endAfterStartError": "અંતિમ સમય શરૂઆતના સમય પછી હોવો જોઈએ."
-    }
+    },
+    "loginRequired": "તમારા કૅલેન્ડર ઇવેન્ટ્સ સંચાલિત કરવા માટે કૃપા કરીને લૉગિન કરો."
   },
   "notifications": {
     "title": "સૂચનાઓ, રિમાઇન્ડર અને ફોલો-અપ",
@@ -808,7 +819,8 @@ const gu = {
       "setReminder": "રિમાઇન્ડર સેટ કરો",
       "prefillTitle": "ફોલો-અપ: {{snippet}}",
       "prefillMessage": "{{meeting}} માટે ફોલો-અપ: {{description}}"
-    }
+    },
+    "loginRequired": "સૂચનાઓ અને રિમાઇન્ડર્સ સંચાલિત કરવા લૉગિન કરો."
   },
   "settings": {
     "title": "ખાતું અને ભાષા પસંદગીઓ",
@@ -838,8 +850,12 @@ const gu = {
       "confirmNewPasswordPlaceholder": "નવો પાસવર્ડ ફરીથી દાખલ કરો",
       "updatePasswordButton": "પાસવર્ડ અપડેટ કરો",
       "passwordSaved": "પાસવર્ડ સફળતાપૂર્વક અપડેટ થયો.",
-      "passwordError": "પાસવર્ડ અપડેટ કરી શકાયો નહીં."
-    }
+      "passwordError": "પાસવર્ડ અપડેટ કરી શકાયો નહીં.",
+      "loginRequired": "તમારો પાસવર્ડ અપડેટ કરવા માટે લૉગિન કરો."
+    },
+    "loginRequired": "તમારા એકાઉન્ટ સેટિંગ્સ સાચવવા માટે લૉગિન કરો.",
+    "guestProfileTitle": "સાઇન ઇન કરેલ નથી",
+    "guestProfileSubtitle": "તમારા એકાઉન્ટનું સંચાલન કરવા સાઇડબારમાં લૉગિન બટન વાપરો."
   },
   "languageSelect": {
     "defaultLabel": "લક્ષ્ય ભાષા",
@@ -856,7 +872,154 @@ const gu = {
     "defaultBadge": "મોડ્યુલ શેલ તૈયાર",
     "defaultAction": "ડેશબોર્ડ પર પાછા જાઓ",
     "endpointsHeading": "જોડાયેલ બેકએન્ડ એન્ડપોઇન્ટ્સ (સર્વિસ લેયર ગોઠવેલ)"
+  },
+  "assistant": {
+    "windowTitle": "Meeting Mate AI સહાયક",
+    "launcherAria": "Meeting Mate AI સહાયક ખોલો",
+    "onlineStatus": "ઓનલાઇન",
+    "clearButton": "વાતચીત સાફ કરો",
+    "minimizeButton": "સહાયક નાનો કરો",
+    "closeButton": "સહાયક બંધ કરો",
+    "welcomeMessage": "નમસ્તે! હું તમારો Meeting Mate AI સહાયક છું. તમારી અગાઉની મીટિંગ્સ વિશે કંઈ પણ પૂછો!",
+    "inputPlaceholder": "તમારી મીટિંગ્સ વિશે પૂછો...",
+    "inputAria": "તમારી મીટિંગ્સ વિશે પૂછો",
+    "sendButton": "સંદેશ મોકલો",
+    "loadingReply": "તમારી મીટિંગ્સ શોધીને જવાબ તૈયાર થઈ રહ્યો છે...",
+    "errorFallback": "અત્યારે જવાબ મેળવી શકાયો નથી. કૃપા કરીને ફરી પ્રયાસ કરો.",
+    "emptyAnswerFallback": "તમારી સાચવેલી મીટિંગ્સમાં આ માહિતી મળી નથી.",
+    "suggestionsHeading": "પૂછી જુઓ",
+    "suggestions": {
+      "summarize": "મારી અગાઉની મીટિંગ્સનો સારાંશ આપો.",
+      "pendingActions": "બાકી રહેલી બધી એક્શન આઇટમ્સ બતાવો.",
+      "lastDecisions": "મારી છેલ્લી મીટિંગમાં કયા નિર્ણયો લેવાયા હતા?"
+    },
+    "sources": {
+      "heading": "સ્ત્રોતો",
+      "types": {
+        "summary": "મીટિંગ સારાંશ",
+        "transcript": "ટ્રાન્સક્રિપ્ટ",
+        "decision": "નિર્ણય",
+        "action_item": "એક્શન આઇટમ",
+        "follow_up": "ફોલો-અપ",
+        "translation": "અનુવાદ",
+        "suggestion": "AI સૂચન"
+      }
+    },
+    "loginRequired": "Meeting Mate AI સહાયકને પૂછવા માટે લૉગિન કરો."
+  },
+  "analytics": {
+    "badge": "વિશ્લેષણ કેન્દ્ર",
+    "title": "મીટિંગ વિશ્લેષણ",
+    "subtitle": "મીટિંગ વિશ્લેષણ — કુલ મીટિંગ્સ, કુલ સમયગાળો, કુલ કાર્ય મુદ્દાઓ",
+    "downloadReport": "વિશ્લેષણ અહેવાલ ડાઉનલોડ કરો",
+    "downloadingReport": "વિશ્લેષણ અહેવાલ ડાઉનલોડ કરો...",
+    "reportReady": "વિશ્લેષણ અહેવાલ ડાઉનલોડ કરો (PDF)",
+    "reportFailed": "વિશ્લેષણ અહેવાલ ડાઉનલોડ કરો - Retry",
+    "loadErrorTitle": "મીટિંગ વિશ્લેષણ",
+    "filters": {
+      "title": "મીટિંગ વિશ્લેષણ",
+      "rangeLabel": "બધો સમય",
+      "presets": {
+        "7d": "છેલ્લા 7 દિવસ",
+        "30d": "છેલ્લા 30 દિવસ",
+        "3m": "છેલ્લા 3 મહિના",
+        "6m": "છેલ્લા 6 મહિના",
+        "all": "બધો સમય"
+      },
+      "startDate": "છેલ્લા 7 દિવસ",
+      "endDate": "છેલ્લા 30 દિવસ",
+      "status": "પૂર્ણ / બાકી",
+      "statusAll": "બધો સમય",
+      "search": "મીટિંગ વિશ્લેષણ",
+      "searchPlaceholder": "મીટિંગ વિશ્લેષણ...",
+      "reset": "ફિલ્ટર્સ રીસેટ કરો",
+      "invalidRange": "છેલ્લા 7 દિવસ > છેલ્લા 30 દિવસ"
+    },
+    "cards": {
+      "totalMeetings": "કુલ મીટિંગ્સ",
+      "completedMeetings": "પૂર્ણ મીટિંગ્સ",
+      "processingMeetings": "ચાલુ છે",
+      "failedMeetings": "મુદતવીતી",
+      "totalDuration": "કુલ સમયગાળો",
+      "totalActionItems": "કુલ કાર્ય મુદ્દાઓ",
+      "completedActionItems": "પૂર્ણ (કુલ કાર્ય મુદ્દાઓ)",
+      "pendingActionItems": "બાકી (કુલ કાર્ય મુદ્દાઓ)"
+    },
+    "duration": {
+      "title": "મીટિંગ વિશ્લેષણ — કુલ સમયગાળો",
+      "subtitle": "કુલ સમયગાળો",
+      "totalLabel": "કુલ સમયગાળો",
+      "averageLabel": "કુલ સમયગાળો (Avg)",
+      "longestLabel": "કુલ સમયગાળો (Max)",
+      "shortestLabel": "કુલ સમયગાળો (Min)",
+      "noDurationData": "કુલ સમયગાળો: 0",
+      "chartAvg": "કુલ સમયગાળો (Avg)",
+      "chartTotal": "કુલ સમયગાળો",
+      "chartMeetingsCount": "{{count}} કુલ મીટિંગ્સ"
+    },
+    "actions": {
+      "title": "કુલ કાર્ય મુદ્દાઓ",
+      "subtitle": "પૂર્ણ, ચાલુ છે, બાકી, મુદતવીતી",
+      "completionRate": "પૂર્ણ %",
+      "donutTitle": "પૂર્ણ / બાકી",
+      "barTitle": "પૂર્ણ vs બાકી",
+      "completed": "પૂર્ણ",
+      "inProgress": "ચાલુ છે",
+      "pending": "બાકી",
+      "overdue": "મુદતવીતી",
+      "noActionItems": "કુલ કાર્ય મુદ્દાઓ: 0"
+    },
+    "trends": {
+      "title": "મીટિંગ વલણો",
+      "subtitle": "દૈનિક / સાપ્તાહિક / માસિક",
+      "daily": "દૈનિક",
+      "weekly": "સાપ્તાહિક",
+      "monthly": "માસિક",
+      "totalSeries": "કુલ મીટિંગ્સ",
+      "completedSeries": "પૂર્ણ",
+      "failedSeries": "મુદતવીતી",
+      "noTrends": "મીટિંગ વલણો: 0"
+    },
+    "insights": {
+      "title": "મીટિંગ આંતરદૃષ્ટિ",
+      "subtitle": "મીટિંગ આંતરદૃષ્ટિ",
+      "busiestDay": "મીટિંગ વલણો (દૈનિક)",
+      "busiestWeekday": "મીટિંગ વલણો (સાપ્તાહિક)",
+      "avgDuration": "કુલ સમયગાળો",
+      "mostActivePeriod": "મીટિંગ વલણો (માસિક)",
+      "totalDecisions": "મીટિંગ આંતરદૃષ્ટિ (1)",
+      "totalFollowUps": "મીટિંગ આંતરદૃષ્ટિ (2)",
+      "completionRate": "પૂર્ણ %",
+      "topActionMeetings": "કુલ મીટિંગ્સ — કુલ કાર્ય મુદ્દાઓ",
+      "meetingsCount": "{{count}} કુલ મીટિંગ્સ",
+      "tasksCount": "{{completed}} / {{total}} પૂર્ણ",
+      "noTopMeetings": "કુલ કાર્ય મુદ્દાઓ: 0"
+    },
+    "empty": {
+      "title": "મીટિંગ વિશ્લેષણ: 0",
+      "body": "કુલ મીટિંગ્સ / ફિલ્ટર્સ રીસેટ કરો",
+      "uploadCta": "કુલ મીટિંગ્સ"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — મીટિંગ વિશ્લેષણ",
+      "generatedOn": "મીટિંગ વિશ્લેષણ",
+      "appliedFilters": "ફિલ્ટર્સ રીસેટ કરો",
+      "filterAllTime": "બધો સમય",
+      "sectionOverview": "કુલ મીટિંગ્સ",
+      "sectionDuration": "કુલ સમયગાળો",
+      "sectionActions": "કુલ કાર્ય મુદ્દાઓ",
+      "sectionTrends": "મીટિંગ વલણો",
+      "sectionInsights": "મીટિંગ આંતરદૃષ્ટિ",
+      "colMetric": "મીટિંગ વિશ્લેષણ",
+      "colValue": "કુલ કાર્ય મુદ્દાઓ",
+      "colPeriod": "માસિક",
+      "colTotal": "કુલ મીટિંગ્સ",
+      "colCompleted": "પૂર્ણ",
+      "colProcessing": "ચાલુ છે",
+      "colFailed": "મુદતવીતી"
+    },
+    "reportLoginRequired": "ખાનગી વિશ્લેષણ અહેવાલ બનાવવા અને ડાઉનલોડ કરવા લૉગિન કરો."
   }
-}
+};
 
-export default gu
+export default gu;

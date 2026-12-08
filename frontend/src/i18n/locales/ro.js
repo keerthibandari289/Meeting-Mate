@@ -47,7 +47,9 @@ const ro = {
     "errorTitle": "Încărcarea paginii a eșuat",
     "errorFallback": "Nu se poate încărca această pagină.",
     "tryAgain": "Încearcă din nou",
-    "reloadApp": "Reîncarcă aplicația"
+    "reloadApp": "Reîncarcă aplicația",
+    "analytics": "Analiza Întâlnirilor",
+    "reminders": "Mementouri"
   },
   "nav": {
     "primaryNavigation": "Navigare principală",
@@ -61,7 +63,10 @@ const ro = {
     "openMenu": "Deschide meniul de navigare",
     "closeMenu": "Închide meniul de navigare",
     "authenticatedUser": "Utilizator autentificat",
-    "account": "Cont"
+    "account": "Cont",
+    "analytics": "Analiza Întâlnirilor",
+    "reminders": "Mementouri",
+    "loginButton": "Autentificare"
   },
   "topbar": {
     "apiConnected": "API conectat",
@@ -146,7 +151,10 @@ const ro = {
       "invalidOrExpiredToken": "Acest link de resetare a parolei este invalid sau a expirat.",
       "requestNewLink": "Solicită un nou link",
       "resetErrorFallback": "Nu s-a putut actualiza parola. Solicită un nou link și încearcă din nou.",
-      "resetSuccess": "Parola a fost actualizată cu succes. Autentifică-te cu noua parolă."
+      "resetSuccess": "Parola a fost actualizată cu succes. Autentifică-te cu noua parolă.",
+      "resendLinkSubmit": "Retrimite linkul de resetare",
+      "resendLinkIn": "Retrimite linkul în {{seconds}}s",
+      "resendAvailableIn": "Retrimitere disponibilă în {{seconds}} secunde"
     },
     "notices": {
       "sessionExpired": "Sesiunea ta a expirat. Te rugăm să te conectezi din nou.",
@@ -192,15 +200,16 @@ const ro = {
     "recentMeetingsTitle": "Ședințe recente",
     "recentMeetingsSubtitle": "Cele mai recente înregistrări din spațiul tău de lucru",
     "viewAll": "Vezi tot",
-    "noMeetingsTitle": "Nicio ședință încă",
+    "noMeetingsTitle": "Nu există încă întâlniri încărcate.",
     "noMeetingsBody": "Încarcă o înregistrare audio pentru a genera transcrieri, rezumate și sarcini.",
     "recentActivityTitle": "Activitate recentă",
     "recentActivitySubtitle": "Ședințe recente și sarcini extrase",
-    "noActivityTitle": "Nicio activitate recentă încă",
+    "noActivityTitle": "Nicio activitate recentă.",
     "noActivityBody": "Activitatea va apărea aici după ce încarci sau procesezi prima ședință.",
     "activityMeetingSubtitle": "Ședință • {{date}}",
     "activityActionFrom": "Sarcină din {{title}}",
-    "activityActionMeeting": "Sarcină • Ședința #{{id}}"
+    "activityActionMeeting": "Sarcină • Ședința #{{id}}",
+    "welcomeGuest": "Bun venit la Meeting Mate"
   },
   "meetings": {
     "heading": "Ședințele tale",
@@ -308,7 +317,8 @@ const ro = {
       "emptyFile": "Fișierul audio selectat este gol (0 octeți).",
       "exceedsLimit": "Dimensiunea fișierului ({{size}}) depășește limita backend de 1 GB (1.000.000.000 octeți).",
       "invalidHeader": "Antetul fișierului nu corespunde unei înregistrări {{format}} valide."
-    }
+    },
+    "loginRequired": "Autentificați-vă pentru a încărca și procesa înregistrările întâlnirilor."
   },
   "meetingDetails": {
     "backToMeetings": "Înapoi la ședințe",
@@ -675,7 +685,8 @@ const ro = {
       "validDateError": "Selectează o dată validă a evenimentului (AAAA-LL-ZZ).",
       "timesRequiredError": "Ora de început și ora de sfârșit sunt obligatorii.",
       "endAfterStartError": "Ora de sfârșit trebuie să fie după ora de început."
-    }
+    },
+    "loginRequired": "Autentificați-vă pentru a gestiona evenimentele din calendar."
   },
   "notifications": {
     "title": "Notificări, mementouri și acțiuni de urmărire",
@@ -808,7 +819,8 @@ const ro = {
       "setReminder": "Setează memento",
       "prefillTitle": "Urmărire: {{snippet}}",
       "prefillMessage": "Urmărire pentru {{meeting}}: {{description}}"
-    }
+    },
+    "loginRequired": "Autentificați-vă pentru a gestiona notificările și mementourile."
   },
   "settings": {
     "title": "Preferințe cont și limbă",
@@ -838,8 +850,12 @@ const ro = {
       "confirmNewPasswordPlaceholder": "Reintrodu parola nouă",
       "updatePasswordButton": "Actualizează parola",
       "passwordSaved": "Parolă actualizată cu succes.",
-      "passwordError": "Nu s-a putut actualiza parola."
-    }
+      "passwordError": "Nu s-a putut actualiza parola.",
+      "loginRequired": "Autentificați-vă pentru a vă actualiza parola."
+    },
+    "loginRequired": "Autentificați-vă pentru a salva setările contului.",
+    "guestProfileTitle": "Neautentificat",
+    "guestProfileSubtitle": "Folosiți butonul Autentificare din bara laterală pentru a accesa contul."
   },
   "languageSelect": {
     "defaultLabel": "Limba țintă",
@@ -856,7 +872,154 @@ const ro = {
     "defaultBadge": "Structura modulului este pregătită",
     "defaultAction": "Înapoi la tabloul de bord",
     "endpointsHeading": "Puncte finale Backend conectate (Strat de servicii configurat)"
+  },
+  "assistant": {
+    "windowTitle": "Asistent AI Meeting Mate",
+    "launcherAria": "Deschide asistentul AI Meeting Mate",
+    "onlineStatus": "Online",
+    "clearButton": "Șterge conversația",
+    "minimizeButton": "Minimizează asistentul",
+    "closeButton": "Închide asistentul",
+    "welcomeMessage": "Bună! Sunt asistentul tău AI Meeting Mate. Întreabă-mă orice despre ședințele tale anterioare!",
+    "inputPlaceholder": "Întreabă despre ședințele tale...",
+    "inputAria": "Întreabă despre ședințele tale",
+    "sendButton": "Trimite mesajul",
+    "loadingReply": "Se caută în ședințe și se generează răspunsul...",
+    "errorFallback": "Nu se poate obține un răspuns acum. Încearcă din nou.",
+    "emptyAnswerFallback": "Nu am putut găsi această informație în ședințele tale salvate.",
+    "suggestionsHeading": "Încearcă să întrebi",
+    "suggestions": {
+      "summarize": "Rezumă ședințele mele anterioare.",
+      "pendingActions": "Arată toate acțiunile în așteptare.",
+      "lastDecisions": "Ce decizii au fost luate în ultima mea ședință?"
+    },
+    "sources": {
+      "heading": "Surse",
+      "types": {
+        "summary": "Rezumatul ședinței",
+        "transcript": "Transcriere",
+        "decision": "Decizie",
+        "action_item": "Acțiune",
+        "follow_up": "Urmărire",
+        "translation": "Traducere",
+        "suggestion": "Sugestie AI"
+      }
+    },
+    "loginRequired": "Autentificați-vă pentru a întreba Asistentul AI Meeting Mate."
+  },
+  "analytics": {
+    "badge": "Centru de Analiză",
+    "title": "Analiza Întâlnirilor",
+    "subtitle": "Analiza Întâlnirilor — Total Întâlniri, Durată Totală, Acțiuni Totale",
+    "downloadReport": "Descarcă Raportul",
+    "downloadingReport": "Descarcă Raportul...",
+    "reportReady": "Descarcă Raportul (PDF)",
+    "reportFailed": "Descarcă Raportul - Retry",
+    "loadErrorTitle": "Analiza Întâlnirilor",
+    "filters": {
+      "title": "Analiza Întâlnirilor",
+      "rangeLabel": "Tot timpul",
+      "presets": {
+        "7d": "Ultimele 7 zile",
+        "30d": "Ultimele 30 zile",
+        "3m": "Ultimele 3 luni",
+        "6m": "Ultimele 6 luni",
+        "all": "Tot timpul"
+      },
+      "startDate": "Ultimele 7 zile",
+      "endDate": "Ultimele 30 zile",
+      "status": "Finalizat / În Așteptare",
+      "statusAll": "Tot timpul",
+      "search": "Analiza Întâlnirilor",
+      "searchPlaceholder": "Analiza Întâlnirilor...",
+      "reset": "Resetează Filtrele",
+      "invalidRange": "Ultimele 7 zile > Ultimele 30 zile"
+    },
+    "cards": {
+      "totalMeetings": "Total Întâlniri",
+      "completedMeetings": "Întâlniri Finalizate",
+      "processingMeetings": "În Desfășurare",
+      "failedMeetings": "Întârziat",
+      "totalDuration": "Durată Totală",
+      "totalActionItems": "Acțiuni Totale",
+      "completedActionItems": "Finalizat (Acțiuni Totale)",
+      "pendingActionItems": "În Așteptare (Acțiuni Totale)"
+    },
+    "duration": {
+      "title": "Analiza Întâlnirilor — Durată Totală",
+      "subtitle": "Durată Totală",
+      "totalLabel": "Durată Totală",
+      "averageLabel": "Durată Totală (Avg)",
+      "longestLabel": "Durată Totală (Max)",
+      "shortestLabel": "Durată Totală (Min)",
+      "noDurationData": "Durată Totală: 0",
+      "chartAvg": "Durată Totală (Avg)",
+      "chartTotal": "Durată Totală",
+      "chartMeetingsCount": "{{count}} Total Întâlniri"
+    },
+    "actions": {
+      "title": "Acțiuni Totale",
+      "subtitle": "Finalizat, În Desfășurare, În Așteptare, Întârziat",
+      "completionRate": "Finalizat %",
+      "donutTitle": "Finalizat / În Așteptare",
+      "barTitle": "Finalizat vs În Așteptare",
+      "completed": "Finalizat",
+      "inProgress": "În Desfășurare",
+      "pending": "În Așteptare",
+      "overdue": "Întârziat",
+      "noActionItems": "Acțiuni Totale: 0"
+    },
+    "trends": {
+      "title": "Tendințe Întâlniri",
+      "subtitle": "Zilnic / Săptămânal / Lunar",
+      "daily": "Zilnic",
+      "weekly": "Săptămânal",
+      "monthly": "Lunar",
+      "totalSeries": "Total Întâlniri",
+      "completedSeries": "Finalizat",
+      "failedSeries": "Întârziat",
+      "noTrends": "Tendințe Întâlniri: 0"
+    },
+    "insights": {
+      "title": "Perspective Întâlniri",
+      "subtitle": "Perspective Întâlniri",
+      "busiestDay": "Tendințe Întâlniri (Zilnic)",
+      "busiestWeekday": "Tendințe Întâlniri (Săptămânal)",
+      "avgDuration": "Durată Totală",
+      "mostActivePeriod": "Tendințe Întâlniri (Lunar)",
+      "totalDecisions": "Perspective Întâlniri (1)",
+      "totalFollowUps": "Perspective Întâlniri (2)",
+      "completionRate": "Finalizat %",
+      "topActionMeetings": "Total Întâlniri — Acțiuni Totale",
+      "meetingsCount": "{{count}} Total Întâlniri",
+      "tasksCount": "{{completed}} / {{total}} Finalizat",
+      "noTopMeetings": "Acțiuni Totale: 0"
+    },
+    "empty": {
+      "title": "Analiza Întâlnirilor: 0",
+      "body": "Total Întâlniri / Resetează Filtrele",
+      "uploadCta": "Total Întâlniri"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — Analiza Întâlnirilor",
+      "generatedOn": "Analiza Întâlnirilor",
+      "appliedFilters": "Resetează Filtrele",
+      "filterAllTime": "Tot timpul",
+      "sectionOverview": "Total Întâlniri",
+      "sectionDuration": "Durată Totală",
+      "sectionActions": "Acțiuni Totale",
+      "sectionTrends": "Tendințe Întâlniri",
+      "sectionInsights": "Perspective Întâlniri",
+      "colMetric": "Analiza Întâlnirilor",
+      "colValue": "Acțiuni Totale",
+      "colPeriod": "Lunar",
+      "colTotal": "Total Întâlniri",
+      "colCompleted": "Finalizat",
+      "colProcessing": "În Desfășurare",
+      "colFailed": "Întârziat"
+    },
+    "reportLoginRequired": "Autentificați-vă pentru a genera și descărca rapoarte analitice private."
   }
-}
+};
 
-export default ro
+export default ro;

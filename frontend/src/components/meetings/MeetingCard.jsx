@@ -9,6 +9,7 @@ import {
 } from '../../utils/meetingUtils'
 import { Button } from '../common/Button'
 import { Card } from '../common/Card'
+import { FormattedContent } from '../common/FormattedContent'
 import { StatusBadge } from '../common/StatusBadge'
 
 const TOP_ACCENT_TONES = {
@@ -24,6 +25,8 @@ export function MeetingCard({
   detailLoading = false,
   languages = [],
   onDeleteRequest,
+  detailsTo,
+  detailsState,
 }) {
   const { t, uiLanguage } = useTranslation()
   const statusMeta = getMeetingStatusMeta(meeting.status, t)
@@ -51,7 +54,8 @@ export function MeetingCard({
       <div className="space-y-3 pt-1">
         <div className="flex items-start justify-between gap-2.5">
           <Link
-            to={`/meetings/${meeting.id}`}
+            to={detailsTo || `/meetings/${meeting.id}`}
+            state={detailsState}
             className="line-clamp-2 font-display text-base font-semibold text-white transition-colors group-hover:text-cyan-200"
           >
             {meeting.title}
@@ -82,7 +86,7 @@ export function MeetingCard({
             </div>
           ) : summaryPreview ? (
             <p dir="auto" className="line-clamp-3 text-xs leading-relaxed text-slate-300">
-              {summaryPreview}
+              <FormattedContent content={summaryPreview} inline size="sm" />
             </p>
           ) : (
             <p className="text-xs italic text-slate-500">
@@ -98,7 +102,8 @@ export function MeetingCard({
 
       <div className="flex items-center justify-between gap-2 border-t border-white/[0.08] pt-3">
         <Link
-          to={`/meetings/${meeting.id}`}
+          to={detailsTo || `/meetings/${meeting.id}`}
+          state={detailsState}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 transition-colors hover:text-cyan-200"
         >
           <span>{t('meetings.card.openDetails')}</span>

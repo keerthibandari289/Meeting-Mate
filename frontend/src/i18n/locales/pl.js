@@ -47,7 +47,9 @@ const pl = {
     "errorTitle": "Nie udało się załadować strony",
     "errorFallback": "Nie można załadować tej strony.",
     "tryAgain": "Spróbuj ponownie",
-    "reloadApp": "Odśwież aplikację"
+    "reloadApp": "Odśwież aplikację",
+    "analytics": "Analityka Spotkań",
+    "reminders": "Przypomnienia"
   },
   "nav": {
     "primaryNavigation": "Główna nawigacja",
@@ -61,7 +63,10 @@ const pl = {
     "openMenu": "Otwórz menu nawigacji",
     "closeMenu": "Zamknij menu nawigacji",
     "authenticatedUser": "Użytkownik uwierzytelniony",
-    "account": "Konto"
+    "account": "Konto",
+    "analytics": "Analityka Spotkań",
+    "reminders": "Przypomnienia",
+    "loginButton": "Zaloguj się"
   },
   "topbar": {
     "apiConnected": "API połączone",
@@ -146,7 +151,10 @@ const pl = {
       "invalidOrExpiredToken": "Ten link do resetowania hasła jest nieprawidłowy lub wygasł.",
       "requestNewLink": "Poproś o nowy link",
       "resetErrorFallback": "Nie udało się zaktualizować hasła. Poproś o nowy link i spróbuj ponownie.",
-      "resetSuccess": "Hasło zostało zaktualizowane. Zaloguj się przy użyciu nowego hasła."
+      "resetSuccess": "Hasło zostało zaktualizowane. Zaloguj się przy użyciu nowego hasła.",
+      "resendLinkSubmit": "Wyślij ponownie link resetujący",
+      "resendLinkIn": "Wyślij ponownie za {{seconds}}s",
+      "resendAvailableIn": "Ponowne wysłanie dostępne za {{seconds}} sekund"
     },
     "notices": {
       "sessionExpired": "Twoja sesja wygasła. Zaloguj się ponownie.",
@@ -192,15 +200,16 @@ const pl = {
     "recentMeetingsTitle": "Ostatnie spotkania",
     "recentMeetingsSubtitle": "Najnowsze nagrania z Twojej przestrzeni roboczej",
     "viewAll": "Zobacz wszystkie",
-    "noMeetingsTitle": "Brak spotkań",
+    "noMeetingsTitle": "Nie przesłano jeszcze żadnych spotkań.",
     "noMeetingsBody": "Prześlij nagranie audio, aby wygenerować transkrypcje, podsumowania i zadania.",
     "recentActivityTitle": "Ostatnia aktywność",
     "recentActivitySubtitle": "Ostatnie spotkania i wyodrębnione zadania",
-    "noActivityTitle": "Brak ostatniej aktywności",
+    "noActivityTitle": "Brak ostatniej aktywności.",
     "noActivityBody": "Aktywność pojawi się tutaj po przesłaniu lub przetworzeniu pierwszego spotkania.",
     "activityMeetingSubtitle": "Spotkanie • {{date}}",
     "activityActionFrom": "Zadanie ze spotkania: {{title}}",
-    "activityActionMeeting": "Zadanie • Spotkanie #{{id}}"
+    "activityActionMeeting": "Zadanie • Spotkanie #{{id}}",
+    "welcomeGuest": "Witamy w Meeting Mate"
   },
   "meetings": {
     "heading": "Twoje spotkania",
@@ -308,7 +317,8 @@ const pl = {
       "emptyFile": "Wybrany plik audio jest pusty (0 bajtów).",
       "exceedsLimit": "Rozmiar pliku ({{size}}) przekracza limit backendu 1 GB (1 000 000 000 bajtów).",
       "invalidHeader": "Nagłówek pliku nie odpowiada prawidłowemu nagraniu {{format}}."
-    }
+    },
+    "loginRequired": "Zaloguj się, aby przesyłać i przetwarzać nagrania spotkań."
   },
   "meetingDetails": {
     "backToMeetings": "Powrót do spotkań",
@@ -675,7 +685,8 @@ const pl = {
       "validDateError": "Wybierz prawidłową datę wydarzenia (RRRR-MM-DD).",
       "timesRequiredError": "Godzina rozpoczęcia i zakończenia są wymagane.",
       "endAfterStartError": "Godzina zakończenia musi być późniejsza niż godzina rozpoczęcia."
-    }
+    },
+    "loginRequired": "Zaloguj się, aby zarządzać wydarzeniami w kalendarzu."
   },
   "notifications": {
     "title": "Powiadomienia, przypomnienia i działania następcze",
@@ -808,7 +819,8 @@ const pl = {
       "setReminder": "Ustaw przypomnienie",
       "prefillTitle": "Działanie następcze: {{snippet}}",
       "prefillMessage": "Działanie następcze dla {{meeting}}: {{description}}"
-    }
+    },
+    "loginRequired": "Zaloguj się, aby zarządzać powiadomieniami i przypomnieniami."
   },
   "settings": {
     "title": "Preferencje konta i języka",
@@ -838,8 +850,12 @@ const pl = {
       "confirmNewPasswordPlaceholder": "Wpisz ponownie nowe hasło",
       "updatePasswordButton": "Zaktualizuj hasło",
       "passwordSaved": "Hasło zostało zaktualizowane.",
-      "passwordError": "Nie udało się zaktualizować hasła."
-    }
+      "passwordError": "Nie udało się zaktualizować hasła.",
+      "loginRequired": "Zaloguj się, aby zaktualizować hasło."
+    },
+    "loginRequired": "Zaloguj się, aby zapisać ustawienia konta.",
+    "guestProfileTitle": "Niezalogowany",
+    "guestProfileSubtitle": "Użyj przycisku Zaloguj się w panelu bocznym, aby uzyskać dostęp do konta."
   },
   "languageSelect": {
     "defaultLabel": "Język docelowy",
@@ -856,7 +872,154 @@ const pl = {
     "defaultBadge": "Szkielet modułu gotowy",
     "defaultAction": "Wróć do pulpitu",
     "endpointsHeading": "Połączone punkty końcowe backendu (warstwa usług skonfigurowana)"
+  },
+  "assistant": {
+    "windowTitle": "Asystent AI Meeting Mate",
+    "launcherAria": "Otwórz Asystenta AI Meeting Mate",
+    "onlineStatus": "Online",
+    "clearButton": "Wyczyść rozmowę",
+    "minimizeButton": "Zminimalizuj asystenta",
+    "closeButton": "Zamknij asystenta",
+    "welcomeMessage": "Cześć! Jestem Twoim Asystentem AI Meeting Mate. Zapytaj mnie o dowolne kwestie z poprzednich spotkań!",
+    "inputPlaceholder": "Zapytaj o swoje spotkania...",
+    "inputAria": "Zapytaj o swoje spotkania",
+    "sendButton": "Wyślij wiadomość",
+    "loadingReply": "Przeszukiwanie spotkań i generowanie odpowiedzi...",
+    "errorFallback": "Nie udało się teraz uzyskać odpowiedzi. Spróbuj ponownie.",
+    "emptyAnswerFallback": "Nie znalazłem tej informacji w zapisanych spotkaniach.",
+    "suggestionsHeading": "Przykładowe pytania",
+    "suggestions": {
+      "summarize": "Podsumuj moje poprzednie spotkania.",
+      "pendingActions": "Pokaż wszystkie oczekujące zadania.",
+      "lastDecisions": "Jakie decyzje podjęto na moim ostatnim spotkaniu?"
+    },
+    "sources": {
+      "heading": "Źródła",
+      "types": {
+        "summary": "Podsumowanie spotkania",
+        "transcript": "Transkrypcja",
+        "decision": "Decyzja",
+        "action_item": "Zadanie",
+        "follow_up": "Działanie następcze",
+        "translation": "Tłumaczenie",
+        "suggestion": "Sugestia AI"
+      }
+    },
+    "loginRequired": "Zaloguj się, aby zapytać Asystenta AI Meeting Mate."
+  },
+  "analytics": {
+    "badge": "Centrum Analityki",
+    "title": "Analityka Spotkań",
+    "subtitle": "Analityka Spotkań — Wszystkie Spotkania, Łączny Czas, Zadania",
+    "downloadReport": "Pobierz Raport Analityczny",
+    "downloadingReport": "Pobierz Raport Analityczny...",
+    "reportReady": "Pobierz Raport Analityczny (PDF)",
+    "reportFailed": "Pobierz Raport Analityczny - Retry",
+    "loadErrorTitle": "Analityka Spotkań",
+    "filters": {
+      "title": "Analityka Spotkań",
+      "rangeLabel": "Cały czas",
+      "presets": {
+        "7d": "Ostatnie 7 dni",
+        "30d": "Ostatnie 30 dni",
+        "3m": "Ostatnie 3 miesiące",
+        "6m": "Ostatnie 6 miesięcy",
+        "all": "Cały czas"
+      },
+      "startDate": "Ostatnie 7 dni",
+      "endDate": "Ostatnie 30 dni",
+      "status": "Ukończono / Oczekujące",
+      "statusAll": "Cały czas",
+      "search": "Analityka Spotkań",
+      "searchPlaceholder": "Analityka Spotkań...",
+      "reset": "Resetuj Filtry",
+      "invalidRange": "Ostatnie 7 dni > Ostatnie 30 dni"
+    },
+    "cards": {
+      "totalMeetings": "Wszystkie Spotkania",
+      "completedMeetings": "Ukończone Spotkania",
+      "processingMeetings": "W Toku",
+      "failedMeetings": "Zaległe",
+      "totalDuration": "Łączny Czas",
+      "totalActionItems": "Zadania",
+      "completedActionItems": "Ukończono (Zadania)",
+      "pendingActionItems": "Oczekujące (Zadania)"
+    },
+    "duration": {
+      "title": "Analityka Spotkań — Łączny Czas",
+      "subtitle": "Łączny Czas",
+      "totalLabel": "Łączny Czas",
+      "averageLabel": "Łączny Czas (Avg)",
+      "longestLabel": "Łączny Czas (Max)",
+      "shortestLabel": "Łączny Czas (Min)",
+      "noDurationData": "Łączny Czas: 0",
+      "chartAvg": "Łączny Czas (Avg)",
+      "chartTotal": "Łączny Czas",
+      "chartMeetingsCount": "{{count}} Wszystkie Spotkania"
+    },
+    "actions": {
+      "title": "Zadania",
+      "subtitle": "Ukończono, W Toku, Oczekujące, Zaległe",
+      "completionRate": "Ukończono %",
+      "donutTitle": "Ukończono / Oczekujące",
+      "barTitle": "Ukończono vs Oczekujące",
+      "completed": "Ukończono",
+      "inProgress": "W Toku",
+      "pending": "Oczekujące",
+      "overdue": "Zaległe",
+      "noActionItems": "Zadania: 0"
+    },
+    "trends": {
+      "title": "Trendy Spotkań",
+      "subtitle": "Dzienne / Tygodniowe / Miesięczne",
+      "daily": "Dzienne",
+      "weekly": "Tygodniowe",
+      "monthly": "Miesięczne",
+      "totalSeries": "Wszystkie Spotkania",
+      "completedSeries": "Ukończono",
+      "failedSeries": "Zaległe",
+      "noTrends": "Trendy Spotkań: 0"
+    },
+    "insights": {
+      "title": "Wnioski ze Spotkań",
+      "subtitle": "Wnioski ze Spotkań",
+      "busiestDay": "Trendy Spotkań (Dzienne)",
+      "busiestWeekday": "Trendy Spotkań (Tygodniowe)",
+      "avgDuration": "Łączny Czas",
+      "mostActivePeriod": "Trendy Spotkań (Miesięczne)",
+      "totalDecisions": "Wnioski ze Spotkań (1)",
+      "totalFollowUps": "Wnioski ze Spotkań (2)",
+      "completionRate": "Ukończono %",
+      "topActionMeetings": "Wszystkie Spotkania — Zadania",
+      "meetingsCount": "{{count}} Wszystkie Spotkania",
+      "tasksCount": "{{completed}} / {{total}} Ukończono",
+      "noTopMeetings": "Zadania: 0"
+    },
+    "empty": {
+      "title": "Analityka Spotkań: 0",
+      "body": "Wszystkie Spotkania / Resetuj Filtry",
+      "uploadCta": "Wszystkie Spotkania"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — Analityka Spotkań",
+      "generatedOn": "Analityka Spotkań",
+      "appliedFilters": "Resetuj Filtry",
+      "filterAllTime": "Cały czas",
+      "sectionOverview": "Wszystkie Spotkania",
+      "sectionDuration": "Łączny Czas",
+      "sectionActions": "Zadania",
+      "sectionTrends": "Trendy Spotkań",
+      "sectionInsights": "Wnioski ze Spotkań",
+      "colMetric": "Analityka Spotkań",
+      "colValue": "Zadania",
+      "colPeriod": "Miesięczne",
+      "colTotal": "Wszystkie Spotkania",
+      "colCompleted": "Ukończono",
+      "colProcessing": "W Toku",
+      "colFailed": "Zaległe"
+    },
+    "reportLoginRequired": "Zaloguj się, aby generować i pobierać prywatne raporty analityczne."
   }
-}
+};
 
-export default pl
+export default pl;

@@ -47,7 +47,9 @@ const pt = {
     "errorTitle": "Falha ao carregar página",
     "errorFallback": "Não foi possível carregar esta página.",
     "tryAgain": "Tentar novamente",
-    "reloadApp": "Recarregar aplicativo"
+    "reloadApp": "Recarregar aplicativo",
+    "analytics": "Análises de Reuniões",
+    "reminders": "Lembretes"
   },
   "nav": {
     "primaryNavigation": "Navegação principal",
@@ -61,7 +63,10 @@ const pt = {
     "openMenu": "Abrir menu de navegação",
     "closeMenu": "Fechar menu de navegação",
     "authenticatedUser": "Usuário autenticado",
-    "account": "Conta"
+    "account": "Conta",
+    "analytics": "Análises de Reuniões",
+    "reminders": "Lembretes",
+    "loginButton": "Entrar"
   },
   "topbar": {
     "apiConnected": "API conectada",
@@ -146,7 +151,10 @@ const pt = {
       "invalidOrExpiredToken": "Este link de redefinição de senha é inválido ou expirou.",
       "requestNewLink": "Solicitar novo link",
       "resetErrorFallback": "Não foi possível atualizar a senha. Solicite um novo link e tente novamente.",
-      "resetSuccess": "Senha atualizada com sucesso. Entre com sua nova senha."
+      "resetSuccess": "Senha atualizada com sucesso. Entre com sua nova senha.",
+      "resendLinkSubmit": "Reenviar link de redefinição",
+      "resendLinkIn": "Reenviar link em {{seconds}}s",
+      "resendAvailableIn": "Reenvio disponível em {{seconds}} segundos"
     },
     "notices": {
       "sessionExpired": "Sua sessão expirou. Entre novamente.",
@@ -192,15 +200,16 @@ const pt = {
     "recentMeetingsTitle": "Reuniões recentes",
     "recentMeetingsSubtitle": "Últimas gravações do seu espaço de trabalho",
     "viewAll": "Ver tudo",
-    "noMeetingsTitle": "Nenhuma reunião ainda",
+    "noMeetingsTitle": "Nenhuma reunião enviada ainda.",
     "noMeetingsBody": "Envie uma gravação de áudio para gerar transcrições, resumos e tarefas.",
     "recentActivityTitle": "Atividade recente",
     "recentActivitySubtitle": "Reuniões recentes e itens de ação extraídos",
-    "noActivityTitle": "Nenhuma atividade recente ainda",
+    "noActivityTitle": "Nenhuma atividade recente.",
     "noActivityBody": "A atividade aparecerá aqui após enviar ou processar sua primeira reunião.",
     "activityMeetingSubtitle": "Reunião • {{date}}",
     "activityActionFrom": "Tarefa de {{title}}",
-    "activityActionMeeting": "Tarefa • Reunião #{{id}}"
+    "activityActionMeeting": "Tarefa • Reunião #{{id}}",
+    "welcomeGuest": "Bem-vindo ao Meeting Mate"
   },
   "meetings": {
     "heading": "Suas reuniões",
@@ -308,7 +317,8 @@ const pt = {
       "emptyFile": "O arquivo selecionado está vazio (0 bytes).",
       "exceedsLimit": "O tamanho ({{size}}) excede o limite de 1 GB (1,000,000,000 bytes).",
       "invalidHeader": "O cabeçalho do arquivo não corresponde a uma gravação {{format}} válida."
-    }
+    },
+    "loginRequired": "Faça login para enviar e processar suas gravações de reunião."
   },
   "meetingDetails": {
     "backToMeetings": "Voltar para reuniões",
@@ -675,7 +685,8 @@ const pt = {
       "validDateError": "Selecione uma data válida (YYYY-MM-DD).",
       "timesRequiredError": "Hora de início e término são obrigatórias.",
       "endAfterStartError": "A hora de término deve ser após o início."
-    }
+    },
+    "loginRequired": "Faça login para gerenciar seus eventos do calendário."
   },
   "notifications": {
     "title": "Notificações, Lembretes e Acompanhamentos",
@@ -808,7 +819,8 @@ const pt = {
       "setReminder": "Definir lembrete",
       "prefillTitle": "Acompanhamento: {{snippet}}",
       "prefillMessage": "Acompanhamento de {{meeting}}: {{description}}"
-    }
+    },
+    "loginRequired": "Faça login para gerenciar suas notificações e lembretes."
   },
   "settings": {
     "title": "Preferências de conta e idioma",
@@ -838,8 +850,12 @@ const pt = {
       "confirmNewPasswordPlaceholder": "Digite a nova senha novamente",
       "updatePasswordButton": "Atualizar senha",
       "passwordSaved": "Senha atualizada com sucesso.",
-      "passwordError": "Não foi possível atualizar a senha."
-    }
+      "passwordError": "Não foi possível atualizar a senha.",
+      "loginRequired": "Faça login para atualizar sua senha."
+    },
+    "loginRequired": "Faça login para salvar as configurações da sua conta.",
+    "guestProfileTitle": "Não conectado",
+    "guestProfileSubtitle": "Use o botão Entrar na barra lateral para acessar sua conta."
   },
   "languageSelect": {
     "defaultLabel": "Idioma de destino",
@@ -856,7 +872,154 @@ const pt = {
     "defaultBadge": "Módulo pronto",
     "defaultAction": "Voltar ao painel",
     "endpointsHeading": "Endpoints conectados (camada de serviço configurada)"
+  },
+  "assistant": {
+    "windowTitle": "Assistente de IA Meeting Mate",
+    "launcherAria": "Abrir Assistente de IA Meeting Mate",
+    "onlineStatus": "Online",
+    "clearButton": "Limpar conversa",
+    "minimizeButton": "Minimizar assistente",
+    "closeButton": "Fechar assistente",
+    "welcomeMessage": "Olá! Sou o seu Assistente de IA do Meeting Mate. Pergunte qualquer coisa sobre suas reuniões anteriores!",
+    "inputPlaceholder": "Pergunte sobre suas reuniões...",
+    "inputAria": "Pergunte sobre suas reuniões",
+    "sendButton": "Enviar mensagem",
+    "loadingReply": "Pesquisando suas reuniões e gerando resposta...",
+    "errorFallback": "Não foi possível obter uma resposta agora. Tente novamente.",
+    "emptyAnswerFallback": "Não consegui encontrar essa informação nas suas reuniões salvas.",
+    "suggestionsHeading": "Experimente perguntar",
+    "suggestions": {
+      "summarize": "Resuma minhas reuniões anteriores.",
+      "pendingActions": "Mostre todos os itens de ação pendentes.",
+      "lastDecisions": "Quais decisões foram tomadas na minha última reunião?"
+    },
+    "sources": {
+      "heading": "Fontes",
+      "types": {
+        "summary": "Resumo da reunião",
+        "transcript": "Transcrição",
+        "decision": "Decisão",
+        "action_item": "Item de ação",
+        "follow_up": "Acompanhamento",
+        "translation": "Tradução",
+        "suggestion": "Sugestão de IA"
+      }
+    },
+    "loginRequired": "Faça login para perguntar ao Assistente de IA do Meeting Mate."
+  },
+  "analytics": {
+    "badge": "Central de Análises",
+    "title": "Análises de Reuniões",
+    "subtitle": "Análises de Reuniões — Total de Reuniões, Duração Total, Itens de Ação",
+    "downloadReport": "Baixar Relatório Analítico",
+    "downloadingReport": "Baixar Relatório Analítico...",
+    "reportReady": "Baixar Relatório Analítico (PDF)",
+    "reportFailed": "Baixar Relatório Analítico - Retry",
+    "loadErrorTitle": "Análises de Reuniões",
+    "filters": {
+      "title": "Análises de Reuniões",
+      "rangeLabel": "Todo o período",
+      "presets": {
+        "7d": "Últimos 7 dias",
+        "30d": "Últimos 30 dias",
+        "3m": "Últimos 3 meses",
+        "6m": "Últimos 6 meses",
+        "all": "Todo o período"
+      },
+      "startDate": "Últimos 7 dias",
+      "endDate": "Últimos 30 dias",
+      "status": "Concluído / Pendente",
+      "statusAll": "Todo o período",
+      "search": "Análises de Reuniões",
+      "searchPlaceholder": "Análises de Reuniões...",
+      "reset": "Redefinir Filtros",
+      "invalidRange": "Últimos 7 dias > Últimos 30 dias"
+    },
+    "cards": {
+      "totalMeetings": "Total de Reuniões",
+      "completedMeetings": "Reuniões Concluídas",
+      "processingMeetings": "Em Andamento",
+      "failedMeetings": "Atrasado",
+      "totalDuration": "Duração Total",
+      "totalActionItems": "Itens de Ação",
+      "completedActionItems": "Concluído (Itens de Ação)",
+      "pendingActionItems": "Pendente (Itens de Ação)"
+    },
+    "duration": {
+      "title": "Análises de Reuniões — Duração Total",
+      "subtitle": "Duração Total",
+      "totalLabel": "Duração Total",
+      "averageLabel": "Duração Total (Avg)",
+      "longestLabel": "Duração Total (Max)",
+      "shortestLabel": "Duração Total (Min)",
+      "noDurationData": "Duração Total: 0",
+      "chartAvg": "Duração Total (Avg)",
+      "chartTotal": "Duração Total",
+      "chartMeetingsCount": "{{count}} Total de Reuniões"
+    },
+    "actions": {
+      "title": "Itens de Ação",
+      "subtitle": "Concluído, Em Andamento, Pendente, Atrasado",
+      "completionRate": "Concluído %",
+      "donutTitle": "Concluído / Pendente",
+      "barTitle": "Concluído vs Pendente",
+      "completed": "Concluído",
+      "inProgress": "Em Andamento",
+      "pending": "Pendente",
+      "overdue": "Atrasado",
+      "noActionItems": "Itens de Ação: 0"
+    },
+    "trends": {
+      "title": "Tendências de Reuniões",
+      "subtitle": "Diário / Semanal / Mensal",
+      "daily": "Diário",
+      "weekly": "Semanal",
+      "monthly": "Mensal",
+      "totalSeries": "Total de Reuniões",
+      "completedSeries": "Concluído",
+      "failedSeries": "Atrasado",
+      "noTrends": "Tendências de Reuniões: 0"
+    },
+    "insights": {
+      "title": "Insights de Reuniões",
+      "subtitle": "Insights de Reuniões",
+      "busiestDay": "Tendências de Reuniões (Diário)",
+      "busiestWeekday": "Tendências de Reuniões (Semanal)",
+      "avgDuration": "Duração Total",
+      "mostActivePeriod": "Tendências de Reuniões (Mensal)",
+      "totalDecisions": "Insights de Reuniões (1)",
+      "totalFollowUps": "Insights de Reuniões (2)",
+      "completionRate": "Concluído %",
+      "topActionMeetings": "Total de Reuniões — Itens de Ação",
+      "meetingsCount": "{{count}} Total de Reuniões",
+      "tasksCount": "{{completed}} / {{total}} Concluído",
+      "noTopMeetings": "Itens de Ação: 0"
+    },
+    "empty": {
+      "title": "Análises de Reuniões: 0",
+      "body": "Total de Reuniões / Redefinir Filtros",
+      "uploadCta": "Total de Reuniões"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — Análises de Reuniões",
+      "generatedOn": "Análises de Reuniões",
+      "appliedFilters": "Redefinir Filtros",
+      "filterAllTime": "Todo o período",
+      "sectionOverview": "Total de Reuniões",
+      "sectionDuration": "Duração Total",
+      "sectionActions": "Itens de Ação",
+      "sectionTrends": "Tendências de Reuniões",
+      "sectionInsights": "Insights de Reuniões",
+      "colMetric": "Análises de Reuniões",
+      "colValue": "Itens de Ação",
+      "colPeriod": "Mensal",
+      "colTotal": "Total de Reuniões",
+      "colCompleted": "Concluído",
+      "colProcessing": "Em Andamento",
+      "colFailed": "Atrasado"
+    },
+    "reportLoginRequired": "Faça login para gerar e baixar relatórios analíticos privados."
   }
-}
+};
 
-export default pt
+export default pt;

@@ -15,6 +15,7 @@ import {
 import { useTranslation } from '../../hooks/useTranslation'
 import { Button } from '../common/Button'
 import { Card } from '../common/Card'
+import { FormattedContent } from '../common/FormattedContent'
 import { StatusBadge } from '../common/StatusBadge'
 import {
   formatUtcTimestampInTimezone,
@@ -198,7 +199,7 @@ export function RemindersSection({
                   <div className="min-w-0 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <h4 dir="auto" className="text-sm font-semibold text-white">
-                        {rem.title}
+                        <FormattedContent content={rem.title} inline size="sm" />
                       </h4>
                       <StatusBadge tone={statusMeta.tone} dot>
                         {statusMeta.label}
@@ -208,9 +209,9 @@ export function RemindersSection({
                       </StatusBadge>
                     </div>
 
-                    <p dir="auto" className="text-sm text-slate-300">
-                      {rem.message}
-                    </p>
+                    <div className="text-sm text-slate-300">
+                      <FormattedContent content={rem.message} size="sm" />
+                    </div>
 
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400">
                       <span className="inline-flex items-center gap-1">

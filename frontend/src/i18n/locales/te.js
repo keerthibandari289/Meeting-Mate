@@ -47,7 +47,9 @@ const te = {
     "errorTitle": "పేజీ లోడ్ చేయడంలో విఫలమైంది",
     "errorFallback": "ఈ పేజీని లోడ్ చేయడం సాధ్యం కాలేదు.",
     "tryAgain": "మళ్ళీ ప్రయత్నించండి",
-    "reloadApp": "యాప్ రీలోడ్ చేయండి"
+    "reloadApp": "యాప్ రీలోడ్ చేయండి",
+    "analytics": "సమావేశ విశ్లేషణలు",
+    "reminders": "రిమైండర్లు"
   },
   "nav": {
     "primaryNavigation": "ప్రధాన నావిగేషన్",
@@ -61,7 +63,10 @@ const te = {
     "openMenu": "నావిగేషన్ మెనూ తెరవండి",
     "closeMenu": "నావిగేషన్ మెనూ మూసివేయండి",
     "authenticatedUser": "ధృవీకరించిన వినియోగదారు",
-    "account": "ఖాతా"
+    "account": "ఖాతా",
+    "analytics": "సమావేశ విశ్లేషణలు",
+    "reminders": "రిమైండర్లు",
+    "loginButton": "లాగిన్"
   },
   "topbar": {
     "apiConnected": "API కనెక్ట్ అయింది",
@@ -146,7 +151,10 @@ const te = {
       "invalidOrExpiredToken": "ఈ పాస్‌వర్డ్ రీసెట్ లింక్ చెల్లనిది లేదా గడువు ముగిసింది.",
       "requestNewLink": "కొత్త రీసెట్ లింక్ కోరండి",
       "resetErrorFallback": "పాస్‌వర్డ్ నవీకరించలేకపోయాము. కొత్త లింక్ కోరి మళ్లీ ప్రయత్నించండి.",
-      "resetSuccess": "పాస్‌వర్డ్ విజయవంతంగా నవీకరించబడింది. మీ కొత్త పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయండి."
+      "resetSuccess": "పాస్‌వర్డ్ విజయవంతంగా నవీకరించబడింది. మీ కొత్త పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయండి.",
+      "resendLinkSubmit": "రీసెట్ లింక్ మళ్లీ పంపండి",
+      "resendLinkIn": "{{seconds}}సె లో లింక్ మళ్లీ పంపండి",
+      "resendAvailableIn": "{{seconds}} సెకన్లలో మళ్లీ పంపవచ్చు"
     },
     "notices": {
       "sessionExpired": "మీ సెషన్ గడువు ముగిసింది. దయచేసి మళ్ళీ సైన్ ఇన్ చేయండి.",
@@ -192,15 +200,16 @@ const te = {
     "recentMeetingsTitle": "ఇటీవలి సమావేశాలు",
     "recentMeetingsSubtitle": "మీ కార్యస్థలం నుండి తాజా రికార్డింగ్‌లు",
     "viewAll": "అన్నీ చూడండి",
-    "noMeetingsTitle": "ఇంకా సమావేశాలు లేవు",
+    "noMeetingsTitle": "ఇంకా సమావేశాలు ఏవీ అప్‌లోడ్ చేయబడలేదు.",
     "noMeetingsBody": "ట్రాన్స్‌క్రిప్ట్‌లు, సారాంశాలు మరియు కార్యాచరణ అంశాలను రూపొందించడానికి ఆడియో రికార్డింగ్‌ను అప్‌లోడ్ చేయండి.",
     "recentActivityTitle": "ఇటీవలి కార్యకలాపం",
     "recentActivitySubtitle": "ఇటీవలి సమావేశాలు మరియు వెలికితీసిన కార్యాచరణ అంశాలు",
-    "noActivityTitle": "ఇంకా ఇటీవలి కార్యకలాపం లేదు",
+    "noActivityTitle": "ఇటీవలి కార్యకలాపాలు లేవు.",
     "noActivityBody": "మీరు మొదటి సమావేశాన్ని అప్‌లోడ్ చేసినప్పుడు లేదా ప్రాసెస్ చేసినప్పుడు కార్యకలాపం ఇక్కడ కనిపిస్తుంది.",
     "activityMeetingSubtitle": "సమావేశం • {{date}}",
     "activityActionFrom": "{{title}} నుండి కార్యాచరణ అంశం",
-    "activityActionMeeting": "కార్యాచరణ అంశం • సమావేశం #{{id}}"
+    "activityActionMeeting": "కార్యాచరణ అంశం • సమావేశం #{{id}}",
+    "welcomeGuest": "Meeting Mate కు స్వాగతం"
   },
   "meetings": {
     "heading": "మీ సమావేశాలు",
@@ -308,7 +317,8 @@ const te = {
       "emptyFile": "ఎంచుకున్న ఆడియో ఫైల్ ఖాళీగా ఉంది (0 బైట్‌లు).",
       "exceedsLimit": "ఫైల్ పరిమాణం ({{size}}) 1 GB (1,000,000,000 బైట్‌లు) బ్యాకెండ్ పరిమితిని మించిపోయింది.",
       "invalidHeader": "ఫైల్ హెడర్ సరైన {{format}} రికార్డింగ్‌తో సరిపోలడం లేదు."
-    }
+    },
+    "loginRequired": "మీ సమావేశ రికార్డింగ్‌లను అప్‌లోడ్ చేసి ప్రాసెస్ చేయడానికి దయచేసి లాగిన్ చేయండి."
   },
   "meetingDetails": {
     "backToMeetings": "సమావేశాలకు తిరిగి వెళ్ళండి",
@@ -675,7 +685,8 @@ const te = {
       "validDateError": "దయచేసి సరైన ఈవెంట్ తేదీని (YYYY-MM-DD) ఎంచుకోండి.",
       "timesRequiredError": "ప్రారంభ మరియు ముగింపు సమయాలు అవసరం.",
       "endAfterStartError": "ముగింపు సమయం ప్రారంభ సమయం తర్వాత ఉండాలి."
-    }
+    },
+    "loginRequired": "మీ క్యాలెండర్ ఈవెంట్‌లను నిర్వహించడానికి దయచేసి లాగిన్ చేయండి."
   },
   "notifications": {
     "title": "నోటిఫికేషన్లు, రిమైండర్లు & ఫాలో-అప్‌లు",
@@ -808,7 +819,8 @@ const te = {
       "setReminder": "రిమైండర్ సెట్ చేయండి",
       "prefillTitle": "ఫాలో-అప్: {{snippet}}",
       "prefillMessage": "{{meeting}} కోసం ఫాలో-అప్: {{description}}"
-    }
+    },
+    "loginRequired": "మీ నోటిఫికేషన్లు మరియు రిమైండర్‌లను నిర్వహించడానికి లాగిన్ చేయండి."
   },
   "settings": {
     "title": "ఖాతా & భాషా ప్రాధాన్యతలు",
@@ -838,8 +850,12 @@ const te = {
       "confirmNewPasswordPlaceholder": "మీ కొత్త పాస్‌వర్డ్‌ను మళ్లీ నమోదు చేయండి",
       "updatePasswordButton": "పాస్‌వర్డ్ నవీకరించండి",
       "passwordSaved": "పాస్‌వర్డ్ విజయవంతంగా అప్‌డేట్ చేయబడింది.",
-      "passwordError": "పాస్‌వర్డ్‌ను అప్‌డేట్ చేయలేకపోయాము."
-    }
+      "passwordError": "పాస్‌వర్డ్‌ను అప్‌డేట్ చేయలేకపోయాము.",
+      "loginRequired": "మీ పాస్‌వర్డ్‌ను అప్‌డేట్ చేయడానికి దయచేసి లాగిన్ చేయండి."
+    },
+    "loginRequired": "మీ ఖాతా సెట్టింగ్‌లను సేవ్ చేయడానికి దయచేసి లాగిన్ చేయండి.",
+    "guestProfileTitle": "సైన్ ఇన్ కాలేదు",
+    "guestProfileSubtitle": "మీ ఖాతాను యాక్సెస్ చేయడానికి సైడ్‌బార్‌లోని లాగిన్ బటన్‌ను ఉపయోగించండి."
   },
   "languageSelect": {
     "defaultLabel": "లక్ష్య భాష",
@@ -856,7 +872,154 @@ const te = {
     "defaultBadge": "మాడ్యూల్ షెల్ సిద్ధం",
     "defaultAction": "డాష్‌బోర్డ్‌కు తిరిగి వెళ్ళండి",
     "endpointsHeading": "కనెక్ట్ చేసిన బ్యాకెండ్ ఎండ్‌పాయింట్‌లు (సర్వీస్ లేయర్ కాన్ఫిగర్ చేయబడింది)"
+  },
+  "assistant": {
+    "windowTitle": "Meeting Mate AI సహాయకుడు",
+    "launcherAria": "Meeting Mate AI సహాయకుడిని తెరవండి",
+    "onlineStatus": "ఆన్‌లైన్",
+    "clearButton": "సంభాషణను క్లియర్ చేయండి",
+    "minimizeButton": "సహాయకుడిని చిన్నది చేయండి",
+    "closeButton": "సహాయకుడిని మూసివేయండి",
+    "welcomeMessage": "హలో! నేను మీ Meeting Mate AI సహాయకుడిని. మీ గత మీటింగ్‌ల గురించి ఏదైనా అడగండి!",
+    "inputPlaceholder": "మీ మీటింగ్‌ల గురించి అడగండి...",
+    "inputAria": "మీ మీటింగ్‌ల గురించి అడగండి",
+    "sendButton": "సందేశం పంపండి",
+    "loadingReply": "మీ మీటింగ్‌లను శోధించి సమాధానం రూపొందిస్తోంది...",
+    "errorFallback": "ప్రస్తుతం సమాధానం పొందలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.",
+    "emptyAnswerFallback": "మీరు సేవ్ చేసిన మీటింగ్‌లలో ఈ సమాచారం కనిపించలేదు.",
+    "suggestionsHeading": "వీటిని అడగండి",
+    "suggestions": {
+      "summarize": "నా గత మీటింగ్‌లను సంగ్రహించండి.",
+      "pendingActions": "పెండింగ్‌లో ఉన్న అన్ని యాక్షన్ అంశాలను చూపండి.",
+      "lastDecisions": "నా చివరి మీటింగ్‌లో ఏ నిర్ణయాలు తీసుకున్నారు?"
+    },
+    "sources": {
+      "heading": "మూలాలు",
+      "types": {
+        "summary": "మీటింగ్ సారాంశం",
+        "transcript": "ట్రాన్స్‌క్రిప్ట్",
+        "decision": "నిర్ణయం",
+        "action_item": "యాక్షన్ అంశం",
+        "follow_up": "ఫాలో-అప్",
+        "translation": "అనువాదం",
+        "suggestion": "AI సూచన"
+      }
+    },
+    "loginRequired": "Meeting Mate AI అసిస్టెంట్‌ను అడగడానికి దయచేసి లాగిన్ చేయండి."
+  },
+  "analytics": {
+    "badge": "విశ్లేషణ కేంద్రం",
+    "title": "సమావేశ విశ్లేషణలు",
+    "subtitle": "సమావేశాల వేగం, వ్యవధి గణాంకాలు, కార్యాచరణ అంశాలు మరియు ముఖ్య అంతర్దృష్టులను ట్రాక్ చేయండి.",
+    "downloadReport": "విశ్లేషణ నివేదిక డౌన్‌లోడ్ చేయండి",
+    "downloadingReport": "PDF రూపొందుతోంది...",
+    "reportReady": "విశ్లేషణ PDF నివేదిక విజయవంతంగా డౌన్‌లోడ్ అయింది.",
+    "reportFailed": "విశ్లేషణ PDF నివేదిక రూపొందించడంలో విఫలమైంది.",
+    "loadErrorTitle": "విశ్లేషణలను లోడ్ చేయడం సాధ్యం కాలేదు",
+    "filters": {
+      "title": "విశ్లేషణ ఫిల్టర్లు",
+      "rangeLabel": "సమయ పరిధి",
+      "presets": {
+        "7d": "గత 7 రోజులు",
+        "30d": "గత 30 రోజులు",
+        "3m": "గత 3 నెలలు",
+        "6m": "గత 6 నెలలు",
+        "all": "అన్ని కాలాలు"
+      },
+      "startDate": "ప్రారంభ తేదీ",
+      "endDate": "ముగింపు తేదీ",
+      "status": "సమావేశ స్థితి",
+      "statusAll": "అన్ని స్థితులు",
+      "search": "సమావేశ శీర్షిక శోధన",
+      "searchPlaceholder": "శీర్షికతో ఫిల్టర్ చేయండి...",
+      "reset": "ఫిల్టర్లను రీసెట్ చేయండి",
+      "invalidRange": "ప్రారంభ తేదీ ముగింపు తేదీ తర్వాత ఉండకూడదు."
+    },
+    "cards": {
+      "totalMeetings": "మొత్తం సమావేశాలు",
+      "completedMeetings": "పూర్తయిన సమావేశాలు",
+      "processingMeetings": "ప్రాసెసింగ్ సమావేశాలు",
+      "failedMeetings": "విఫలమైన సమావేశాలు",
+      "totalDuration": "మొత్తం సమావేశ వ్యవధి",
+      "totalActionItems": "మొత్తం కార్యాచరణలు",
+      "completedActionItems": "పూర్తయిన కార్యాచరణలు",
+      "pendingActionItems": "పెండింగ్ కార్యాచరణలు"
+    },
+    "duration": {
+      "title": "సమావేశ వ్యవధి విశ్లేషణ",
+      "subtitle": "సమయానుగుణంగా మొత్తం, సగటు, అతి తక్కువ మరియు అతి ఎక్కువ వ్యవధులు.",
+      "totalLabel": "మొత్తం వ్యవధి",
+      "averageLabel": "సగటు వ్యవధి",
+      "longestLabel": "అతిపెద్ద సమావేశం",
+      "shortestLabel": "అతిచిన్న సమావేశం",
+      "noDurationData": "ఎంచుకున్న ఫిల్టర్లకు రికార్డ్ చేసిన వ్యవధులు లేవు.",
+      "chartAvg": "సగటు వ్యవధి",
+      "chartTotal": "మొత్తం వ్యవధి",
+      "chartMeetingsCount": "{{count}} సమావేశాలు"
+    },
+    "actions": {
+      "title": "కార్యాచరణ అంశాల విశ్లేషణ",
+      "subtitle": "పూర్తయిన, ప్రగతిలో ఉన్న, పెండింగ్ మరియు గడువు దాటిన పనుల వివరాలు.",
+      "completionRate": "మొత్తం పని పూర్తి రేటు",
+      "donutTitle": "స్థితి విభజన",
+      "barTitle": "పూర్తయినవి vs పెండింగ్ & గడువు దాటినవి",
+      "completed": "పూర్తయినవి",
+      "inProgress": "ప్రగతిలో",
+      "pending": "పెండింగ్",
+      "overdue": "గడువు దాటినవి",
+      "noActionItems": "ఎంచుకున్న ఫిల్టర్లకు కార్యాచరణ అంశాలు లేవు."
+    },
+    "trends": {
+      "title": "సమావేశ ధోరణులు",
+      "subtitle": "సమయానుగుణంగా సమావేశాల సంఖ్య మరియు పూర్తయిన vs విఫలమైన స్థితి.",
+      "daily": "రోజువారీ",
+      "weekly": "వారానికి",
+      "monthly": "నెలవారీ",
+      "totalSeries": "మొత్తం",
+      "completedSeries": "పూర్తయినవి",
+      "failedSeries": "విఫలమైనవి",
+      "noTrends": "ఈ ఎంపికకు ధోరణి డేటా అందుబాటులో లేదు."
+    },
+    "insights": {
+      "title": "సమావేశ అంతర్దృష్టులు",
+      "subtitle": "మీ నిల్వ చేసిన సమావేశాల నుండి నేరుగా పొందిన డేటా ఆధారిత పరిశీలనలు.",
+      "busiestDay": "అత్యంత రద్దీగా ఉన్న రోజు",
+      "busiestWeekday": "అత్యంత క్రియాశీల వారపు రోజు",
+      "avgDuration": "సగటు సమావేశ వ్యవధి",
+      "mostActivePeriod": "అత్యంత క్రియాశీల కాలం",
+      "totalDecisions": "మొత్తం నమోదు చేసిన నిర్ణయాలు",
+      "totalFollowUps": "మొత్తం తదుపరి అంశాలు",
+      "completionRate": "కార్యాచరణ పూర్తి రేటు",
+      "topActionMeetings": "అత్యధిక కార్యాచరణలు గల సమావేశాలు",
+      "meetingsCount": "{{count}} సమావేశాలు",
+      "tasksCount": "{{completed}} / {{total}} పూర్తయ్యాయి",
+      "noTopMeetings": "ఇంకా కార్యాచరణ అంశాలు ఉన్న సమావేశాలు లేవు."
+    },
+    "empty": {
+      "title": "ఇంకా విశ్లేషణ డేటా లేదు",
+      "body": "విశ్లేషణ చూడటానికి సమావేశాన్ని అప్‌లోడ్ చేయండి లేదా ఫిల్టర్లను మార్చండి.",
+      "uploadCta": "సమావేశం అప్‌లోడ్"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate విశ్లేషణ నివేదిక",
+      "generatedOn": "రూపొందించిన తేదీ",
+      "appliedFilters": "అన్వయించిన ఫిల్టర్లు",
+      "filterAllTime": "అన్ని కాలాలు",
+      "sectionOverview": "విశ్లేషణ సారాంశం",
+      "sectionDuration": "సమావేశ వ్యవధి గణాంకాలు",
+      "sectionActions": "కార్యాచరణ గణాంకాలు",
+      "sectionTrends": "సమావేశ ధోరణులు",
+      "sectionInsights": "సమావేశ అంతర్దృష్టులు",
+      "colMetric": "కొలమానం",
+      "colValue": "విలువ",
+      "colPeriod": "కాలం",
+      "colTotal": "మొత్తం",
+      "colCompleted": "పూర్తయినవి",
+      "colProcessing": "ప్రాసెసింగ్",
+      "colFailed": "విఫలమైనవి"
+    },
+    "reportLoginRequired": "ప్రైవేట్ విశ్లేషణ నివేదికలను రూపొందించి డౌన్‌లోడ్ చేయడానికి లాగిన్ చేయండి."
   }
-}
+};
 
-export default te
+export default te;

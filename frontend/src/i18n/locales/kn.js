@@ -47,7 +47,9 @@ const kn = {
     "errorTitle": "ಪುಟವನ್ನು ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
     "errorFallback": "ಈ ಪುಟವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
     "tryAgain": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
-    "reloadApp": "ಆ್ಯಪ್ ಮರುಲೋಡ್ ಮಾಡಿ"
+    "reloadApp": "ಆ್ಯಪ್ ಮರುಲೋಡ್ ಮಾಡಿ",
+    "analytics": "ಸಭೆ ವಿಶ್ಲೇಷಣೆ",
+    "reminders": "ಜ್ಞಾಪನೆಗಳು"
   },
   "nav": {
     "primaryNavigation": "ಪ್ರಾಥಮಿಕ ನ್ಯಾವಿಗೇಷನ್",
@@ -61,7 +63,10 @@ const kn = {
     "openMenu": "ನ್ಯಾವಿಗೇಷನ್ ಮೆನು ತೆರೆಯಿರಿ",
     "closeMenu": "ನ್ಯಾವಿಗೇಷನ್ ಮೆನು ಮುಚ್ಚಿ",
     "authenticatedUser": "ದೃಢೀಕೃತ ಬಳಕೆದಾರ",
-    "account": "ಖಾತೆ"
+    "account": "ಖಾತೆ",
+    "analytics": "ಸಭೆ ವಿಶ್ಲೇಷಣೆ",
+    "reminders": "ಜ್ಞಾಪನೆಗಳು",
+    "loginButton": "ಲಾಗಿನ್"
   },
   "topbar": {
     "apiConnected": "API ಸಂಪರ್ಕಗೊಂಡಿದೆ",
@@ -146,7 +151,10 @@ const kn = {
       "invalidOrExpiredToken": "ಈ ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ಲಿಂಕ್ ಅಮಾನ್ಯವಾಗಿದೆ ಅಥವಾ ಅವಧಿ ಮುಗಿದಿದೆ.",
       "requestNewLink": "ಹೊಸ ಲಿಂಕ್‌ಗಾಗಿ ವಿನಂತಿಸಿ",
       "resetErrorFallback": "ಪಾಸ್‌ವರ್ಡ್ ನವೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಹೊಸ ಲಿಂಕ್ ವಿನಂತಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-      "resetSuccess": "ಪಾಸ್‌ವರ್ಡ್ ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್‌ನೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ."
+      "resetSuccess": "ಪಾಸ್‌ವರ್ಡ್ ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್‌ನೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+      "resendLinkSubmit": "ಮರುಹೊಂದಿಸುವ ಲಿಂಕ್ ಮತ್ತೆ ಕಳುಹಿಸಿ",
+      "resendLinkIn": "{{seconds}}ಸೆ ನಲ್ಲಿ ಲಿಂಕ್ ಮತ್ತೆ ಕಳುಹಿಸಿ",
+      "resendAvailableIn": "{{seconds}} ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಮತ್ತೆ ಕಳುಹಿಸಬಹುದು"
     },
     "notices": {
       "sessionExpired": "ನಿಮ್ಮ ಸೆಷನ್ ಅವಧಿ ಮುಗಿದಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.",
@@ -192,15 +200,16 @@ const kn = {
     "recentMeetingsTitle": "ಇತ್ತೀಚಿನ ಸಭೆಗಳು",
     "recentMeetingsSubtitle": "ನಿಮ್ಮ ಕಾರ್ಯಕ್ಷೇತ್ರದಿಂದ ಇತ್ತೀಚಿನ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು",
     "viewAll": "ಎಲ್ಲವನ್ನೂ ನೋಡಿ",
-    "noMeetingsTitle": "ಇನ್ನೂ ಸಭೆಗಳಿಲ್ಲ",
+    "noMeetingsTitle": "ಇನ್ನೂ ಯಾವುದೇ ಸಭೆಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗಿಲ್ಲ.",
     "noMeetingsBody": "ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್‌ಗಳು, ಸಾರಾಂಶಗಳು ಮತ್ತು ಕ್ರಿಯಾ ಅಂಶಗಳನ್ನು ರಚಿಸಲು ಆಡಿಯೋ ರೆಕಾರ್ಡಿಂಗ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
     "recentActivityTitle": "ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆ",
     "recentActivitySubtitle": "ಇತ್ತೀಚಿನ ಸಭೆಗಳು ಮತ್ತು ಹೊರತೆಗೆದ ಕ್ರಿಯಾ ಅಂಶಗಳು",
-    "noActivityTitle": "ಇನ್ನೂ ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆ ಇಲ್ಲ",
+    "noActivityTitle": "ಇತ್ತೀಚಿನ ಯಾವುದೇ ಚಟುವಟಿಕೆ ಇಲ್ಲ.",
     "noActivityBody": "ನೀವು ಮೊದಲ ಸಭೆಯನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿದಾಗ ಅಥವಾ ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಿದಾಗ ಚಟುವಟಿಕೆ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.",
     "activityMeetingSubtitle": "ಸಭೆ • {{date}}",
     "activityActionFrom": "{{title}} ನಿಂದ ಕ್ರಿಯಾ ಅಂಶ",
-    "activityActionMeeting": "ಕ್ರಿಯಾ ಅಂಶ • ಸಭೆ #{{id}}"
+    "activityActionMeeting": "ಕ್ರಿಯಾ ಅಂಶ • ಸಭೆ #{{id}}",
+    "welcomeGuest": "Meeting Mate ಗೆ ಸ್ವಾಗತ"
   },
   "meetings": {
     "heading": "ನಿಮ್ಮ ಸಭೆಗಳು",
@@ -308,7 +317,8 @@ const kn = {
       "emptyFile": "ಆಯ್ಕೆಮಾಡಿದ ಆಡಿಯೋ ಫೈಲ್ ಖಾಲಿಯಾಗಿದೆ (0 ಬೈಟ್‌ಗಳು).",
       "exceedsLimit": "ಫೈಲ್ ಗಾತ್ರ ({{size}}) 1 GB (1,000,000,000 ಬೈಟ್‌ಗಳು) ಬ್ಯಾಕೆಂಡ್ ಮಿತಿಯನ್ನು ಮೀರಿದೆ.",
       "invalidHeader": "ಫೈಲ್ ಹೆಡರ್ ಮಾನ್ಯ {{format}} ರೆಕಾರ್ಡಿಂಗ್‌ಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ."
-    }
+    },
+    "loginRequired": "ನಿಮ್ಮ ಸಭೆಯ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಮತ್ತು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲು ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಮಾಡಿ."
   },
   "meetingDetails": {
     "backToMeetings": "ಸಭೆಗಳಿಗೆ ಹಿಂತಿರುಗಿ",
@@ -675,7 +685,8 @@ const kn = {
       "validDateError": "ದಯವಿಟ್ಟು ಮಾನ್ಯ ಈವೆಂಟ್ ದಿನಾಂಕವನ್ನು (YYYY-MM-DD) ಆಯ್ಕೆಮಾಡಿ.",
       "timesRequiredError": "ಪ್ರಾರಂಭ ಮತ್ತು ಮುಕ್ತಾಯ ಸಮಯ ಅಗತ್ಯವಿದೆ.",
       "endAfterStartError": "ಮುಕ್ತಾಯ ಸಮಯ ಪ್ರಾರಂಭ ಸಮಯದ ನಂತರ ಇರಬೇಕು."
-    }
+    },
+    "loginRequired": "ನಿಮ್ಮ ಕ್ಯಾಲೆಂಡರ್ ಈವೆಂಟ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಲು ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಮಾಡಿ."
   },
   "notifications": {
     "title": "ಅಧಿಸೂಚನೆಗಳು, ಜ್ಞಾಪನೆಗಳು & ಫಾಲೋ-ಅಪ್‌ಗಳು",
@@ -808,7 +819,8 @@ const kn = {
       "setReminder": "ಜ್ಞಾಪನೆ ಹೊಂದಿಸಿ",
       "prefillTitle": "ಫಾಲೋ-ಅಪ್: {{snippet}}",
       "prefillMessage": "{{meeting}} ಗಾಗಿ ಫಾಲೋ-ಅಪ್: {{description}}"
-    }
+    },
+    "loginRequired": "ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ಜ್ಞಾಪನೆಗಳನ್ನು ನಿರ್ವಹಿಸಲು ಲಾಗಿನ್ ಮಾಡಿ."
   },
   "settings": {
     "title": "ಖಾತೆ & ಭಾಷಾ ಆದ್ಯತೆಗಳು",
@@ -838,8 +850,12 @@ const kn = {
       "confirmNewPasswordPlaceholder": "ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತೆ ನಮೂದಿಸಿ",
       "updatePasswordButton": "ಪಾಸ್‌ವರ್ಡ್ ನವೀಕರಿಸಿ",
       "passwordSaved": "ಪಾಸ್‌ವರ್ಡ್ ಯಶಸ್ವಿಯಾಗಿ ನವೀಕರಿಸಲಾಗಿದೆ.",
-      "passwordError": "ಪಾಸ್‌ವರ್ಡ್ ನವೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
-    }
+      "passwordError": "ಪಾಸ್‌ವರ್ಡ್ ನವೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+      "loginRequired": "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನವೀಕರಿಸಲು ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಮಾಡಿ."
+    },
+    "loginRequired": "ನಿಮ್ಮ ಖಾತೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಲು ದಯವಿಟ್ಟು ಲಾಗಿನ್ ಮಾಡಿ.",
+    "guestProfileTitle": "ಸೈನ್ ಇನ್ ಮಾಡಿಲ್ಲ",
+    "guestProfileSubtitle": "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಪ್ರವೇಶಿಸಲು ಸೈಡ್‌ಬಾರ್‌ನಲ್ಲಿರುವ ಲಾಗಿನ್ ಬಟನ್ ಬಳಸಿ."
   },
   "languageSelect": {
     "defaultLabel": "ಗುರಿ ಭಾಷೆ",
@@ -856,7 +872,154 @@ const kn = {
     "defaultBadge": "ಮಾಡ್ಯೂಲ್ ಶೆಲ್ ಸಿದ್ಧ",
     "defaultAction": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ",
     "endpointsHeading": "ಸಂಪರ್ಕಿತ ಬ್ಯಾಕೆಂಡ್ ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳು (ಸೇವಾ ಪದರ ಕಾನ್ಫಿಗರ್ ಆಗಿದೆ)"
+  },
+  "assistant": {
+    "windowTitle": "Meeting Mate AI ಸಹಾಯಕ",
+    "launcherAria": "Meeting Mate AI ಸಹಾಯಕವನ್ನು ತೆರೆಯಿರಿ",
+    "onlineStatus": "ಆನ್‌ಲೈನ್",
+    "clearButton": "ಸಂಭಾಷಣೆ ಅಳಿಸಿ",
+    "minimizeButton": "ಸಹಾಯಕವನ್ನು ಚಿಕ್ಕದು ಮಾಡಿ",
+    "closeButton": "ಸಹಾಯಕವನ್ನು ಮುಚ್ಚಿ",
+    "welcomeMessage": "ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ Meeting Mate AI ಸಹಾಯಕ. ನಿಮ್ಮ ಹಿಂದಿನ ಸಭೆಗಳ ಬಗ್ಗೆ ಏನನ್ನಾದರೂ ಕೇಳಿ!",
+    "inputPlaceholder": "ನಿಮ್ಮ ಸಭೆಗಳ ಬಗ್ಗೆ ಕೇಳಿ...",
+    "inputAria": "ನಿಮ್ಮ ಸಭೆಗಳ ಬಗ್ಗೆ ಕೇಳಿ",
+    "sendButton": "ಸಂದೇಶ ಕಳುಹಿಸಿ",
+    "loadingReply": "ನಿಮ್ಮ ಸಭೆಗಳನ್ನು ಹುಡುಕಿ ಉತ್ತರವನ್ನು ರಚಿಸಲಾಗುತ್ತಿದೆ...",
+    "errorFallback": "ಈಗ ಉತ್ತರವನ್ನು ಪಡೆಯಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "emptyAnswerFallback": "ನಿಮ್ಮ ಸಂಗ್ರಹಿಸಿದ ಸಭೆಗಳಲ್ಲಿ ಈ ಮಾಹಿತಿ ಕಂಡುಬಂದಿಲ್ಲ.",
+    "suggestionsHeading": "ಇವುಗಳನ್ನು ಕೇಳಿ ನೋಡಿ",
+    "suggestions": {
+      "summarize": "ನನ್ನ ಹಿಂದಿನ ಸಭೆಗಳ ಸಾರಾಂಶ ನೀಡಿ.",
+      "pendingActions": "ಬಾಕಿ ಇರುವ ಎಲ್ಲಾ ಕ್ರಿಯಾ ಅಂಶಗಳನ್ನು ತೋರಿಸಿ.",
+      "lastDecisions": "ನನ್ನ ಕೊನೆಯ ಸಭೆಯಲ್ಲಿ ಯಾವ ನಿರ್ಧಾರಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಲಾಯಿತು?"
+    },
+    "sources": {
+      "heading": "ಮೂಲಗಳು",
+      "types": {
+        "summary": "ಸಭೆಯ ಸಾರಾಂಶ",
+        "transcript": "ಲಿಪ್ಯಂತರ",
+        "decision": "ನಿರ್ಧಾರ",
+        "action_item": "ಕ್ರಿಯಾ ಅಂಶ",
+        "follow_up": "ಅನುಸರಣೆ",
+        "translation": "ಅನುವಾದ",
+        "suggestion": "AI ಸಲಹೆ"
+      }
+    },
+    "loginRequired": "Meeting Mate AI ಸಹಾಯಕರನ್ನು ಕೇಳಲು ಲಾಗಿನ್ ಮಾಡಿ."
+  },
+  "analytics": {
+    "badge": "ವಿಶ್ಲೇಷಣಾ ಕೇಂದ್ರ",
+    "title": "ಸಭೆ ವಿಶ್ಲೇಷಣೆ",
+    "subtitle": "ಸಭೆ ವಿಶ್ಲೇಷಣೆ — ಒಟ್ಟು ಸಭೆಗಳು, ಒಟ್ಟು ಅವಧಿ, ಒಟ್ಟು ಕಾರ್ಯಗಳು",
+    "downloadReport": "ವಿಶ್ಲೇಷಣಾ ವರದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+    "downloadingReport": "ವಿಶ್ಲೇಷಣಾ ವರದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ...",
+    "reportReady": "ವಿಶ್ಲೇಷಣಾ ವರದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ (PDF)",
+    "reportFailed": "ವಿಶ್ಲೇಷಣಾ ವರದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ - Retry",
+    "loadErrorTitle": "ಸಭೆ ವಿಶ್ಲೇಷಣೆ",
+    "filters": {
+      "title": "ಸಭೆ ವಿಶ್ಲೇಷಣೆ",
+      "rangeLabel": "ಎಲ್ಲಾ ಸಮಯ",
+      "presets": {
+        "7d": "ಕಳೆದ 7 ದಿನಗಳು",
+        "30d": "ಕಳೆದ 30 ದಿನಗಳು",
+        "3m": "ಕಳೆದ 3 ತಿಂಗಳು",
+        "6m": "ಕಳೆದ 6 ತಿಂಗಳು",
+        "all": "ಎಲ್ಲಾ ಸಮಯ"
+      },
+      "startDate": "ಕಳೆದ 7 ದಿನಗಳು",
+      "endDate": "ಕಳೆದ 30 ದಿನಗಳು",
+      "status": "ಪೂರ್ಣಗೊಂಡಿದೆ / ಬಾಕಿ ಇದೆ",
+      "statusAll": "ಎಲ್ಲಾ ಸಮಯ",
+      "search": "ಸಭೆ ವಿಶ್ಲೇಷಣೆ",
+      "searchPlaceholder": "ಸಭೆ ವಿಶ್ಲೇಷಣೆ...",
+      "reset": "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಮರುಹೊಂದಿಸಿ",
+      "invalidRange": "ಕಳೆದ 7 ದಿನಗಳು > ಕಳೆದ 30 ದಿನಗಳು"
+    },
+    "cards": {
+      "totalMeetings": "ಒಟ್ಟು ಸಭೆಗಳು",
+      "completedMeetings": "ಪೂರ್ಣಗೊಂಡ ಸಭೆಗಳು",
+      "processingMeetings": "ಪ್ರಗತಿಯಲ್ಲಿದೆ",
+      "failedMeetings": "ಅವಧಿ ಮೀರಿದೆ",
+      "totalDuration": "ಒಟ್ಟು ಅವಧಿ",
+      "totalActionItems": "ಒಟ್ಟು ಕಾರ್ಯಗಳು",
+      "completedActionItems": "ಪೂರ್ಣಗೊಂಡಿದೆ (ಒಟ್ಟು ಕಾರ್ಯಗಳು)",
+      "pendingActionItems": "ಬಾಕಿ ಇದೆ (ಒಟ್ಟು ಕಾರ್ಯಗಳು)"
+    },
+    "duration": {
+      "title": "ಸಭೆ ವಿಶ್ಲೇಷಣೆ — ಒಟ್ಟು ಅವಧಿ",
+      "subtitle": "ಒಟ್ಟು ಅವಧಿ",
+      "totalLabel": "ಒಟ್ಟು ಅವಧಿ",
+      "averageLabel": "ಒಟ್ಟು ಅವಧಿ (Avg)",
+      "longestLabel": "ಒಟ್ಟು ಅವಧಿ (Max)",
+      "shortestLabel": "ಒಟ್ಟು ಅವಧಿ (Min)",
+      "noDurationData": "ಒಟ್ಟು ಅವಧಿ: 0",
+      "chartAvg": "ಒಟ್ಟು ಅವಧಿ (Avg)",
+      "chartTotal": "ಒಟ್ಟು ಅವಧಿ",
+      "chartMeetingsCount": "{{count}} ಒಟ್ಟು ಸಭೆಗಳು"
+    },
+    "actions": {
+      "title": "ಒಟ್ಟು ಕಾರ್ಯಗಳು",
+      "subtitle": "ಪೂರ್ಣಗೊಂಡಿದೆ, ಪ್ರಗತಿಯಲ್ಲಿದೆ, ಬಾಕಿ ಇದೆ, ಅವಧಿ ಮೀರಿದೆ",
+      "completionRate": "ಪೂರ್ಣಗೊಂಡಿದೆ %",
+      "donutTitle": "ಪೂರ್ಣಗೊಂಡಿದೆ / ಬಾಕಿ ಇದೆ",
+      "barTitle": "ಪೂರ್ಣಗೊಂಡಿದೆ vs ಬಾಕಿ ಇದೆ",
+      "completed": "ಪೂರ್ಣಗೊಂಡಿದೆ",
+      "inProgress": "ಪ್ರಗತಿಯಲ್ಲಿದೆ",
+      "pending": "ಬಾಕಿ ಇದೆ",
+      "overdue": "ಅವಧಿ ಮೀರಿದೆ",
+      "noActionItems": "ಒಟ್ಟು ಕಾರ್ಯಗಳು: 0"
+    },
+    "trends": {
+      "title": "ಸಭೆಯ ಪ್ರವೃತ್ತಿಗಳು",
+      "subtitle": "ದೈನಂದಿನ / ವಾರದ / ಮಾಸಿಕ",
+      "daily": "ದೈನಂದಿನ",
+      "weekly": "ವಾರದ",
+      "monthly": "ಮಾಸಿಕ",
+      "totalSeries": "ಒಟ್ಟು ಸಭೆಗಳು",
+      "completedSeries": "ಪೂರ್ಣಗೊಂಡಿದೆ",
+      "failedSeries": "ಅವಧಿ ಮೀರಿದೆ",
+      "noTrends": "ಸಭೆಯ ಪ್ರವೃತ್ತಿಗಳು: 0"
+    },
+    "insights": {
+      "title": "ಸಭೆಯ ಒಳನೋಟಗಳು",
+      "subtitle": "ಸಭೆಯ ಒಳನೋಟಗಳು",
+      "busiestDay": "ಸಭೆಯ ಪ್ರವೃತ್ತಿಗಳು (ದೈನಂದಿನ)",
+      "busiestWeekday": "ಸಭೆಯ ಪ್ರವೃತ್ತಿಗಳು (ವಾರದ)",
+      "avgDuration": "ಒಟ್ಟು ಅವಧಿ",
+      "mostActivePeriod": "ಸಭೆಯ ಪ್ರವೃತ್ತಿಗಳು (ಮಾಸಿಕ)",
+      "totalDecisions": "ಸಭೆಯ ಒಳನೋಟಗಳು (1)",
+      "totalFollowUps": "ಸಭೆಯ ಒಳನೋಟಗಳು (2)",
+      "completionRate": "ಪೂರ್ಣಗೊಂಡಿದೆ %",
+      "topActionMeetings": "ಒಟ್ಟು ಸಭೆಗಳು — ಒಟ್ಟು ಕಾರ್ಯಗಳು",
+      "meetingsCount": "{{count}} ಒಟ್ಟು ಸಭೆಗಳು",
+      "tasksCount": "{{completed}} / {{total}} ಪೂರ್ಣಗೊಂಡಿದೆ",
+      "noTopMeetings": "ಒಟ್ಟು ಕಾರ್ಯಗಳು: 0"
+    },
+    "empty": {
+      "title": "ಸಭೆ ವಿಶ್ಲೇಷಣೆ: 0",
+      "body": "ಒಟ್ಟು ಸಭೆಗಳು / ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಮರುಹೊಂದಿಸಿ",
+      "uploadCta": "ಒಟ್ಟು ಸಭೆಗಳು"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — ಸಭೆ ವಿಶ್ಲೇಷಣೆ",
+      "generatedOn": "ಸಭೆ ವಿಶ್ಲೇಷಣೆ",
+      "appliedFilters": "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಮರುಹೊಂದಿಸಿ",
+      "filterAllTime": "ಎಲ್ಲಾ ಸಮಯ",
+      "sectionOverview": "ಒಟ್ಟು ಸಭೆಗಳು",
+      "sectionDuration": "ಒಟ್ಟು ಅವಧಿ",
+      "sectionActions": "ಒಟ್ಟು ಕಾರ್ಯಗಳು",
+      "sectionTrends": "ಸಭೆಯ ಪ್ರವೃತ್ತಿಗಳು",
+      "sectionInsights": "ಸಭೆಯ ಒಳನೋಟಗಳು",
+      "colMetric": "ಸಭೆ ವಿಶ್ಲೇಷಣೆ",
+      "colValue": "ಒಟ್ಟು ಕಾರ್ಯಗಳು",
+      "colPeriod": "ಮಾಸಿಕ",
+      "colTotal": "ಒಟ್ಟು ಸಭೆಗಳು",
+      "colCompleted": "ಪೂರ್ಣಗೊಂಡಿದೆ",
+      "colProcessing": "ಪ್ರಗತಿಯಲ್ಲಿದೆ",
+      "colFailed": "ಅವಧಿ ಮೀರಿದೆ"
+    },
+    "reportLoginRequired": "ಖಾಸಗಿ ವಿಶ್ಲೇಷಣಾ ವರದಿಗಳನ್ನು ರಚಿಸಲು ಮತ್ತು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಲಾಗಿನ್ ಮಾಡಿ."
   }
-}
+};
 
-export default kn
+export default kn;

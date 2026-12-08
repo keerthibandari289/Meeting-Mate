@@ -47,7 +47,9 @@ const id = {
     "errorTitle": "Gagal memuat halaman",
     "errorFallback": "Tidak dapat memuat halaman ini.",
     "tryAgain": "Coba Lagi",
-    "reloadApp": "Muat Ulang Aplikasi"
+    "reloadApp": "Muat Ulang Aplikasi",
+    "analytics": "Analitik Rapat",
+    "reminders": "Pengingat"
   },
   "nav": {
     "primaryNavigation": "Navigasi Utama",
@@ -61,7 +63,10 @@ const id = {
     "openMenu": "Buka menu navigasi",
     "closeMenu": "Tutup menu navigasi",
     "authenticatedUser": "Pengguna Terautentikasi",
-    "account": "Akun"
+    "account": "Akun",
+    "analytics": "Analitik Rapat",
+    "reminders": "Pengingat",
+    "loginButton": "Masuk"
   },
   "topbar": {
     "apiConnected": "API Terhubung",
@@ -146,7 +151,10 @@ const id = {
       "invalidOrExpiredToken": "Tautan atur ulang kata sandi ini tidak valid atau sudah kedaluwarsa.",
       "requestNewLink": "Minta tautan baru",
       "resetErrorFallback": "Tidak dapat memperbarui kata sandi. Minta tautan baru dan coba lagi.",
-      "resetSuccess": "Kata sandi berhasil diperbarui. Masuk dengan kata sandi baru Anda."
+      "resetSuccess": "Kata sandi berhasil diperbarui. Masuk dengan kata sandi baru Anda.",
+      "resendLinkSubmit": "Kirim ulang tautan atur ulang",
+      "resendLinkIn": "Kirim ulang tautan dalam {{seconds}}d",
+      "resendAvailableIn": "Kirim ulang tersedia dalam {{seconds}} detik"
     },
     "notices": {
       "sessionExpired": "Sesi Anda telah berakhir. Silakan masuk kembali.",
@@ -192,15 +200,16 @@ const id = {
     "recentMeetingsTitle": "Rapat Terbaru",
     "recentMeetingsSubtitle": "Rekaman terbaru dari ruang kerja Anda",
     "viewAll": "Lihat semua",
-    "noMeetingsTitle": "Belum ada rapat",
+    "noMeetingsTitle": "Belum ada rapat yang diunggah.",
     "noMeetingsBody": "Unggah rekaman audio untuk membuat transkrip, ringkasan, dan item tindakan.",
     "recentActivityTitle": "Aktivitas Terbaru",
     "recentActivitySubtitle": "Rapat terbaru dan item tindakan yang diekstrak",
-    "noActivityTitle": "Belum ada aktivitas terbaru",
+    "noActivityTitle": "Belum ada aktivitas terbaru.",
     "noActivityBody": "Aktivitas akan muncul di sini setelah Anda mengunggah atau memproses rapat pertama.",
     "activityMeetingSubtitle": "Rapat • {{date}}",
     "activityActionFrom": "Item tindakan dari {{title}}",
-    "activityActionMeeting": "Item tindakan • Rapat #{{id}}"
+    "activityActionMeeting": "Item tindakan • Rapat #{{id}}",
+    "welcomeGuest": "Selamat datang di Meeting Mate"
   },
   "meetings": {
     "heading": "Rapat Anda",
@@ -308,7 +317,8 @@ const id = {
       "emptyFile": "File audio yang dipilih kosong (0 byte).",
       "exceedsLimit": "Ukuran file ({{size}}) melebihi batas backend 1 GB (1.000.000.000 byte).",
       "invalidHeader": "Header file tidak sesuai dengan rekaman {{format}} yang valid."
-    }
+    },
+    "loginRequired": "Silakan masuk untuk mengunggah dan memproses rekaman rapat Anda."
   },
   "meetingDetails": {
     "backToMeetings": "Kembali ke Rapat",
@@ -675,7 +685,8 @@ const id = {
       "validDateError": "Pilih tanggal acara yang valid (YYYY-MM-DD).",
       "timesRequiredError": "Waktu mulai dan waktu selesai wajib diisi.",
       "endAfterStartError": "Waktu selesai harus setelah waktu mulai."
-    }
+    },
+    "loginRequired": "Silakan masuk untuk mengelola acara kalender Anda."
   },
   "notifications": {
     "title": "Notifikasi, Pengingat & Tindak Lanjut",
@@ -808,7 +819,8 @@ const id = {
       "setReminder": "Atur Pengingat",
       "prefillTitle": "Tindak lanjut: {{snippet}}",
       "prefillMessage": "Tindak lanjut untuk {{meeting}}: {{description}}"
-    }
+    },
+    "loginRequired": "Silakan masuk untuk mengelola notifikasi dan pengingat Anda."
   },
   "settings": {
     "title": "Preferensi Akun & Bahasa",
@@ -838,8 +850,12 @@ const id = {
       "confirmNewPasswordPlaceholder": "Masukkan ulang kata sandi baru",
       "updatePasswordButton": "Perbarui kata sandi",
       "passwordSaved": "Kata sandi berhasil diperbarui.",
-      "passwordError": "Tidak dapat memperbarui kata sandi."
-    }
+      "passwordError": "Tidak dapat memperbarui kata sandi.",
+      "loginRequired": "Silakan masuk untuk memperbarui kata sandi Anda."
+    },
+    "loginRequired": "Silakan masuk untuk menyimpan pengaturan akun Anda.",
+    "guestProfileTitle": "Belum masuk",
+    "guestProfileSubtitle": "Gunakan tombol Masuk di bilah sisi untuk mengakses akun Anda."
   },
   "languageSelect": {
     "defaultLabel": "Bahasa target",
@@ -856,7 +872,154 @@ const id = {
     "defaultBadge": "Kerangka Modul Siap",
     "defaultAction": "Kembali ke Dasbor",
     "endpointsHeading": "Endpoint Backend Terhubung (Lapisan Layanan Terkonfigurasi)"
+  },
+  "assistant": {
+    "windowTitle": "Asisten AI Meeting Mate",
+    "launcherAria": "Buka Asisten AI Meeting Mate",
+    "onlineStatus": "Online",
+    "clearButton": "Hapus percakapan",
+    "minimizeButton": "Perkecil asisten",
+    "closeButton": "Tutup asisten",
+    "welcomeMessage": "Halo! Saya Asisten AI Meeting Mate Anda. Tanyakan apa saja tentang rapat Anda sebelumnya!",
+    "inputPlaceholder": "Tanyakan tentang rapat Anda...",
+    "inputAria": "Tanyakan tentang rapat Anda",
+    "sendButton": "Kirim pesan",
+    "loadingReply": "Mencari rapat Anda dan membuat jawaban...",
+    "errorFallback": "Tidak dapat memperoleh jawaban saat ini. Silakan coba lagi.",
+    "emptyAnswerFallback": "Saya tidak dapat menemukan informasi ini di rapat tersimpan Anda.",
+    "suggestionsHeading": "Coba tanyakan",
+    "suggestions": {
+      "summarize": "Ringkas rapat saya sebelumnya.",
+      "pendingActions": "Tampilkan semua item tindakan yang tertunda.",
+      "lastDecisions": "Keputusan apa yang dibuat pada rapat terakhir saya?"
+    },
+    "sources": {
+      "heading": "Sumber",
+      "types": {
+        "summary": "Ringkasan rapat",
+        "transcript": "Transkrip",
+        "decision": "Keputusan",
+        "action_item": "Item tindakan",
+        "follow_up": "Tindak lanjut",
+        "translation": "Terjemahan",
+        "suggestion": "Saran AI"
+      }
+    },
+    "loginRequired": "Silakan masuk untuk bertanya kepada Asisten AI Meeting Mate."
+  },
+  "analytics": {
+    "badge": "Pusat Analitik",
+    "title": "Analitik Rapat",
+    "subtitle": "Analitik Rapat — Total Rapat, Total Durasi, Total Item Tindakan",
+    "downloadReport": "Unduh Laporan Analitik",
+    "downloadingReport": "Unduh Laporan Analitik...",
+    "reportReady": "Unduh Laporan Analitik (PDF)",
+    "reportFailed": "Unduh Laporan Analitik - Retry",
+    "loadErrorTitle": "Analitik Rapat",
+    "filters": {
+      "title": "Analitik Rapat",
+      "rangeLabel": "Semua waktu",
+      "presets": {
+        "7d": "7 hari terakhir",
+        "30d": "30 hari terakhir",
+        "3m": "3 bulan terakhir",
+        "6m": "6 bulan terakhir",
+        "all": "Semua waktu"
+      },
+      "startDate": "7 hari terakhir",
+      "endDate": "30 hari terakhir",
+      "status": "Selesai / Tertunda",
+      "statusAll": "Semua waktu",
+      "search": "Analitik Rapat",
+      "searchPlaceholder": "Analitik Rapat...",
+      "reset": "Reset Filter",
+      "invalidRange": "7 hari terakhir > 30 hari terakhir"
+    },
+    "cards": {
+      "totalMeetings": "Total Rapat",
+      "completedMeetings": "Rapat Selesai",
+      "processingMeetings": "Sedang Berjalan",
+      "failedMeetings": "Terlambat",
+      "totalDuration": "Total Durasi",
+      "totalActionItems": "Total Item Tindakan",
+      "completedActionItems": "Selesai (Total Item Tindakan)",
+      "pendingActionItems": "Tertunda (Total Item Tindakan)"
+    },
+    "duration": {
+      "title": "Analitik Rapat — Total Durasi",
+      "subtitle": "Total Durasi",
+      "totalLabel": "Total Durasi",
+      "averageLabel": "Total Durasi (Avg)",
+      "longestLabel": "Total Durasi (Max)",
+      "shortestLabel": "Total Durasi (Min)",
+      "noDurationData": "Total Durasi: 0",
+      "chartAvg": "Total Durasi (Avg)",
+      "chartTotal": "Total Durasi",
+      "chartMeetingsCount": "{{count}} Total Rapat"
+    },
+    "actions": {
+      "title": "Total Item Tindakan",
+      "subtitle": "Selesai, Sedang Berjalan, Tertunda, Terlambat",
+      "completionRate": "Selesai %",
+      "donutTitle": "Selesai / Tertunda",
+      "barTitle": "Selesai vs Tertunda",
+      "completed": "Selesai",
+      "inProgress": "Sedang Berjalan",
+      "pending": "Tertunda",
+      "overdue": "Terlambat",
+      "noActionItems": "Total Item Tindakan: 0"
+    },
+    "trends": {
+      "title": "Tren Rapat",
+      "subtitle": "Harian / Mingguan / Bulanan",
+      "daily": "Harian",
+      "weekly": "Mingguan",
+      "monthly": "Bulanan",
+      "totalSeries": "Total Rapat",
+      "completedSeries": "Selesai",
+      "failedSeries": "Terlambat",
+      "noTrends": "Tren Rapat: 0"
+    },
+    "insights": {
+      "title": "Wawasan Rapat",
+      "subtitle": "Wawasan Rapat",
+      "busiestDay": "Tren Rapat (Harian)",
+      "busiestWeekday": "Tren Rapat (Mingguan)",
+      "avgDuration": "Total Durasi",
+      "mostActivePeriod": "Tren Rapat (Bulanan)",
+      "totalDecisions": "Wawasan Rapat (1)",
+      "totalFollowUps": "Wawasan Rapat (2)",
+      "completionRate": "Selesai %",
+      "topActionMeetings": "Total Rapat — Total Item Tindakan",
+      "meetingsCount": "{{count}} Total Rapat",
+      "tasksCount": "{{completed}} / {{total}} Selesai",
+      "noTopMeetings": "Total Item Tindakan: 0"
+    },
+    "empty": {
+      "title": "Analitik Rapat: 0",
+      "body": "Total Rapat / Reset Filter",
+      "uploadCta": "Total Rapat"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — Analitik Rapat",
+      "generatedOn": "Analitik Rapat",
+      "appliedFilters": "Reset Filter",
+      "filterAllTime": "Semua waktu",
+      "sectionOverview": "Total Rapat",
+      "sectionDuration": "Total Durasi",
+      "sectionActions": "Total Item Tindakan",
+      "sectionTrends": "Tren Rapat",
+      "sectionInsights": "Wawasan Rapat",
+      "colMetric": "Analitik Rapat",
+      "colValue": "Total Item Tindakan",
+      "colPeriod": "Bulanan",
+      "colTotal": "Total Rapat",
+      "colCompleted": "Selesai",
+      "colProcessing": "Sedang Berjalan",
+      "colFailed": "Terlambat"
+    },
+    "reportLoginRequired": "Silakan masuk untuk membuat dan mengunduh laporan analitik pribadi."
   }
-}
+};
 
-export default id
+export default id;

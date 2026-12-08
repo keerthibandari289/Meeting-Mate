@@ -12,7 +12,7 @@ import { getSupportedTimezones } from '../utils/calendarUtils'
 import { parseApiError } from '../utils/errorUtils'
 
 export default function Settings() {
-  const { user, syncUser } = useAuth()
+  const { user, isAuthenticated, syncUser } = useAuth()
   const {
     languages,
     languagesLoading,
@@ -76,6 +76,11 @@ export default function Settings() {
 
   const handleSavePreference = async (event) => {
     event.preventDefault()
+    if (!isAuthenticated) {
+      setSuccessMessage('')
+      setErrorMessage(t('settings.loginRequired'))
+      return
+    }
     if (!user?.id || !selectedLanguage) return
 
     setErrorMessage('')
@@ -107,6 +112,11 @@ export default function Settings() {
 
   const handleSaveTimezone = async (event) => {
     event.preventDefault()
+    if (!isAuthenticated) {
+      setTimezoneSuccess('')
+      setTimezoneError(t('settings.loginRequired'))
+      return
+    }
     if (!user?.id || !selectedTimezone || selectedTimezone === userTimezone) return
 
     setTimezoneError('')
@@ -141,19 +151,23 @@ export default function Settings() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-4">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 font-display text-lg font-bold text-white uppercase shadow-lg shadow-indigo-500/30 ring-2 ring-white/20">
-              {(user?.name || 'U').slice(0, 2)}
+              {isAuthenticated ? (user?.name || user?.email || 'U').slice(0, 2) : 'G'}
             </div>
             <div className="min-w-0">
               <p className="font-display text-base font-bold text-white">
-                {user?.name || t('nav.authenticatedUser')}
+                {isAuthenticated ? (user?.name || user?.email) : t('settings.guestProfileTitle')}
               </p>
-              <p className="truncate text-xs text-slate-400">{user?.email || ''}</p>
-              <p className="mt-1 text-xs text-slate-300">
-                {t('settings.profileDescription', {
-                  name: user?.name || '',
-                  email: user?.email || '',
-                })}
+              <p className="truncate text-xs text-slate-400">
+                {isAuthenticated ? (user?.email || '') : t('settings.guestProfileSubtitle')}
               </p>
+              {isAuthenticated && (
+                <p className="mt-1 text-xs text-slate-300">
+                  {t('settings.profileDescription', {
+                    name: user?.name || '',
+                    email: user?.email || '',
+                  })}
+                </p>
+              )}
             </div>
           </div>
 
@@ -238,10 +252,11 @@ export default function Settings() {
               type="submit"
               loading={saving}
               disabled={
-                saving ||
-                loadingPref ||
-                languages.length === 0 ||
-                selectedLanguage === preferredLanguage
+                isAuthenticated &&
+                (saving ||
+                  loadingPref ||
+                  languages.length === 0 ||
+                  selectedLanguage === preferredLanguage)
               }
             >
               {t('settings.saveButton')}
@@ -319,7 +334,10 @@ export default function Settings() {
               type="submit"
               variant="secondary"
               loading={savingTimezone}
-              disabled={savingTimezone || !selectedTimezone || selectedTimezone === userTimezone}
+              disabled={
+                isAuthenticated &&
+                (savingTimezone || !selectedTimezone || selectedTimezone === userTimezone)
+              }
             >
               {t('settings.saveButton')}
             </Button>

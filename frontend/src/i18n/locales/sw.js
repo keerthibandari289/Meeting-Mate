@@ -47,7 +47,9 @@ const sw = {
     "errorTitle": "Imeshindwa kupakia ukurasa",
     "errorFallback": "Haiwezekani kupakia ukurasa huu.",
     "tryAgain": "Jaribu Tena",
-    "reloadApp": "Pakia Upya Programu"
+    "reloadApp": "Pakia Upya Programu",
+    "analytics": "Takwimu za Mikutano",
+    "reminders": "Vikumbusho"
   },
   "nav": {
     "primaryNavigation": "Urambazaji Mkuu",
@@ -61,7 +63,10 @@ const sw = {
     "openMenu": "Fungua menyu ya urambazaji",
     "closeMenu": "Funga menyu ya urambazaji",
     "authenticatedUser": "Mtumiaji Aliyethibitishwa",
-    "account": "Akaunti"
+    "account": "Akaunti",
+    "analytics": "Takwimu za Mikutano",
+    "reminders": "Vikumbusho",
+    "loginButton": "Ingia"
   },
   "topbar": {
     "apiConnected": "API Imeunganishwa",
@@ -146,7 +151,10 @@ const sw = {
       "invalidOrExpiredToken": "Kiungo hiki cha kuweka upya nenosiri si sahihi au kimeisha muda wake.",
       "requestNewLink": "Omba kiungo kipya",
       "resetErrorFallback": "Imeshindikana kusasisha nenosiri. Omba kiungo kipya na ujaribu tena.",
-      "resetSuccess": "Nenosiri limesasishwa kikamilifu. Ingia ukitumia nenosiri lako jipya."
+      "resetSuccess": "Nenosiri limesasishwa kikamilifu. Ingia ukitumia nenosiri lako jipya.",
+      "resendLinkSubmit": "Tuma tena kiungo cha kuweka upya",
+      "resendLinkIn": "Tuma tena kiungo baada ya {{seconds}}s",
+      "resendAvailableIn": "Kutuma tena kunapatikana baada ya sekunde {{seconds}}"
     },
     "notices": {
       "sessionExpired": "Kipindi chako kimeisha. Tafadhali ingia tena.",
@@ -192,15 +200,16 @@ const sw = {
     "recentMeetingsTitle": "Mikutano ya Hivi Karibuni",
     "recentMeetingsSubtitle": "Rekodi za hivi punde kutoka nafasi yako ya kazi",
     "viewAll": "Tazama zote",
-    "noMeetingsTitle": "Hakuna mikutano bado",
+    "noMeetingsTitle": "Hakuna mikutano iliyopakiwa bado.",
     "noMeetingsBody": "Pakia rekodi ya sauti ili kutengeneza manukuu, muhtasari, na vipengele vya hatua.",
     "recentActivityTitle": "Shughuli za Hivi Karibuni",
     "recentActivitySubtitle": "Mikutano ya hivi karibuni na vipengele vya hatua vilivyochimbwa",
-    "noActivityTitle": "Hakuna shughuli za hivi karibuni bado",
+    "noActivityTitle": "Hakuna shughuli za hivi karibuni.",
     "noActivityBody": "Shughuli zitaonekana hapa ukishapakia au kuchakata mkutano wako wa kwanza.",
     "activityMeetingSubtitle": "Mkutano • {{date}}",
     "activityActionFrom": "Kipengele cha hatua kutoka {{title}}",
-    "activityActionMeeting": "Kipengele cha hatua • Mkutano #{{id}}"
+    "activityActionMeeting": "Kipengele cha hatua • Mkutano #{{id}}",
+    "welcomeGuest": "Karibu Meeting Mate"
   },
   "meetings": {
     "heading": "Mikutano Yako",
@@ -308,7 +317,8 @@ const sw = {
       "emptyFile": "Faili ya sauti iliyochaguliwa haina kitu (baiti 0).",
       "exceedsLimit": "Ukubwa wa faili ({{size}}) unazidi kikomo cha backend cha 1 GB (baiti 1,000,000,000).",
       "invalidHeader": "Kichwa cha faili hakilingani na rekodi halali ya {{format}}."
-    }
+    },
+    "loginRequired": "Tafadhali ingia ili kupakia na kuchakata rekodi zako za mikutano."
   },
   "meetingDetails": {
     "backToMeetings": "Rudi kwenye Mikutano",
@@ -675,7 +685,8 @@ const sw = {
       "validDateError": "Tafadhali chagua tarehe sahihi ya tukio (YYYY-MM-DD).",
       "timesRequiredError": "Saa ya kuanza na saa ya kuisha zinahitajika.",
       "endAfterStartError": "Saa ya kuisha lazima iwe baada ya saa ya kuanza."
-    }
+    },
+    "loginRequired": "Tafadhali ingia ili kudhibiti matukio yako ya kalenda."
   },
   "notifications": {
     "title": "Arifa, Vikumbusho na Ufuatiliaji",
@@ -808,7 +819,8 @@ const sw = {
       "setReminder": "Weka Kikumbusho",
       "prefillTitle": "Ufuatiliaji: {{snippet}}",
       "prefillMessage": "Ufuatiliaji kwa {{meeting}}: {{description}}"
-    }
+    },
+    "loginRequired": "Tafadhali ingia ili kudhibiti arifa na vikumbusho vyako."
   },
   "settings": {
     "title": "Mapendeleo ya Akaunti na Lugha",
@@ -838,8 +850,12 @@ const sw = {
       "confirmNewPasswordPlaceholder": "Weka tena nenosiri jipya",
       "updatePasswordButton": "Sasisha nenosiri",
       "passwordSaved": "Nenosiri limesasishwa.",
-      "passwordError": "Imeshindwa kusasisha nenosiri."
-    }
+      "passwordError": "Imeshindwa kusasisha nenosiri.",
+      "loginRequired": "Tafadhali ingia ili kusasisha nenosiri lako."
+    },
+    "loginRequired": "Tafadhali ingia ili kuhifadhi mipangilio ya akaunti yako.",
+    "guestProfileTitle": "Hujaingia",
+    "guestProfileSubtitle": "Tumia kitufe cha Ingia kwenye upau wa pembeni kufikia akaunti yako."
   },
   "languageSelect": {
     "defaultLabel": "Lugha lengwa",
@@ -856,7 +872,154 @@ const sw = {
     "defaultBadge": "Muundo wa Moduli Uko Tayari",
     "defaultAction": "Rudi kwenye Dashibodi",
     "endpointsHeading": "Miisho ya Backend Iliyounganishwa (Tabaka la Huduma Limesanidiwa)"
+  },
+  "assistant": {
+    "windowTitle": "Msaidizi wa AI wa Meeting Mate",
+    "launcherAria": "Fungua Msaidizi wa AI wa Meeting Mate",
+    "onlineStatus": "Mtandaoni",
+    "clearButton": "Futa mazungumzo",
+    "minimizeButton": "Punguza msaidizi",
+    "closeButton": "Funga msaidizi",
+    "welcomeMessage": "Habari! Mimi ni Msaidizi wako wa AI wa Meeting Mate. Niulize chochote kuhusu mikutano yako ya awali!",
+    "inputPlaceholder": "Uliza kuhusu mikutano yako...",
+    "inputAria": "Uliza kuhusu mikutano yako",
+    "sendButton": "Tuma ujumbe",
+    "loadingReply": "Inatafuta kwenye mikutano yako na kuandaa jibu...",
+    "errorFallback": "Imeshindikana kupata jibu sasa. Tafadhali jaribu tena.",
+    "emptyAnswerFallback": "Sikuweza kupata taarifa hii katika mikutano yako iliyohifadhiwa.",
+    "suggestionsHeading": "Jaribu kuuliza",
+    "suggestions": {
+      "summarize": "Fanya muhtasari wa mikutano yangu ya awali.",
+      "pendingActions": "Onyesha vipengele vyote vya hatua vinavyosubiri.",
+      "lastDecisions": "Ni maamuzi gani yalifikiwa katika mkutano wangu wa mwisho?"
+    },
+    "sources": {
+      "heading": "Vyanzo",
+      "types": {
+        "summary": "Muhtasari wa mkutano",
+        "transcript": "Nakala ya mazungumzo",
+        "decision": "Uamuzi",
+        "action_item": "Kipengele cha hatua",
+        "follow_up": "Ufuatiliaji",
+        "translation": "Tafsiri",
+        "suggestion": "Pendekezo la AI"
+      }
+    },
+    "loginRequired": "Tafadhali ingia ili kumuuliza Msaidizi wa AI wa Meeting Mate."
+  },
+  "analytics": {
+    "badge": "Kituo cha Takwimu",
+    "title": "Takwimu za Mikutano",
+    "subtitle": "Takwimu za Mikutano — Jumla ya Mikutano, Muda Wote, Majukumu Yote",
+    "downloadReport": "Pakua Ripoti ya Takwimu",
+    "downloadingReport": "Pakua Ripoti ya Takwimu...",
+    "reportReady": "Pakua Ripoti ya Takwimu (PDF)",
+    "reportFailed": "Pakua Ripoti ya Takwimu - Retry",
+    "loadErrorTitle": "Takwimu za Mikutano",
+    "filters": {
+      "title": "Takwimu za Mikutano",
+      "rangeLabel": "Muda wote",
+      "presets": {
+        "7d": "Siku 7 zilizopita",
+        "30d": "Siku 30 zilizopita",
+        "3m": "Miezi 3 iliyopita",
+        "6m": "Miezi 6 iliyopita",
+        "all": "Muda wote"
+      },
+      "startDate": "Siku 7 zilizopita",
+      "endDate": "Siku 30 zilizopita",
+      "status": "Imekamilika / Inasubiri",
+      "statusAll": "Muda wote",
+      "search": "Takwimu za Mikutano",
+      "searchPlaceholder": "Takwimu za Mikutano...",
+      "reset": "Weka Upya Vichujio",
+      "invalidRange": "Siku 7 zilizopita > Siku 30 zilizopita"
+    },
+    "cards": {
+      "totalMeetings": "Jumla ya Mikutano",
+      "completedMeetings": "Mikutano Iliyokamilika",
+      "processingMeetings": "Inaendelea",
+      "failedMeetings": "Imechelewa",
+      "totalDuration": "Muda Wote",
+      "totalActionItems": "Majukumu Yote",
+      "completedActionItems": "Imekamilika (Majukumu Yote)",
+      "pendingActionItems": "Inasubiri (Majukumu Yote)"
+    },
+    "duration": {
+      "title": "Takwimu za Mikutano — Muda Wote",
+      "subtitle": "Muda Wote",
+      "totalLabel": "Muda Wote",
+      "averageLabel": "Muda Wote (Avg)",
+      "longestLabel": "Muda Wote (Max)",
+      "shortestLabel": "Muda Wote (Min)",
+      "noDurationData": "Muda Wote: 0",
+      "chartAvg": "Muda Wote (Avg)",
+      "chartTotal": "Muda Wote",
+      "chartMeetingsCount": "{{count}} Jumla ya Mikutano"
+    },
+    "actions": {
+      "title": "Majukumu Yote",
+      "subtitle": "Imekamilika, Inaendelea, Inasubiri, Imechelewa",
+      "completionRate": "Imekamilika %",
+      "donutTitle": "Imekamilika / Inasubiri",
+      "barTitle": "Imekamilika vs Inasubiri",
+      "completed": "Imekamilika",
+      "inProgress": "Inaendelea",
+      "pending": "Inasubiri",
+      "overdue": "Imechelewa",
+      "noActionItems": "Majukumu Yote: 0"
+    },
+    "trends": {
+      "title": "Mienendo ya Mikutano",
+      "subtitle": "Kila Siku / Kila Wiki / Kila Mwezi",
+      "daily": "Kila Siku",
+      "weekly": "Kila Wiki",
+      "monthly": "Kila Mwezi",
+      "totalSeries": "Jumla ya Mikutano",
+      "completedSeries": "Imekamilika",
+      "failedSeries": "Imechelewa",
+      "noTrends": "Mienendo ya Mikutano: 0"
+    },
+    "insights": {
+      "title": "Maarifa ya Mikutano",
+      "subtitle": "Maarifa ya Mikutano",
+      "busiestDay": "Mienendo ya Mikutano (Kila Siku)",
+      "busiestWeekday": "Mienendo ya Mikutano (Kila Wiki)",
+      "avgDuration": "Muda Wote",
+      "mostActivePeriod": "Mienendo ya Mikutano (Kila Mwezi)",
+      "totalDecisions": "Maarifa ya Mikutano (1)",
+      "totalFollowUps": "Maarifa ya Mikutano (2)",
+      "completionRate": "Imekamilika %",
+      "topActionMeetings": "Jumla ya Mikutano — Majukumu Yote",
+      "meetingsCount": "{{count}} Jumla ya Mikutano",
+      "tasksCount": "{{completed}} / {{total}} Imekamilika",
+      "noTopMeetings": "Majukumu Yote: 0"
+    },
+    "empty": {
+      "title": "Takwimu za Mikutano: 0",
+      "body": "Jumla ya Mikutano / Weka Upya Vichujio",
+      "uploadCta": "Jumla ya Mikutano"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — Takwimu za Mikutano",
+      "generatedOn": "Takwimu za Mikutano",
+      "appliedFilters": "Weka Upya Vichujio",
+      "filterAllTime": "Muda wote",
+      "sectionOverview": "Jumla ya Mikutano",
+      "sectionDuration": "Muda Wote",
+      "sectionActions": "Majukumu Yote",
+      "sectionTrends": "Mienendo ya Mikutano",
+      "sectionInsights": "Maarifa ya Mikutano",
+      "colMetric": "Takwimu za Mikutano",
+      "colValue": "Majukumu Yote",
+      "colPeriod": "Kila Mwezi",
+      "colTotal": "Jumla ya Mikutano",
+      "colCompleted": "Imekamilika",
+      "colProcessing": "Inaendelea",
+      "colFailed": "Imechelewa"
+    },
+    "reportLoginRequired": "Tafadhali ingia ili kuunda na kupakua ripoti binafsi za takwimu."
   }
-}
+};
 
-export default sw
+export default sw;

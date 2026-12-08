@@ -47,7 +47,9 @@ const ur = {
     "errorTitle": "صفحہ لوڈ کرنے میں ناکامی",
     "errorFallback": "یہ صفحہ لوڈ نہیں ہو سکا۔",
     "tryAgain": "دوبارہ کوشش کریں",
-    "reloadApp": "ایپ دوبارہ لوڈ کریں"
+    "reloadApp": "ایپ دوبارہ لوڈ کریں",
+    "analytics": "میٹنگ اینالیٹکس",
+    "reminders": "یاد دہانیاں"
   },
   "nav": {
     "primaryNavigation": "بنیادی نیویگیشن",
@@ -61,7 +63,10 @@ const ur = {
     "openMenu": "نیویگیشن مینو کھولیں",
     "closeMenu": "نیویگیشن مینو بند کریں",
     "authenticatedUser": "تصدیق شدہ صارف",
-    "account": "اکاؤنٹ"
+    "account": "اکاؤنٹ",
+    "analytics": "میٹنگ اینالیٹکس",
+    "reminders": "یاد دہانیاں",
+    "loginButton": "لاگ ان"
   },
   "topbar": {
     "apiConnected": "API منسلک ہے",
@@ -146,7 +151,10 @@ const ur = {
       "invalidOrExpiredToken": "یہ پاس ورڈ ری سیٹ لنک غلط ہے یا اس کی میعاد ختم ہو چکی ہے۔",
       "requestNewLink": "نئے ری سیٹ لنک کی درخواست کریں",
       "resetErrorFallback": "پاس ورڈ اپ ڈیٹ نہیں ہو سکا۔ نیا لنک طلب کر کے دوبارہ کوشش کریں۔",
-      "resetSuccess": "پاس ورڈ کامیابی سے اپ ڈیٹ ہو گیا۔ اپنے نئے پاس ورڈ کے ساتھ سائن ان کریں۔"
+      "resetSuccess": "پاس ورڈ کامیابی سے اپ ڈیٹ ہو گیا۔ اپنے نئے پاس ورڈ کے ساتھ سائن ان کریں۔",
+      "resendLinkSubmit": "ری سیٹ لنک دوبارہ بھیجیں",
+      "resendLinkIn": "{{seconds}} سیکنڈ میں لنک دوبارہ بھیجیں",
+      "resendAvailableIn": "{{seconds}} سیکنڈ میں دوبارہ بھیجنا دستیاب ہوگا"
     },
     "notices": {
       "sessionExpired": "آپ کا سیشن ختم ہو گیا ہے۔ براہ کرم دوبارہ سائن ان کریں۔",
@@ -192,15 +200,16 @@ const ur = {
     "recentMeetingsTitle": "حالیہ میٹنگز",
     "recentMeetingsSubtitle": "آپ کے ورک اسپیس سے تازہ ترین ریکارڈنگز",
     "viewAll": "سب دیکھیں",
-    "noMeetingsTitle": "ابھی کوئی میٹنگ نہیں",
+    "noMeetingsTitle": "ابھی تک کوئی میٹنگ اپ لوڈ نہیں کی گئی۔",
     "noMeetingsBody": "ٹرانسکرپٹس، خلاصے اور ایکشن آئٹمز بنانے کے لیے آڈیو ریکارڈنگ اپ لوڈ کریں۔",
     "recentActivityTitle": "حالیہ سرگرمی",
     "recentActivitySubtitle": "حالیہ میٹنگز اور نکالے گئے ایکشن آئٹمز",
-    "noActivityTitle": "ابھی کوئی حالیہ سرگرمی نہیں",
+    "noActivityTitle": "کوئی حالیہ سرگرمی نہیں۔",
     "noActivityBody": "جب آپ اپنی پہلی میٹنگ اپ لوڈ یا پروسیس کریں گے تو سرگرمی یہاں نظر آئے گی۔",
     "activityMeetingSubtitle": "میٹنگ • {{date}}",
     "activityActionFrom": "{{title}} سے ایکشن آئٹم",
-    "activityActionMeeting": "ایکشن آئٹم • میٹنگ #{{id}}"
+    "activityActionMeeting": "ایکشن آئٹم • میٹنگ #{{id}}",
+    "welcomeGuest": "Meeting Mate میں خوش آمدید"
   },
   "meetings": {
     "heading": "آپ کی میٹنگز",
@@ -308,7 +317,8 @@ const ur = {
       "emptyFile": "منتخب کردہ آڈیو فائل خالی ہے (0 بائٹس)۔",
       "exceedsLimit": "فائل کا سائز ({{size}}) 1 GB (1,000,000,000 بائٹس) بیک اینڈ حد سے تجاوز کر گیا ہے۔",
       "invalidHeader": "فائل ہیڈر درست {{format}} ریکارڈنگ سے مطابقت نہیں رکھتا۔"
-    }
+    },
+    "loginRequired": "اپنی میٹنگ ریکارڈنگز اپ لوڈ اور پروسیس کرنے کے لیے براہ کرم لاگ ان کریں۔"
   },
   "meetingDetails": {
     "backToMeetings": "میٹنگز پر واپس جائیں",
@@ -675,7 +685,8 @@ const ur = {
       "validDateError": "براہ کرم درست ایونٹ تاریخ (YYYY-MM-DD) منتخب کریں۔",
       "timesRequiredError": "شروع اور اختتام کے اوقات درکار ہیں۔",
       "endAfterStartError": "اختتام کا وقت شروع کے وقت کے بعد ہونا چاہیے۔"
-    }
+    },
+    "loginRequired": "اپنے کیلنڈر ایونٹس کا انتظام کرنے کے لیے براہ کرم لاگ ان کریں۔"
   },
   "notifications": {
     "title": "اطلاعات، یاددہانیاں اور فالو اپس",
@@ -808,7 +819,8 @@ const ur = {
       "setReminder": "یاددہانی سیٹ کریں",
       "prefillTitle": "فالو اپ: {{snippet}}",
       "prefillMessage": "{{meeting}} کے لیے فالو اپ: {{description}}"
-    }
+    },
+    "loginRequired": "اپنی اطلاعات اور یاد دہانیوں کا انتظام کرنے کے لیے لاگ ان کریں۔"
   },
   "settings": {
     "title": "اکاؤنٹ اور زبان کی ترجیحات",
@@ -838,8 +850,12 @@ const ur = {
       "confirmNewPasswordPlaceholder": "اپنا نیا پاس ورڈ دوبارہ درج کریں",
       "updatePasswordButton": "پاس ورڈ اپ ڈیٹ کریں",
       "passwordSaved": "پاس ورڈ کامیابی سے اپ ڈیٹ ہو گیا۔",
-      "passwordError": "پاس ورڈ اپ ڈیٹ کرنے میں ناکامی۔"
-    }
+      "passwordError": "پاس ورڈ اپ ڈیٹ کرنے میں ناکامی۔",
+      "loginRequired": "اپنا پاس ورڈ اپ ڈیٹ کرنے کے لیے براہ کرم لاگ ان کریں۔"
+    },
+    "loginRequired": "اپنے اکاؤنٹ کی ترتیبات محفوظ کرنے کے لیے براہ کرم لاگ ان کریں۔",
+    "guestProfileTitle": "سائن ان نہیں ہے",
+    "guestProfileSubtitle": "اپنے اکاؤنٹ تک رسائی کے لیے سائیڈ بار میں لاگ ان بٹن استعمال کریں۔"
   },
   "languageSelect": {
     "defaultLabel": "ہدف زبان",
@@ -856,7 +872,154 @@ const ur = {
     "defaultBadge": "ماڈیول شیل تیار",
     "defaultAction": "ڈیش بورڈ پر واپس جائیں",
     "endpointsHeading": "منسلک بیک اینڈ اینڈ پوائنٹس (سروس لیئر ترتیب شدہ)"
+  },
+  "assistant": {
+    "windowTitle": "Meeting Mate AI اسسٹنٹ",
+    "launcherAria": "Meeting Mate AI اسسٹنٹ کھولیں",
+    "onlineStatus": "آن لائن",
+    "clearButton": "گفتگو صاف کریں",
+    "minimizeButton": "اسسٹنٹ چھوٹا کریں",
+    "closeButton": "اسسٹنٹ بند کریں",
+    "welcomeMessage": "سلام! میں آپ کا Meeting Mate AI اسسٹنٹ ہوں۔ اپنی پچھلی میٹنگز کے بارے میں کچھ بھی پوچھیں!",
+    "inputPlaceholder": "اپنی میٹنگز کے بارے میں پوچھیں...",
+    "inputAria": "اپنی میٹنگز کے بارے میں پوچھیں",
+    "sendButton": "پیغام بھیجیں",
+    "loadingReply": "آپ کی میٹنگز تلاش کر کے جواب تیار کیا جا رہا ہے...",
+    "errorFallback": "اس وقت جواب حاصل نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "emptyAnswerFallback": "آپ کی محفوظ کردہ میٹنگز میں یہ معلومات نہیں مل سکیں۔",
+    "suggestionsHeading": "پوچھ کر دیکھیں",
+    "suggestions": {
+      "summarize": "میری پچھلی میٹنگز کا خلاصہ پیش کریں۔",
+      "pendingActions": "تمام زیر التواء ایکشن آئٹمز دکھائیں۔",
+      "lastDecisions": "میری آخری میٹنگ میں کیا فیصلے کیے گئے؟"
+    },
+    "sources": {
+      "heading": "حوالہ جات",
+      "types": {
+        "summary": "میٹنگ کا خلاصہ",
+        "transcript": "ٹرانسکرپٹ",
+        "decision": "فیصلہ",
+        "action_item": "ایکشن آئٹم",
+        "follow_up": "فالو اپ",
+        "translation": "ترجمہ",
+        "suggestion": "AI تجویز"
+      }
+    },
+    "loginRequired": "Meeting Mate AI اسسٹنٹ سے پوچھنے کے لیے براہ کرم لاگ ان کریں۔"
+  },
+  "analytics": {
+    "badge": "اینالیٹکس مرکز",
+    "title": "میٹنگ اینالیٹکس",
+    "subtitle": "میٹنگ اینالیٹکس — کل میٹنگز, کل دورانیہ, کل ایکشن آئٹمز",
+    "downloadReport": "اینالیٹکس رپورٹ ڈاؤن لوڈ کریں",
+    "downloadingReport": "اینالیٹکس رپورٹ ڈاؤن لوڈ کریں...",
+    "reportReady": "اینالیٹکس رپورٹ ڈاؤن لوڈ کریں (PDF)",
+    "reportFailed": "اینالیٹکس رپورٹ ڈاؤن لوڈ کریں - Retry",
+    "loadErrorTitle": "میٹنگ اینالیٹکس",
+    "filters": {
+      "title": "میٹنگ اینالیٹکس",
+      "rangeLabel": "پورا وقت",
+      "presets": {
+        "7d": "پچھلے 7 دن",
+        "30d": "پچھلے 30 دن",
+        "3m": "پچھلے 3 ماہ",
+        "6m": "پچھلے 6 ماہ",
+        "all": "پورا وقت"
+      },
+      "startDate": "پچھلے 7 دن",
+      "endDate": "پچھلے 30 دن",
+      "status": "مکمل / زیر التوا",
+      "statusAll": "پورا وقت",
+      "search": "میٹنگ اینالیٹکس",
+      "searchPlaceholder": "میٹنگ اینالیٹکس...",
+      "reset": "فلٹرز ری سیٹ کریں",
+      "invalidRange": "پچھلے 7 دن > پچھلے 30 دن"
+    },
+    "cards": {
+      "totalMeetings": "کل میٹنگز",
+      "completedMeetings": "مکمل میٹنگز",
+      "processingMeetings": "جاری",
+      "failedMeetings": "زائد المیعاد",
+      "totalDuration": "کل دورانیہ",
+      "totalActionItems": "کل ایکشن آئٹمز",
+      "completedActionItems": "مکمل (کل ایکشن آئٹمز)",
+      "pendingActionItems": "زیر التوا (کل ایکشن آئٹمز)"
+    },
+    "duration": {
+      "title": "میٹنگ اینالیٹکس — کل دورانیہ",
+      "subtitle": "کل دورانیہ",
+      "totalLabel": "کل دورانیہ",
+      "averageLabel": "کل دورانیہ (Avg)",
+      "longestLabel": "کل دورانیہ (Max)",
+      "shortestLabel": "کل دورانیہ (Min)",
+      "noDurationData": "کل دورانیہ: 0",
+      "chartAvg": "کل دورانیہ (Avg)",
+      "chartTotal": "کل دورانیہ",
+      "chartMeetingsCount": "{{count}} کل میٹنگز"
+    },
+    "actions": {
+      "title": "کل ایکشن آئٹمز",
+      "subtitle": "مکمل, جاری, زیر التوا, زائد المیعاد",
+      "completionRate": "مکمل %",
+      "donutTitle": "مکمل / زیر التوا",
+      "barTitle": "مکمل vs زیر التوا",
+      "completed": "مکمل",
+      "inProgress": "جاری",
+      "pending": "زیر التوا",
+      "overdue": "زائد المیعاد",
+      "noActionItems": "کل ایکشن آئٹمز: 0"
+    },
+    "trends": {
+      "title": "میٹنگ کے رجحانات",
+      "subtitle": "روزانہ / ہفتہ وار / ماہانہ",
+      "daily": "روزانہ",
+      "weekly": "ہفتہ وار",
+      "monthly": "ماہانہ",
+      "totalSeries": "کل میٹنگز",
+      "completedSeries": "مکمل",
+      "failedSeries": "زائد المیعاد",
+      "noTrends": "میٹنگ کے رجحانات: 0"
+    },
+    "insights": {
+      "title": "میٹنگ بصیرتیں",
+      "subtitle": "میٹنگ بصیرتیں",
+      "busiestDay": "میٹنگ کے رجحانات (روزانہ)",
+      "busiestWeekday": "میٹنگ کے رجحانات (ہفتہ وار)",
+      "avgDuration": "کل دورانیہ",
+      "mostActivePeriod": "میٹنگ کے رجحانات (ماہانہ)",
+      "totalDecisions": "میٹنگ بصیرتیں (1)",
+      "totalFollowUps": "میٹنگ بصیرتیں (2)",
+      "completionRate": "مکمل %",
+      "topActionMeetings": "کل میٹنگز — کل ایکشن آئٹمز",
+      "meetingsCount": "{{count}} کل میٹنگز",
+      "tasksCount": "{{completed}} / {{total}} مکمل",
+      "noTopMeetings": "کل ایکشن آئٹمز: 0"
+    },
+    "empty": {
+      "title": "میٹنگ اینالیٹکس: 0",
+      "body": "کل میٹنگز / فلٹرز ری سیٹ کریں",
+      "uploadCta": "کل میٹنگز"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — میٹنگ اینالیٹکس",
+      "generatedOn": "میٹنگ اینالیٹکس",
+      "appliedFilters": "فلٹرز ری سیٹ کریں",
+      "filterAllTime": "پورا وقت",
+      "sectionOverview": "کل میٹنگز",
+      "sectionDuration": "کل دورانیہ",
+      "sectionActions": "کل ایکشن آئٹمز",
+      "sectionTrends": "میٹنگ کے رجحانات",
+      "sectionInsights": "میٹنگ بصیرتیں",
+      "colMetric": "میٹنگ اینالیٹکس",
+      "colValue": "کل ایکشن آئٹمز",
+      "colPeriod": "ماہانہ",
+      "colTotal": "کل میٹنگز",
+      "colCompleted": "مکمل",
+      "colProcessing": "جاری",
+      "colFailed": "زائد المیعاد"
+    },
+    "reportLoginRequired": "نجی تجزیاتی رپورٹس بنانے اور ڈاؤن لوڈ کرنے کے لیے لاگ ان کریں۔"
   }
-}
+};
 
-export default ur
+export default ur;

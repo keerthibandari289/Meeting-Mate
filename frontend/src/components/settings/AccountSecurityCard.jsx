@@ -11,7 +11,7 @@ import { validatePasswordStrength } from '../../utils/authValidation'
 import { parseApiError } from '../../utils/errorUtils'
 
 export function AccountSecurityCard() {
-  const { user, applySessionFromAuthResponse } = useAuth()
+  const { user, isAuthenticated, applySessionFromAuthResponse } = useAuth()
   const { t } = useLanguage()
 
   const [currentPassword, setCurrentPassword] = useState('')
@@ -23,6 +23,11 @@ export function AccountSecurityCard() {
 
   const handleUpdatePassword = async (event) => {
     event.preventDefault()
+    if (!isAuthenticated) {
+      setPasswordSuccess('')
+      setPasswordError(t('settings.security.loginRequired'))
+      return
+    }
     setPasswordError('')
     setPasswordSuccess('')
 

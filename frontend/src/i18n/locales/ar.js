@@ -47,7 +47,9 @@ const ar = {
     "errorTitle": "تعذر تحميل الصفحة",
     "errorFallback": "تعذر تحميل هذه الصفحة.",
     "tryAgain": "حاول مرة أخرى",
-    "reloadApp": "إعادة تحميل التطبيق"
+    "reloadApp": "إعادة تحميل التطبيق",
+    "analytics": "تحليلات الاجتماعات",
+    "reminders": "التذكيرات"
   },
   "nav": {
     "primaryNavigation": "التنقل الرئيسي",
@@ -61,7 +63,10 @@ const ar = {
     "openMenu": "فتح قائمة التنقل",
     "closeMenu": "إغلاق قائمة التنقل",
     "authenticatedUser": "مستخدم مصادق عليه",
-    "account": "الحساب"
+    "account": "الحساب",
+    "analytics": "تحليلات الاجتماعات",
+    "reminders": "التذكيرات",
+    "loginButton": "تسجيل الدخول"
   },
   "topbar": {
     "apiConnected": "API متصل",
@@ -146,7 +151,10 @@ const ar = {
       "invalidOrExpiredToken": "رابط إعادة تعيين كلمة المرور غير صالح أو منتهي الصلاحية.",
       "requestNewLink": "طلب رابط جديد",
       "resetErrorFallback": "تعذر تحديث كلمة المرور. اطلب رابطًا جديدًا وحاول مرة أخرى.",
-      "resetSuccess": "تم تحديث كلمة المرور بنجاح. سجّل الدخول بكلمة مرورك الجديدة."
+      "resetSuccess": "تم تحديث كلمة المرور بنجاح. سجّل الدخول بكلمة مرورك الجديدة.",
+      "resendLinkSubmit": "إعادة إرسال رابط إعادة التعيين",
+      "resendLinkIn": "إعادة الإرسال خلال {{seconds}} ث",
+      "resendAvailableIn": "إعادة الإرسال متاحة خلال {{seconds}} ثانية"
     },
     "notices": {
       "sessionExpired": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
@@ -192,15 +200,16 @@ const ar = {
     "recentMeetingsTitle": "الاجتماعات الأخيرة",
     "recentMeetingsSubtitle": "أحدث التسجيلات من مساحة عملك",
     "viewAll": "عرض الكل",
-    "noMeetingsTitle": "لا توجد اجتماعات بعد",
+    "noMeetingsTitle": "لم يتم رفع أي اجتماعات بعد.",
     "noMeetingsBody": "ارفع تسجيلاً صوتيًا لإنشاء النصوص والملخصات وبنود العمل.",
     "recentActivityTitle": "النشاط الأخير",
     "recentActivitySubtitle": "أحدث الاجتماعات وبنود العمل المستخرجة",
-    "noActivityTitle": "لا يوجد نشاط حديث بعد",
+    "noActivityTitle": "لا يوجد نشاط حديث.",
     "noActivityBody": "سيظهر النشاط هنا بمجرد رفع أول اجتماع أو معالجته.",
     "activityMeetingSubtitle": "اجتماع • {{date}}",
     "activityActionFrom": "بند عمل من {{title}}",
-    "activityActionMeeting": "بند عمل • اجتماع #{{id}}"
+    "activityActionMeeting": "بند عمل • اجتماع #{{id}}",
+    "welcomeGuest": "مرحبًا بك في Meeting Mate"
   },
   "meetings": {
     "heading": "اجتماعاتك",
@@ -308,7 +317,8 @@ const ar = {
       "emptyFile": "الملف الصوتي المحدد فارغ (0 بايت).",
       "exceedsLimit": "حجم الملف ({{size}}) يتجاوز حد الخادم البالغ 1 GB (1,000,000,000 بايت).",
       "invalidHeader": "ترويسة الملف لا تطابق تسجيل {{format}} صالحًا."
-    }
+    },
+    "loginRequired": "يرجى تسجيل الدخول لرفع ومعالجة تسجيلات اجتماعاتك."
   },
   "meetingDetails": {
     "backToMeetings": "العودة إلى الاجتماعات",
@@ -675,7 +685,8 @@ const ar = {
       "validDateError": "يرجى اختيار تاريخ حدث صالح (YYYY-MM-DD).",
       "timesRequiredError": "وقت البدء ووقت الانتهاء مطلوبان.",
       "endAfterStartError": "يجب أن يكون وقت الانتهاء بعد وقت البدء."
-    }
+    },
+    "loginRequired": "يرجى تسجيل الدخول لإدارة أحداث التقويم."
   },
   "notifications": {
     "title": "الإشعارات والتذكيرات والمتابعات",
@@ -808,7 +819,8 @@ const ar = {
       "setReminder": "ضبط تذكير",
       "prefillTitle": "متابعة: {{snippet}}",
       "prefillMessage": "متابعة لـ {{meeting}}: {{description}}"
-    }
+    },
+    "loginRequired": "يرجى تسجيل الدخول لإدارة الإشعارات والتذكيرات."
   },
   "settings": {
     "title": "تفضيلات الحساب واللغة",
@@ -838,8 +850,12 @@ const ar = {
       "confirmNewPasswordPlaceholder": "أعد إدخال كلمة المرور الجديدة",
       "updatePasswordButton": "تحديث كلمة المرور",
       "passwordSaved": "تم تحديث كلمة المرور بنجاح.",
-      "passwordError": "تعذر تحديث كلمة المرور."
-    }
+      "passwordError": "تعذر تحديث كلمة المرور.",
+      "loginRequired": "يرجى تسجيل الدخول لتحديث كلمة المرور."
+    },
+    "loginRequired": "يرجى تسجيل الدخول لحفظ إعدادات حسابك.",
+    "guestProfileTitle": "غير مسجل الدخول",
+    "guestProfileSubtitle": "استخدم زر تسجيل الدخول في الشريط الجانبي لإدارة حسابك وحفظ التفضيلات."
   },
   "languageSelect": {
     "defaultLabel": "اللغة المستهدفة",
@@ -856,7 +872,154 @@ const ar = {
     "defaultBadge": "غلاف الوحدة جاهز",
     "defaultAction": "العودة إلى لوحة التحكم",
     "endpointsHeading": "نقاط نهاية الخادم المتصلة (تم تكوين طبقة الخدمة)"
+  },
+  "assistant": {
+    "windowTitle": "مساعد Meeting Mate بالذكاء الاصطناعي",
+    "launcherAria": "فتح مساعد Meeting Mate بالذكاء الاصطناعي",
+    "onlineStatus": "متصل",
+    "clearButton": "مسح المحادثة",
+    "minimizeButton": "تصغير المساعد",
+    "closeButton": "إغلاق المساعد",
+    "welcomeMessage": "مرحبًا! أنا مساعد Meeting Mate بالذكاء الاصطناعي. اسألني أي شيء عن اجتماعاتك السابقة!",
+    "inputPlaceholder": "اسأل عن اجتماعاتك...",
+    "inputAria": "اسأل عن اجتماعاتك",
+    "sendButton": "إرسال الرسالة",
+    "loadingReply": "جارٍ البحث في اجتماعاتك وإنشاء الإجابة...",
+    "errorFallback": "تعذر الحصول على إجابة حاليًا. يرجى المحاولة مرة أخرى.",
+    "emptyAnswerFallback": "لم أتمكن من العثور على هذه المعلومات في اجتماعاتك المحفوظة.",
+    "suggestionsHeading": "جرّب أن تسأل",
+    "suggestions": {
+      "summarize": "لخّص اجتماعاتي السابقة.",
+      "pendingActions": "اعرض جميع عناصر الإجراءات المعلقة.",
+      "lastDecisions": "ما القرارات التي اتُّخذت في اجتماعي الأخير؟"
+    },
+    "sources": {
+      "heading": "المصادر",
+      "types": {
+        "summary": "ملخص الاجتماع",
+        "transcript": "النص الكامل",
+        "decision": "قرار",
+        "action_item": "عنصر إجراء",
+        "follow_up": "متابعة",
+        "translation": "ترجمة",
+        "suggestion": "اقتراح ذكاء اصطناعي"
+      }
+    },
+    "loginRequired": "يرجى تسجيل الدخول لسؤال مساعد Meeting Mate الذكي."
+  },
+  "analytics": {
+    "badge": "مركز التحليلات",
+    "title": "تحليلات الاجتماعات",
+    "subtitle": "تتبع وتيرة الاجتماعات ومقاييس المدة وتنفيذ المهام والرؤى الرئيسية لمساحة العمل.",
+    "downloadReport": "تنزيل تقرير التحليلات",
+    "downloadingReport": "جارٍ إنشاء PDF...",
+    "reportReady": "تم تنزيل تقرير التحليلات بنجاح.",
+    "reportFailed": "فشل إنشاء تقرير التحليلات بصيغة PDF.",
+    "loadErrorTitle": "تعذر تحميل التحليلات",
+    "filters": {
+      "title": "عوامل تصفية التحليلات",
+      "rangeLabel": "النطاق الزمني",
+      "presets": {
+        "7d": "آخر 7 أيام",
+        "30d": "آخر 30 يومًا",
+        "3m": "آخر 3 أشهر",
+        "6m": "آخر 6 أشهر",
+        "all": "كل الأوقات"
+      },
+      "startDate": "تاريخ البدء",
+      "endDate": "تاريخ الانتهاء",
+      "status": "حالة الاجتماع",
+      "statusAll": "جميع الحالات",
+      "search": "البحث بعنوان الاجتماع",
+      "searchPlaceholder": "تصفية حسب العنوان...",
+      "reset": "إعادة تعيين عوامل التصفية",
+      "invalidRange": "لا يمكن أن يكون تاريخ البدء بعد تاريخ الانتهاء."
+    },
+    "cards": {
+      "totalMeetings": "إجمالي الاجتماعات",
+      "completedMeetings": "الاجتماعات المكتملة",
+      "processingMeetings": "الاجتماعات قيد المعالجة",
+      "failedMeetings": "الاجتماعات الفاشلة",
+      "totalDuration": "إجمالي مدة الاجتماعات",
+      "totalActionItems": "إجمالي المهام",
+      "completedActionItems": "المهام المكتملة",
+      "pendingActionItems": "المهام المعلقة"
+    },
+    "duration": {
+      "title": "تحليلات مدة الاجتماعات",
+      "subtitle": "إجمالي ومتوسط وأقصر وأطول مدد الاجتماعات المسجلة بمرور الوقت.",
+      "totalLabel": "المدة الإجمالية",
+      "averageLabel": "متوسط المدة",
+      "longestLabel": "أطول اجتماع",
+      "shortestLabel": "أقصر اجتماع",
+      "noDurationData": "لا توجد مدد اجتماعات مسجلة لعوامل التصفية المحددة.",
+      "chartAvg": "متوسط المدة",
+      "chartTotal": "المدة الإجمالية",
+      "chartMeetingsCount": "{{count}} اجتماعات"
+    },
+    "actions": {
+      "title": "تحليلات عناصر العمل",
+      "subtitle": "توزيع التنفيذ عبر المهام المكتملة وقيد التنفيذ والمعلقة والمتأخرة.",
+      "completionRate": "إجمالي إنجاز المهام",
+      "donutTitle": "توزيع الحالات",
+      "barTitle": "المكتملة مقابل المعلقة والمتأخرة",
+      "completed": "مكتمل",
+      "inProgress": "قيد التنفيذ",
+      "pending": "معلق",
+      "overdue": "متأخر",
+      "noActionItems": "لم يتم استخراج مهام لعوامل التصفية المحددة."
+    },
+    "trends": {
+      "title": "اتجاهات الاجتماعات",
+      "subtitle": "حجم الاجتماعات بمرور الوقت مع تتبع المكتملة مقابل الفاشلة.",
+      "daily": "يومي",
+      "weekly": "أسبوعي",
+      "monthly": "شهري",
+      "totalSeries": "الإجمالي",
+      "completedSeries": "مكتمل",
+      "failedSeries": "فاشل",
+      "noTrends": "لا توجد بيانات اتجاهات متاحة لهذا الاختيار."
+    },
+    "insights": {
+      "title": "رؤى الاجتماعات",
+      "subtitle": "ملاحظات مستندة إلى البيانات مستخلصة مباشرة من اجتماعاتك المخزنة.",
+      "busiestDay": "أكثر يوم ازدحامًا",
+      "busiestWeekday": "أكثر يوم أسبوع نشاطًا",
+      "avgDuration": "متوسط مدة الاجتماع",
+      "mostActivePeriod": "أكثر فترة نشاطًا",
+      "totalDecisions": "إجمالي القرارات المسجلة",
+      "totalFollowUps": "إجمالي المتابعات",
+      "completionRate": "معدل إتمام المهام",
+      "topActionMeetings": "الاجتماعات الأكثر مهامًا",
+      "meetingsCount": "{{count}} اجتماعات",
+      "tasksCount": "{{completed}} / {{total}} مكتمل",
+      "noTopMeetings": "لا توجد اجتماعات تحتوي على مهام بعد."
+    },
+    "empty": {
+      "title": "لا توجد بيانات تحليلات بعد",
+      "body": "قم برفع تسجيل اجتماع أو تعديل عوامل التصفية لعرض التحليلات.",
+      "uploadCta": "رفع اجتماع"
+    },
+    "pdf": {
+      "reportTitle": "تقرير تحليلات Meeting Mate",
+      "generatedOn": "تم الإنشاء في",
+      "appliedFilters": "عوامل التصفية المطبقة",
+      "filterAllTime": "كل الأوقات",
+      "sectionOverview": "ملخص التحليلات",
+      "sectionDuration": "إحصاءات مدة الاجتماعات",
+      "sectionActions": "إحصاءات المهام",
+      "sectionTrends": "اتجاهات الاجتماعات",
+      "sectionInsights": "رؤى الاجتماعات",
+      "colMetric": "المقياس",
+      "colValue": "القيمة",
+      "colPeriod": "الفترة",
+      "colTotal": "الإجمالي",
+      "colCompleted": "مكتمل",
+      "colProcessing": "قيد المعالجة",
+      "colFailed": "فاشل"
+    },
+    "reportLoginRequired": "يرجى تسجيل الدخول لإنشاء تقارير التحليلات الخاصة وتنزيلها."
   }
-}
+};
 
-export default ar
+export default ar;

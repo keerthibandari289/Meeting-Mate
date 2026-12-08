@@ -597,6 +597,11 @@ class GenericMessageResponse(BaseModel):
     message: str
 
 
+class ForgotPasswordResponse(GenericMessageResponse):
+    cooldown_seconds: int = 60
+    retry_after_seconds: int = 60
+
+
 class ResetPasswordValidateResponse(BaseModel):
     valid: bool = True
     message: str
@@ -612,3 +617,140 @@ class AccountPasswordSetRequest(BaseModel):
     new_password: str = Field(..., min_length=8, max_length=72)
     confirm_password: Optional[str] = Field(default=None, min_length=8, max_length=72)
     current_password: Optional[str] = None
+
+
+class AssistantChatRequest(BaseModel):
+    message: str = Field(..., min_length=1, max_length=2000)
+    conversation_id: Optional[str] = Field(default=None, max_length=128)
+    language: Optional[str] = Field(default=None, min_length=2, max_length=5)
+
+
+class AssistantSourceItem(BaseModel):
+    meeting_id: int
+    meeting_title: str
+    meeting_date: Optional[str] = None
+    source_type: Literal[
+        "summary",
+        "transcript",
+        "decision",
+        "action_item",
+        "follow_up",
+        "translation",
+        "suggestion",
+    ]
+    excerpt: Optional[str] = None
+
+
+class AssistantChatResponse(BaseModel):
+    answer: str
+    conversation_id: str
+    sources: list[AssistantSourceItem]
+    model: str
+    language: str
+
+
+class AnalyticsMeetingReference(BaseModel):
+    id: int
+    title: str
+    duration_seconds: float
+    meeting_date: Optional[str] = None
+
+
+class AnalyticsMeetingsStats(BaseModel):
+    total: int = 0
+    completed: int = 0
+    processing: int = 0
+    failed: int = 0
+    total_duration_seconds: float = 0.0
+    average_duration_seconds: float = 0.0
+    longest_duration_seconds: float = 0.0
+    shortest_duration_seconds: float = 0.0
+    longest_meeting: Optional[AnalyticsMeetingReference] = None
+    shortest_meeting: Optional[AnalyticsMeetingReference] = None
+
+
+class AnalyticsActionItemsStats(BaseModel):
+    total: int = 0
+    completed: int = 0
+    pending: int = 0
+    in_progress: int = 0
+    overdue: int = 0
+    completion_percentage: float = 0.0
+
+
+class AnalyticsCountStat(BaseModel):
+    total: int = 0
+
+
+class AnalyticsTrendPoint(BaseModel):
+    period: str
+    label: str
+    count: int
+    completed: int
+    processing: int
+    failed: int
+
+
+class AnalyticsDurationTrendPoint(BaseModel):
+    period: str
+    date: str
+    total_duration_seconds: float
+    average_duration_seconds: float
+    max_duration_seconds: float
+    min_duration_seconds: float
+    meeting_count: int
+
+
+class AnalyticsActionStatusSlice(BaseModel):
+    status: str
+    count: int
+    percentage: float
+
+
+class AnalyticsBusiestDay(BaseModel):
+    date: str
+    count: int
+
+
+class AnalyticsBusiestWeekday(BaseModel):
+    weekday: int
+    count: int
+
+
+class AnalyticsMostActivePeriod(BaseModel):
+    period: str
+    label: str
+    count: int
+
+
+class AnalyticsTopActionMeeting(BaseModel):
+    meeting_id: int
+    title: str
+    meeting_date: Optional[str] = None
+    action_item_count: int
+    completed_count: int
+
+
+class AnalyticsInsights(BaseModel):
+    busiest_day: Optional[AnalyticsBusiestDay] = None
+    busiest_weekday: Optional[AnalyticsBusiestWeekday] = None
+    most_active_period: Optional[AnalyticsMostActivePeriod] = None
+    average_duration_seconds: float = 0.0
+    total_decisions: int = 0
+    total_follow_ups: int = 0
+    action_completion_percentage: float = 0.0
+    top_action_item_meetings: list[AnalyticsTopActionMeeting] = []
+
+
+class AnalyticsOverviewResponse(BaseModel):
+    meetings: AnalyticsMeetingsStats
+    action_items: AnalyticsActionItemsStats
+    decisions: AnalyticsCountStat
+    follow_ups: AnalyticsCountStat
+    meeting_trends: list[AnalyticsTrendPoint]
+    daily_trends: list[AnalyticsTrendPoint]
+    weekly_trends: list[AnalyticsTrendPoint]
+    monthly_trends: list[AnalyticsTrendPoint]
+    duration_trends: list[AnalyticsDurationTrendPoint]
+    action_status_distribution: list[AnalyticsActionStatusSlice]
+    insights: AnalyticsInsights

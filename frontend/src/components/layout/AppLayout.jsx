@@ -4,16 +4,19 @@ import { useNotifications } from '../../context/NotificationContext'
 import { useAuth } from '../../hooks/useAuth'
 import { useTranslation } from '../../hooks/useTranslation'
 import { authService } from '../../services/authService'
+import { MeetingAssistant } from '../assistant'
 import { Sidebar } from './Sidebar'
 import { TopNavbar } from './TopNavbar'
 
 const ROUTE_TITLES = [
   { prefix: '/dashboard', titleKey: 'routes.dashboard' },
+  { prefix: '/analytics', titleKey: 'routes.analytics' },
   { prefix: '/meetings/', titleKey: 'routes.meetingDetails' },
   { prefix: '/meetings', titleKey: 'routes.meetings' },
   { prefix: '/upload', titleKey: 'routes.upload' },
   { prefix: '/calendar', titleKey: 'routes.calendar' },
   { prefix: '/notifications', titleKey: 'routes.notifications' },
+  { prefix: '/reminders', titleKey: 'routes.reminders' },
   { prefix: '/settings', titleKey: 'routes.settings' },
 ]
 
@@ -61,8 +64,8 @@ export function AppLayout() {
   }, [isAuthenticated, location.pathname, refreshUnreadCount])
 
   const handleLogout = () => {
-    logout('auth.notices.signedOut')
-    navigate('/login', { replace: true })
+    logout(null)
+    navigate('/', { replace: true })
   }
 
   return (
@@ -79,6 +82,7 @@ export function AppLayout() {
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
         user={user}
+        isAuthenticated={isAuthenticated}
         unreadCount={unreadCount}
         onLogout={handleLogout}
       />
@@ -90,10 +94,12 @@ export function AppLayout() {
           unreadCount={unreadCount}
           backendStatus={backendStatus}
           user={user}
+          isAuthenticated={isAuthenticated}
         />
 
         <main
           ref={mainScrollRef}
+          data-app-scroll-container="true"
           className="flex-1 overflow-x-hidden p-4 sm:p-6 lg:overflow-y-auto lg:p-8"
         >
           <div key={location.pathname} className="mm-fade-up mx-auto max-w-6xl">
@@ -101,6 +107,8 @@ export function AppLayout() {
           </div>
         </main>
       </div>
+
+      <MeetingAssistant />
     </div>
   )
 }

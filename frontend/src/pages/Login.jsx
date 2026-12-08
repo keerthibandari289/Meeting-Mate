@@ -14,7 +14,11 @@ export default function Login() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const location = useLocation()
-  const redirectTarget = location.state?.from?.pathname || '/dashboard'
+  const fromLocation = location.state?.from
+  const redirectTarget =
+    fromLocation?.pathname && fromLocation.pathname !== '/login'
+      ? `${fromLocation.pathname}${fromLocation.search || ''}`
+      : '/dashboard'
   const statusBannerKey = location.state?.resetMessage || location.state?.verifiedMessage || ''
 
   const [email, setEmail] = useState(() => location.state?.prefillEmail || '')

@@ -47,7 +47,9 @@ const he = {
     "errorTitle": "טעינת הדף נכשלה",
     "errorFallback": "לא ניתן היה לטעון דף זה.",
     "tryAgain": "נסה שוב",
-    "reloadApp": "טען מחדש"
+    "reloadApp": "טען מחדש",
+    "analytics": "ניתוח פגישות",
+    "reminders": "תזכורות"
   },
   "nav": {
     "primaryNavigation": "ניווט ראשי",
@@ -61,7 +63,10 @@ const he = {
     "openMenu": "פתח תפריט ניווט",
     "closeMenu": "סגור תפריט ניווט",
     "authenticatedUser": "משתמש מאומת",
-    "account": "חשבון"
+    "account": "חשבון",
+    "analytics": "ניתוח פגישות",
+    "reminders": "תזכורות",
+    "loginButton": "התחברות"
   },
   "topbar": {
     "apiConnected": "API מחובר",
@@ -146,7 +151,10 @@ const he = {
       "invalidOrExpiredToken": "קישור איפוס הסיסמה אינו תקין או שפג תוקפו.",
       "requestNewLink": "בקשת קישור חדש לאיפוס",
       "resetErrorFallback": "לא ניתן לעדכן את הסיסמה. בקש קישור חדש ונסה שוב.",
-      "resetSuccess": "הסיסמה עודכנה בהצלחה. התחבר עם הסיסמה החדשה שלך."
+      "resetSuccess": "הסיסמה עודכנה בהצלחה. התחבר עם הסיסמה החדשה שלך.",
+      "resendLinkSubmit": "שלח מחדש קישור איפוס",
+      "resendLinkIn": "שלח מחדש בעוד {{seconds}} שנ׳",
+      "resendAvailableIn": "שליחה מחדש זמינה בעוד {{seconds}} שניות"
     },
     "notices": {
       "sessionExpired": "פג תוקף ההתחברות שלך. אנא התחבר מחדש.",
@@ -192,15 +200,16 @@ const he = {
     "recentMeetingsTitle": "פגישות אחרונות",
     "recentMeetingsSubtitle": "ההקלטות האחרונות מסביבת העבודה שלך",
     "viewAll": "הצג הכול",
-    "noMeetingsTitle": "אין פגישות עדיין",
+    "noMeetingsTitle": "עדיין לא הועלו פגישות.",
     "noMeetingsBody": "העלה הקלטת שמע כדי ליצור תמלילים, סיכומים ומשימות.",
     "recentActivityTitle": "פעילות אחרונה",
     "recentActivitySubtitle": "פגישות אחרונות ומשימות שחולצו",
-    "noActivityTitle": "אין פעילות אחרונה עדיין",
+    "noActivityTitle": "אין פעילות אחרונה.",
     "noActivityBody": "פעילות תופיע כאן לאחר שתעלה או תעבד את הפגישה הראשונה שלך.",
     "activityMeetingSubtitle": "פגישה • {{date}}",
     "activityActionFrom": "משימה מתוך {{title}}",
-    "activityActionMeeting": "משימה • פגישה #{{id}}"
+    "activityActionMeeting": "משימה • פגישה #{{id}}",
+    "welcomeGuest": "ברוכים הבאים ל-Meeting Mate"
   },
   "meetings": {
     "heading": "הפגישות שלך",
@@ -308,7 +317,8 @@ const he = {
       "emptyFile": "קובץ השמע שנבחר ריק (0 בתים).",
       "exceedsLimit": "גודל הקובץ ({{size}}) חורג ממגבלת השרת של 1 GB (1,000,000,000 בתים).",
       "invalidHeader": "כותרת הקובץ אינה תואמת להקלטת {{format}} תקינה."
-    }
+    },
+    "loginRequired": "יש להתחבר כדי להעלות ולעבד את הקלטות הפגישות שלך."
   },
   "meetingDetails": {
     "backToMeetings": "חזרה לפגישות",
@@ -675,7 +685,8 @@ const he = {
       "validDateError": "בחר תאריך אירוע תקין (YYYY-MM-DD).",
       "timesRequiredError": "שעת התחלה ושעת סיום נדרשות.",
       "endAfterStartError": "שעת הסיום חייבת להיות אחרי שעת ההתחלה."
-    }
+    },
+    "loginRequired": "יש להתחבר כדי לנהל את אירועי היומן שלך."
   },
   "notifications": {
     "title": "התראות, תזכורות ומעקבים",
@@ -808,7 +819,8 @@ const he = {
       "setReminder": "קבע תזכורת",
       "prefillTitle": "מעקב: {{snippet}}",
       "prefillMessage": "מעקב עבור {{meeting}}: {{description}}"
-    }
+    },
+    "loginRequired": "יש להתחבר כדי לנהל התראות ותזכורות."
   },
   "settings": {
     "title": "העדפות חשבון ושפה",
@@ -838,8 +850,12 @@ const he = {
       "confirmNewPasswordPlaceholder": "הזן שוב את הסיסמה החדשה",
       "updatePasswordButton": "עדכן סיסמה",
       "passwordSaved": "הסיסמה עודכנה בהצלחה.",
-      "passwordError": "לא ניתן לעדכן את הסיסמה."
-    }
+      "passwordError": "לא ניתן לעדכן את הסיסמה.",
+      "loginRequired": "יש להתחבר כדי לעדכן את הסיסמה שלך."
+    },
+    "loginRequired": "יש להתחבר כדי לשמור את הגדרות החשבון שלך.",
+    "guestProfileTitle": "לא מחובר",
+    "guestProfileSubtitle": "השתמש בכפתור ההתחברות בסרגל הצד כדי לגשת לחשבונך."
   },
   "languageSelect": {
     "defaultLabel": "שפת יעד",
@@ -856,7 +872,154 @@ const he = {
     "defaultBadge": "מעטפת המודול מוכנה",
     "defaultAction": "חזרה ללוח הבקרה",
     "endpointsHeading": "נקודות קצה מחוברות (שכבת שירות מוגדרת)"
+  },
+  "assistant": {
+    "windowTitle": "עוזר ה-AI של Meeting Mate",
+    "launcherAria": "פתיחת עוזר ה-AI של Meeting Mate",
+    "onlineStatus": "מחובר",
+    "clearButton": "נקה שיחה",
+    "minimizeButton": "מזער עוזר",
+    "closeButton": "סגור עוזר",
+    "welcomeMessage": "שלום! אני עוזר ה-AI של Meeting Mate. שאל אותי כל דבר על הפגישות הקודמות שלך!",
+    "inputPlaceholder": "שאל על הפגישות שלך...",
+    "inputAria": "שאל על הפגישות שלך",
+    "sendButton": "שלח הודעה",
+    "loadingReply": "מחפש בפגישות שלך ומכין תשובה...",
+    "errorFallback": "לא ניתן לקבל תשובה כרגע. אנא נסה שוב.",
+    "emptyAnswerFallback": "לא מצאתי מידע זה בפגישות השמורות שלך.",
+    "suggestionsHeading": "נסה לשאול",
+    "suggestions": {
+      "summarize": "סכם את הפגישות הקודמות שלי.",
+      "pendingActions": "הצג את כל משימות הפעולה הממתינות.",
+      "lastDecisions": "אילו החלטות התקבלו בפגישה האחרונה שלי?"
+    },
+    "sources": {
+      "heading": "מקורות",
+      "types": {
+        "summary": "סיכום פגישה",
+        "transcript": "תמליל",
+        "decision": "החלטה",
+        "action_item": "פריט פעולה",
+        "follow_up": "מעקב",
+        "translation": "תרגום",
+        "suggestion": "הצעת AI"
+      }
+    },
+    "loginRequired": "יש להתחבר כדי לשאול את עוזר ה-AI של Meeting Mate."
+  },
+  "analytics": {
+    "badge": "מרכז הניתוח",
+    "title": "ניתוח פגישות",
+    "subtitle": "ניתוח פגישות — סך הפגישות, משך זמן כולל, משימות פעולה",
+    "downloadReport": "הורד דוח ניתוח",
+    "downloadingReport": "הורד דוח ניתוח...",
+    "reportReady": "הורד דוח ניתוח (PDF)",
+    "reportFailed": "הורד דוח ניתוח - Retry",
+    "loadErrorTitle": "ניתוח פגישות",
+    "filters": {
+      "title": "ניתוח פגישות",
+      "rangeLabel": "כל הזמן",
+      "presets": {
+        "7d": "7 הימים האחרונים",
+        "30d": "30 הימים האחרונים",
+        "3m": "3 החודשים האחרונים",
+        "6m": "6 החודשים האחרונים",
+        "all": "כל הזמן"
+      },
+      "startDate": "7 הימים האחרונים",
+      "endDate": "30 הימים האחרונים",
+      "status": "הושלם / ממתין",
+      "statusAll": "כל הזמן",
+      "search": "ניתוח פגישות",
+      "searchPlaceholder": "ניתוח פגישות...",
+      "reset": "אפס מסננים",
+      "invalidRange": "7 הימים האחרונים > 30 הימים האחרונים"
+    },
+    "cards": {
+      "totalMeetings": "סך הפגישות",
+      "completedMeetings": "פגישות שהושלמו",
+      "processingMeetings": "בתהליך",
+      "failedMeetings": "באיחור",
+      "totalDuration": "משך זמן כולל",
+      "totalActionItems": "משימות פעולה",
+      "completedActionItems": "הושלם (משימות פעולה)",
+      "pendingActionItems": "ממתין (משימות פעולה)"
+    },
+    "duration": {
+      "title": "ניתוח פגישות — משך זמן כולל",
+      "subtitle": "משך זמן כולל",
+      "totalLabel": "משך זמן כולל",
+      "averageLabel": "משך זמן כולל (Avg)",
+      "longestLabel": "משך זמן כולל (Max)",
+      "shortestLabel": "משך זמן כולל (Min)",
+      "noDurationData": "משך זמן כולל: 0",
+      "chartAvg": "משך זמן כולל (Avg)",
+      "chartTotal": "משך זמן כולל",
+      "chartMeetingsCount": "{{count}} סך הפגישות"
+    },
+    "actions": {
+      "title": "משימות פעולה",
+      "subtitle": "הושלם, בתהליך, ממתין, באיחור",
+      "completionRate": "הושלם %",
+      "donutTitle": "הושלם / ממתין",
+      "barTitle": "הושלם vs ממתין",
+      "completed": "הושלם",
+      "inProgress": "בתהליך",
+      "pending": "ממתין",
+      "overdue": "באיחור",
+      "noActionItems": "משימות פעולה: 0"
+    },
+    "trends": {
+      "title": "מגמות פגישות",
+      "subtitle": "יומי / שבועי / חודשי",
+      "daily": "יומי",
+      "weekly": "שבועי",
+      "monthly": "חודשי",
+      "totalSeries": "סך הפגישות",
+      "completedSeries": "הושלם",
+      "failedSeries": "באיחור",
+      "noTrends": "מגמות פגישות: 0"
+    },
+    "insights": {
+      "title": "תובנות פגישות",
+      "subtitle": "תובנות פגישות",
+      "busiestDay": "מגמות פגישות (יומי)",
+      "busiestWeekday": "מגמות פגישות (שבועי)",
+      "avgDuration": "משך זמן כולל",
+      "mostActivePeriod": "מגמות פגישות (חודשי)",
+      "totalDecisions": "תובנות פגישות (1)",
+      "totalFollowUps": "תובנות פגישות (2)",
+      "completionRate": "הושלם %",
+      "topActionMeetings": "סך הפגישות — משימות פעולה",
+      "meetingsCount": "{{count}} סך הפגישות",
+      "tasksCount": "{{completed}} / {{total}} הושלם",
+      "noTopMeetings": "משימות פעולה: 0"
+    },
+    "empty": {
+      "title": "ניתוח פגישות: 0",
+      "body": "סך הפגישות / אפס מסננים",
+      "uploadCta": "סך הפגישות"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — ניתוח פגישות",
+      "generatedOn": "ניתוח פגישות",
+      "appliedFilters": "אפס מסננים",
+      "filterAllTime": "כל הזמן",
+      "sectionOverview": "סך הפגישות",
+      "sectionDuration": "משך זמן כולל",
+      "sectionActions": "משימות פעולה",
+      "sectionTrends": "מגמות פגישות",
+      "sectionInsights": "תובנות פגישות",
+      "colMetric": "ניתוח פגישות",
+      "colValue": "משימות פעולה",
+      "colPeriod": "חודשי",
+      "colTotal": "סך הפגישות",
+      "colCompleted": "הושלם",
+      "colProcessing": "בתהליך",
+      "colFailed": "באיחור"
+    },
+    "reportLoginRequired": "יש להתחבר כדי ליצור ולהוריד דוחות ניתוח פרטיים."
   }
-}
+};
 
-export default he
+export default he;

@@ -3,6 +3,7 @@ import { AlertCircle, AlarmPlus, Calendar, ExternalLink, ListChecks, RefreshCw }
 import { useTranslation } from '../../hooks/useTranslation'
 import { Button } from '../common/Button'
 import { Card } from '../common/Card'
+import { FormattedContent } from '../common/FormattedContent'
 import { formatShortDate } from '../../utils/calendarUtils'
 
 export function FollowUpsSection({
@@ -64,9 +65,9 @@ export function FollowUpsSection({
               className="flex flex-col justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#080E23]/80 p-3.5 transition-colors hover:border-white/18 sm:flex-row sm:items-center"
             >
               <div className="min-w-0 space-y-1">
-                <p dir="auto" className="text-sm font-medium text-white">
-                  {fu.description}
-                </p>
+                <div className="text-sm font-medium text-white">
+                  <FormattedContent content={fu.description} size="sm" />
+                </div>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400">
                   <span className="inline-flex items-center gap-1">
                     <Calendar className="h-3 w-3 text-cyan-300" />

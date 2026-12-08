@@ -52,6 +52,16 @@ def _ensure_migrations(cursor):
 
     cursor.execute(
         """
+        CREATE TABLE IF NOT EXISTS password_reset_cooldowns (
+            email_hash TEXT PRIMARY KEY,
+            last_requested_at DATETIME NOT NULL,
+            cooldown_until DATETIME NOT NULL
+        )
+        """
+    )
+
+    cursor.execute(
+        """
         CREATE TABLE IF NOT EXISTS mobile_otps (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER,
@@ -196,6 +206,7 @@ def _ensure_migrations(cursor):
         "CREATE INDEX IF NOT EXISTS idx_webauthn_challenges_expires ON webauthn_challenges(expires_at)",
         "CREATE UNIQUE INDEX IF NOT EXISTS idx_password_reset_tokens_hash ON password_reset_tokens(token_hash)",
         "CREATE INDEX IF NOT EXISTS idx_password_reset_tokens_user_id ON password_reset_tokens(user_id)",
+        "CREATE INDEX IF NOT EXISTS idx_password_reset_cooldowns_until ON password_reset_cooldowns(cooldown_until)",
     ]
 
     for statement in index_statements:

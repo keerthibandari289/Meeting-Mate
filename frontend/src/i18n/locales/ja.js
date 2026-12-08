@@ -47,7 +47,9 @@ const ja = {
     "errorTitle": "ページの読み込みに失敗しました",
     "errorFallback": "このページを読み込めませんでした。",
     "tryAgain": "再試行",
-    "reloadApp": "アプリを再読み込み"
+    "reloadApp": "アプリを再読み込み",
+    "analytics": "会議分析",
+    "reminders": "リマインダー"
   },
   "nav": {
     "primaryNavigation": "メインナビゲーション",
@@ -61,7 +63,10 @@ const ja = {
     "openMenu": "ナビゲーションメニューを開く",
     "closeMenu": "ナビゲーションメニューを閉じる",
     "authenticatedUser": "認証済みユーザー",
-    "account": "アカウント"
+    "account": "アカウント",
+    "analytics": "会議分析",
+    "reminders": "リマインダー",
+    "loginButton": "ログイン"
   },
   "topbar": {
     "apiConnected": "API 接続済み",
@@ -146,7 +151,10 @@ const ja = {
       "invalidOrExpiredToken": "このパスワード再設定リンクは無効か、有効期限が切れています。",
       "requestNewLink": "新しいリンクをリクエスト",
       "resetErrorFallback": "パスワードを更新できませんでした。新しいリンクを取得して再試行してください。",
-      "resetSuccess": "パスワードが正常に更新されました。新しいパスワードでサインインしてください。"
+      "resetSuccess": "パスワードが正常に更新されました。新しいパスワードでサインインしてください。",
+      "resendLinkSubmit": "リセットリンクを再送信",
+      "resendLinkIn": "{{seconds}}秒後にリンクを再送信",
+      "resendAvailableIn": "{{seconds}}秒後に再送信できます"
     },
     "notices": {
       "sessionExpired": "セッションの有効期限が切れました。再度サインインしてください。",
@@ -192,15 +200,16 @@ const ja = {
     "recentMeetingsTitle": "最近の会議",
     "recentMeetingsSubtitle": "ワークスペース内の最新の録音",
     "viewAll": "すべて表示",
-    "noMeetingsTitle": "会議はまだありません",
+    "noMeetingsTitle": "まだ会議がアップロードされていません。",
     "noMeetingsBody": "音声録音をアップロードして文字起こし、サマリー、アクションアイテムを生成しましょう。",
     "recentActivityTitle": "最近のアクティビティ",
     "recentActivitySubtitle": "最近の会議と抽出されたアクションアイテム",
-    "noActivityTitle": "最近のアクティビティはまだありません",
+    "noActivityTitle": "最近のアクティビティはありません。",
     "noActivityBody": "最初の会議をアップロードまたは処理するとここに表示されます。",
     "activityMeetingSubtitle": "会議 • {{date}}",
     "activityActionFrom": "{{title}} からのアクションアイテム",
-    "activityActionMeeting": "アクションアイテム • 会議 #{{id}}"
+    "activityActionMeeting": "アクションアイテム • 会議 #{{id}}",
+    "welcomeGuest": "Meeting Mate へようこそ"
   },
   "meetings": {
     "heading": "あなたの会議",
@@ -308,7 +317,8 @@ const ja = {
       "emptyFile": "選択された音声ファイルは空です（0 バイト）。",
       "exceedsLimit": "ファイルサイズ（{{size}}）がバックエンド上限 1 GB（1,000,000,000 バイト）を超えています。",
       "invalidHeader": "ファイルヘッダーが有効な {{format}} 録音と一致しません。"
-    }
+    },
+    "loginRequired": "会議の録音をアップロードして処理するにはログインしてください。"
   },
   "meetingDetails": {
     "backToMeetings": "会議一覧に戻る",
@@ -675,7 +685,8 @@ const ja = {
       "validDateError": "有効な予定日（YYYY-MM-DD）を選択してください。",
       "timesRequiredError": "開始時刻と終了時刻は必須です。",
       "endAfterStartError": "終了時刻は開始時刻より後である必要があります。"
-    }
+    },
+    "loginRequired": "カレンダーの予定を管理するにはログインしてください。"
   },
   "notifications": {
     "title": "通知、リマインダーとフォローアップ",
@@ -808,7 +819,8 @@ const ja = {
       "setReminder": "リマインダーを設定",
       "prefillTitle": "フォローアップ：{{snippet}}",
       "prefillMessage": "{{meeting}} のフォローアップ：{{description}}"
-    }
+    },
+    "loginRequired": "通知やリマインダーを管理するにはログインしてください。"
   },
   "settings": {
     "title": "アカウントと言語設定",
@@ -838,8 +850,12 @@ const ja = {
       "confirmNewPasswordPlaceholder": "新しいパスワードを再入力",
       "updatePasswordButton": "パスワードを更新",
       "passwordSaved": "パスワードが正常に更新されました。",
-      "passwordError": "パスワードを更新できませんでした。"
-    }
+      "passwordError": "パスワードを更新できませんでした。",
+      "loginRequired": "パスワードを更新するにはログインしてください。"
+    },
+    "loginRequired": "アカウント設定を保存するにはログインしてください。",
+    "guestProfileTitle": "未ログイン",
+    "guestProfileSubtitle": "サイドバーのログインボタンからアカウントにアクセスしてください。"
   },
   "languageSelect": {
     "defaultLabel": "対象言語",
@@ -856,7 +872,154 @@ const ja = {
     "defaultBadge": "モジュール準備完了",
     "defaultAction": "ダッシュボードへ戻る",
     "endpointsHeading": "接続済みバックエンドエンドポイント（サービス層設定済み）"
+  },
+  "assistant": {
+    "windowTitle": "Meeting Mate AIアシスタント",
+    "launcherAria": "Meeting Mate AIアシスタントを開く",
+    "onlineStatus": "オンライン",
+    "clearButton": "会話をクリア",
+    "minimizeButton": "アシスタントを最小化",
+    "closeButton": "アシスタントを閉じる",
+    "welcomeMessage": "こんにちは！Meeting Mate AIアシスタントです。これまでの会議について何でもお尋ねください！",
+    "inputPlaceholder": "会議について質問する...",
+    "inputAria": "会議について質問する",
+    "sendButton": "メッセージを送信",
+    "loadingReply": "会議履歴を検索して回答を生成しています...",
+    "errorFallback": "現在回答を取得できません。もう一度お試しください。",
+    "emptyAnswerFallback": "保存された会議からこの情報を見つけることができませんでした。",
+    "suggestionsHeading": "質問の例",
+    "suggestions": {
+      "summarize": "これまでの会議を要約してください。",
+      "pendingActions": "未完了のアクション項目をすべて表示してください。",
+      "lastDecisions": "前回の会議で決定された事項は何ですか？"
+    },
+    "sources": {
+      "heading": "参照元",
+      "types": {
+        "summary": "会議の要約",
+        "transcript": "文字起こし",
+        "decision": "決定事項",
+        "action_item": "アクション項目",
+        "follow_up": "フォローアップ",
+        "translation": "翻訳",
+        "suggestion": "AI提案"
+      }
+    },
+    "loginRequired": "Meeting Mate AI アシスタントに質問するにはログインしてください。"
+  },
+  "analytics": {
+    "badge": "分析ハブ",
+    "title": "会議分析",
+    "subtitle": "会議分析 — 総会議数, 総会議時間, アクション総数",
+    "downloadReport": "分析レポートをダウンロード",
+    "downloadingReport": "分析レポートをダウンロード...",
+    "reportReady": "分析レポートをダウンロード (PDF)",
+    "reportFailed": "分析レポートをダウンロード - Retry",
+    "loadErrorTitle": "会議分析",
+    "filters": {
+      "title": "会議分析",
+      "rangeLabel": "全期間",
+      "presets": {
+        "7d": "過去7日間",
+        "30d": "過去30日間",
+        "3m": "過去3か月",
+        "6m": "過去6か月",
+        "all": "全期間"
+      },
+      "startDate": "過去7日間",
+      "endDate": "過去30日間",
+      "status": "完了 / 保留中",
+      "statusAll": "全期間",
+      "search": "会議分析",
+      "searchPlaceholder": "会議分析...",
+      "reset": "フィルターをリセット",
+      "invalidRange": "過去7日間 > 過去30日間"
+    },
+    "cards": {
+      "totalMeetings": "総会議数",
+      "completedMeetings": "完了した会議",
+      "processingMeetings": "進行中",
+      "failedMeetings": "期限切れ",
+      "totalDuration": "総会議時間",
+      "totalActionItems": "アクション総数",
+      "completedActionItems": "完了 (アクション総数)",
+      "pendingActionItems": "保留中 (アクション総数)"
+    },
+    "duration": {
+      "title": "会議分析 — 総会議時間",
+      "subtitle": "総会議時間",
+      "totalLabel": "総会議時間",
+      "averageLabel": "総会議時間 (Avg)",
+      "longestLabel": "総会議時間 (Max)",
+      "shortestLabel": "総会議時間 (Min)",
+      "noDurationData": "総会議時間: 0",
+      "chartAvg": "総会議時間 (Avg)",
+      "chartTotal": "総会議時間",
+      "chartMeetingsCount": "{{count}} 総会議数"
+    },
+    "actions": {
+      "title": "アクション総数",
+      "subtitle": "完了, 進行中, 保留中, 期限切れ",
+      "completionRate": "完了 %",
+      "donutTitle": "完了 / 保留中",
+      "barTitle": "完了 vs 保留中",
+      "completed": "完了",
+      "inProgress": "進行中",
+      "pending": "保留中",
+      "overdue": "期限切れ",
+      "noActionItems": "アクション総数: 0"
+    },
+    "trends": {
+      "title": "会議トレンド",
+      "subtitle": "日次 / 週次 / 月次",
+      "daily": "日次",
+      "weekly": "週次",
+      "monthly": "月次",
+      "totalSeries": "総会議数",
+      "completedSeries": "完了",
+      "failedSeries": "期限切れ",
+      "noTrends": "会議トレンド: 0"
+    },
+    "insights": {
+      "title": "会議インサイト",
+      "subtitle": "会議インサイト",
+      "busiestDay": "会議トレンド (日次)",
+      "busiestWeekday": "会議トレンド (週次)",
+      "avgDuration": "総会議時間",
+      "mostActivePeriod": "会議トレンド (月次)",
+      "totalDecisions": "会議インサイト (1)",
+      "totalFollowUps": "会議インサイト (2)",
+      "completionRate": "完了 %",
+      "topActionMeetings": "総会議数 — アクション総数",
+      "meetingsCount": "{{count}} 総会議数",
+      "tasksCount": "{{completed}} / {{total}} 完了",
+      "noTopMeetings": "アクション総数: 0"
+    },
+    "empty": {
+      "title": "会議分析: 0",
+      "body": "総会議数 / フィルターをリセット",
+      "uploadCta": "総会議数"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — 会議分析",
+      "generatedOn": "会議分析",
+      "appliedFilters": "フィルターをリセット",
+      "filterAllTime": "全期間",
+      "sectionOverview": "総会議数",
+      "sectionDuration": "総会議時間",
+      "sectionActions": "アクション総数",
+      "sectionTrends": "会議トレンド",
+      "sectionInsights": "会議インサイト",
+      "colMetric": "会議分析",
+      "colValue": "アクション総数",
+      "colPeriod": "月次",
+      "colTotal": "総会議数",
+      "colCompleted": "完了",
+      "colProcessing": "進行中",
+      "colFailed": "期限切れ"
+    },
+    "reportLoginRequired": "非公開の分析レポートを作成・ダウンロードするにはログインしてください。"
   }
-}
+};
 
-export default ja
+export default ja;

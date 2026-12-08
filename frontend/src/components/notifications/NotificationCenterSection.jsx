@@ -12,6 +12,7 @@ import { useTranslation } from '../../hooks/useTranslation'
 import { formatLocalizedNumber } from '../../i18n/formatters'
 import { Button } from '../common/Button'
 import { Card } from '../common/Card'
+import { FormattedContent } from '../common/FormattedContent'
 import { IllustrationImage } from '../common/IllustrationImage'
 import { StatusBadge } from '../common/StatusBadge'
 import {
@@ -153,7 +154,7 @@ export function NotificationCenterSection({
                         />
                       )}
                       <h4 dir="auto" className="text-sm font-semibold text-white">
-                        {notif.title}
+                        <FormattedContent content={notif.title} inline size="sm" />
                       </h4>
                       <StatusBadge tone={typeMeta.tone}>{typeMeta.label}</StatusBadge>
                       <StatusBadge tone={isUnread ? 'blue' : 'slate'}>
@@ -168,17 +169,17 @@ export function NotificationCenterSection({
                       )}
                     </div>
 
-                    <p dir="auto" className="text-sm leading-relaxed text-slate-200">
-                      {notif.message}
-                    </p>
+                    <div className="text-sm leading-relaxed text-slate-200">
+                      <FormattedContent content={notif.message} size="sm" />
+                    </div>
 
                     {notif.original_message && notif.original_message !== notif.message && (
-                      <p dir="auto" className="text-xs text-slate-400">
+                      <div dir="auto" className="text-xs text-slate-400">
                         <span className="font-medium text-slate-300">
                           {t('notifications.center.originalLabel')}
                         </span>{' '}
-                        {notif.original_message}
-                      </p>
+                        <FormattedContent content={notif.original_message} inline size="sm" />
+                      </div>
                     )}
 
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400">

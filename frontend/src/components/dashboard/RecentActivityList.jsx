@@ -2,6 +2,7 @@ import { CheckSquare, FileAudio } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from '../../hooks/useTranslation'
 import { formatMeetingDate, getActionStatusMeta, getMeetingStatusMeta } from '../../utils/meetingUtils'
+import { stripMarkdownToPlainText } from '../../utils/markdownParser'
 import { StatusBadge } from '../common/StatusBadge'
 
 export function RecentActivityList({ meetings = [], actionItems = [], loading = false }) {
@@ -42,7 +43,7 @@ export function RecentActivityList({ meetings = [], actionItems = [], loading = 
       key: `action-${item.id}`,
       to: `/meetings/${item.meeting_id}`,
       icon: CheckSquare,
-      title: item.task,
+      title: stripMarkdownToPlainText(item.task),
       subtitle: item.meeting_title
         ? t('dashboard.activityActionFrom', { title: item.meeting_title })
         : t('dashboard.activityActionMeeting', { id: item.meeting_id }),
@@ -76,10 +77,10 @@ export function RecentActivityList({ meetings = [], actionItems = [], loading = 
               <Icon className="h-4 w-4" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-slate-100 transition-colors group-hover:text-cyan-200">
+              <p dir="auto" className="truncate text-sm font-medium text-slate-100 transition-colors group-hover:text-cyan-200">
                 {title}
               </p>
-              <p className="truncate text-xs text-slate-400">{subtitle}</p>
+              <p dir="auto" className="truncate text-xs text-slate-400">{subtitle}</p>
             </div>
           </div>
           <StatusBadge tone={badgeTone} className="shrink-0">

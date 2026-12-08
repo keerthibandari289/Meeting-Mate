@@ -47,7 +47,9 @@ const ko = {
     "errorTitle": "페이지 로드 실패",
     "errorFallback": "이 페이지를 불러올 수 없습니다.",
     "tryAgain": "다시 시도",
-    "reloadApp": "앱 새로 고침"
+    "reloadApp": "앱 새로 고침",
+    "analytics": "회의 분석",
+    "reminders": "미리 알림"
   },
   "nav": {
     "primaryNavigation": "주 탐색 메뉴",
@@ -61,7 +63,10 @@ const ko = {
     "openMenu": "탐색 메뉴 열기",
     "closeMenu": "탐색 메뉴 닫기",
     "authenticatedUser": "인증된 사용자",
-    "account": "계정"
+    "account": "계정",
+    "analytics": "회의 분석",
+    "reminders": "미리 알림",
+    "loginButton": "로그인"
   },
   "topbar": {
     "apiConnected": "API 연결됨",
@@ -146,7 +151,10 @@ const ko = {
       "invalidOrExpiredToken": "이 비밀번호 재설정 링크는 유효하지 않거나 만료되었습니다.",
       "requestNewLink": "새 재설정 링크 요청",
       "resetErrorFallback": "비밀번호를 업데이트할 수 없습니다. 새 링크를 요청한 후 다시 시도해 주세요.",
-      "resetSuccess": "비밀번호가 성공적으로 업데이트되었습니다. 새 비밀번호로 로그인하세요."
+      "resetSuccess": "비밀번호가 성공적으로 업데이트되었습니다. 새 비밀번호로 로그인하세요.",
+      "resendLinkSubmit": "재설정 링크 다시 보내기",
+      "resendLinkIn": "{{seconds}}초 후 링크 다시 보내기",
+      "resendAvailableIn": "{{seconds}}초 후에 다시 보낼 수 있습니다"
     },
     "notices": {
       "sessionExpired": "세션이 만료되었습니다. 다시 로그인하세요.",
@@ -192,15 +200,16 @@ const ko = {
     "recentMeetingsTitle": "최근 회의",
     "recentMeetingsSubtitle": "워크스페이스의 최신 녹음",
     "viewAll": "모두 보기",
-    "noMeetingsTitle": "아직 회의가 없습니다",
+    "noMeetingsTitle": "아직 업로드된 회의가 없습니다.",
     "noMeetingsBody": "오디오 녹음을 업로드하여 전사, 요약 및 실행 항목을 생성하세요.",
     "recentActivityTitle": "최근 활동",
     "recentActivitySubtitle": "최근 회의 및 추출된 실행 항목",
-    "noActivityTitle": "아직 최근 활동이 없습니다",
+    "noActivityTitle": "최근 활동이 없습니다.",
     "noActivityBody": "첫 번째 회의를 업로드하거나 처리하면 여기에 활동이 표시됩니다.",
     "activityMeetingSubtitle": "회의 • {{date}}",
     "activityActionFrom": "{{title}}에서 추출된 실행 항목",
-    "activityActionMeeting": "실행 항목 • 회의 #{{id}}"
+    "activityActionMeeting": "실행 항목 • 회의 #{{id}}",
+    "welcomeGuest": "Meeting Mate에 오신 것을 환영합니다"
   },
   "meetings": {
     "heading": "내 회의",
@@ -308,7 +317,8 @@ const ko = {
       "emptyFile": "선택한 오디오 파일이 비어 있습니다(0바이트).",
       "exceedsLimit": "파일 크기({{size}})가 백엔드 제한 1 GB(1,000,000,000바이트)를 초과합니다.",
       "invalidHeader": "파일 헤더가 유효한 {{format}} 녹음과 일치하지 않습니다."
-    }
+    },
+    "loginRequired": "회의 녹음을 업로드하고 처리하려면 로그인하세요."
   },
   "meetingDetails": {
     "backToMeetings": "회의 목록으로 돌아가기",
@@ -675,7 +685,8 @@ const ko = {
       "validDateError": "유효한 일정 날짜(YYYY-MM-DD)를 선택하세요.",
       "timesRequiredError": "시작 시간과 종료 시간은 필수입니다.",
       "endAfterStartError": "종료 시간은 시작 시간 이후여야 합니다."
-    }
+    },
+    "loginRequired": "일정 이벤트를 관리하려면 로그인하세요."
   },
   "notifications": {
     "title": "알림, 리마인더 및 후속 조치",
@@ -808,7 +819,8 @@ const ko = {
       "setReminder": "리마인더 설정",
       "prefillTitle": "후속 조치: {{snippet}}",
       "prefillMessage": "{{meeting}} 후속 조치: {{description}}"
-    }
+    },
+    "loginRequired": "알림 및 미리 알림을 관리하려면 로그인하세요."
   },
   "settings": {
     "title": "계정 및 언어 기본 설정",
@@ -838,8 +850,12 @@ const ko = {
       "confirmNewPasswordPlaceholder": "새 비밀번호를 다시 입력하세요",
       "updatePasswordButton": "비밀번호 업데이트",
       "passwordSaved": "비밀번호가 성공적으로 업데이트되었습니다.",
-      "passwordError": "비밀번호를 업데이트할 수 없습니다."
-    }
+      "passwordError": "비밀번호를 업데이트할 수 없습니다.",
+      "loginRequired": "비밀번호를 업데이트하려면 로그인하세요."
+    },
+    "loginRequired": "계정 설정을 저장하려면 로그인하세요.",
+    "guestProfileTitle": "로그인되지 않음",
+    "guestProfileSubtitle": "사이드바의 로그인 버튼을 사용하여 계정에 액세스하세요."
   },
   "languageSelect": {
     "defaultLabel": "대상 언어",
@@ -856,7 +872,154 @@ const ko = {
     "defaultBadge": "모듈 셸 준비됨",
     "defaultAction": "대시보드로 돌아가기",
     "endpointsHeading": "연결된 백엔드 엔드포인트 (서비스 계층 구성됨)"
+  },
+  "assistant": {
+    "windowTitle": "Meeting Mate AI 어시스턴트",
+    "launcherAria": "Meeting Mate AI 어시스턴트 열기",
+    "onlineStatus": "온라인",
+    "clearButton": "대화 지우기",
+    "minimizeButton": "어시스턴트 최소화",
+    "closeButton": "어시스턴트 닫기",
+    "welcomeMessage": "안녕하세요! Meeting Mate AI 어시스턴트입니다. 이전 회의에 대해 무엇이든 물어보세요!",
+    "inputPlaceholder": "회의에 대해 질문하세요...",
+    "inputAria": "회의에 대해 질문하세요",
+    "sendButton": "메시지 보내기",
+    "loadingReply": "회의 내용을 검색하여 답변을 생성하는 중...",
+    "errorFallback": "지금은 답변을 가져올 수 없습니다. 다시 시도해 주세요.",
+    "emptyAnswerFallback": "저장된 회의에서 해당 정보를 찾을 수 없습니다.",
+    "suggestionsHeading": "추천 질문",
+    "suggestions": {
+      "summarize": "이전 회의들을 요약해 주세요.",
+      "pendingActions": "대기 중인 모든 작업 항목을 보여 주세요.",
+      "lastDecisions": "지난 회의에서 어떤 결정이 내려졌나요?"
+    },
+    "sources": {
+      "heading": "출처",
+      "types": {
+        "summary": "회의 요약",
+        "transcript": "회의록",
+        "decision": "결정 사항",
+        "action_item": "작업 항목",
+        "follow_up": "후속 조치",
+        "translation": "번역",
+        "suggestion": "AI 제안"
+      }
+    },
+    "loginRequired": "Meeting Mate AI 어시스턴트에게 질문하려면 로그인하세요."
+  },
+  "analytics": {
+    "badge": "분석 허브",
+    "title": "회의 분석",
+    "subtitle": "회의 분석 — 총 회의, 총 회의 시간, 전체 실행 항목",
+    "downloadReport": "분석 보고서 다운로드",
+    "downloadingReport": "분석 보고서 다운로드...",
+    "reportReady": "분석 보고서 다운로드 (PDF)",
+    "reportFailed": "분석 보고서 다운로드 - Retry",
+    "loadErrorTitle": "회의 분석",
+    "filters": {
+      "title": "회의 분석",
+      "rangeLabel": "전체 기간",
+      "presets": {
+        "7d": "최근 7일",
+        "30d": "최근 30일",
+        "3m": "최근 3개월",
+        "6m": "최근 6개월",
+        "all": "전체 기간"
+      },
+      "startDate": "최근 7일",
+      "endDate": "최근 30일",
+      "status": "완료 / 대기 중",
+      "statusAll": "전체 기간",
+      "search": "회의 분석",
+      "searchPlaceholder": "회의 분석...",
+      "reset": "필터 초기화",
+      "invalidRange": "최근 7일 > 최근 30일"
+    },
+    "cards": {
+      "totalMeetings": "총 회의",
+      "completedMeetings": "완료된 회의",
+      "processingMeetings": "진행 중",
+      "failedMeetings": "기한 초과",
+      "totalDuration": "총 회의 시간",
+      "totalActionItems": "전체 실행 항목",
+      "completedActionItems": "완료 (전체 실행 항목)",
+      "pendingActionItems": "대기 중 (전체 실행 항목)"
+    },
+    "duration": {
+      "title": "회의 분석 — 총 회의 시간",
+      "subtitle": "총 회의 시간",
+      "totalLabel": "총 회의 시간",
+      "averageLabel": "총 회의 시간 (Avg)",
+      "longestLabel": "총 회의 시간 (Max)",
+      "shortestLabel": "총 회의 시간 (Min)",
+      "noDurationData": "총 회의 시간: 0",
+      "chartAvg": "총 회의 시간 (Avg)",
+      "chartTotal": "총 회의 시간",
+      "chartMeetingsCount": "{{count}} 총 회의"
+    },
+    "actions": {
+      "title": "전체 실행 항목",
+      "subtitle": "완료, 진행 중, 대기 중, 기한 초과",
+      "completionRate": "완료 %",
+      "donutTitle": "완료 / 대기 중",
+      "barTitle": "완료 vs 대기 중",
+      "completed": "완료",
+      "inProgress": "진행 중",
+      "pending": "대기 중",
+      "overdue": "기한 초과",
+      "noActionItems": "전체 실행 항목: 0"
+    },
+    "trends": {
+      "title": "회의 추세",
+      "subtitle": "일간 / 주간 / 월간",
+      "daily": "일간",
+      "weekly": "주간",
+      "monthly": "월간",
+      "totalSeries": "총 회의",
+      "completedSeries": "완료",
+      "failedSeries": "기한 초과",
+      "noTrends": "회의 추세: 0"
+    },
+    "insights": {
+      "title": "회의 인사이트",
+      "subtitle": "회의 인사이트",
+      "busiestDay": "회의 추세 (일간)",
+      "busiestWeekday": "회의 추세 (주간)",
+      "avgDuration": "총 회의 시간",
+      "mostActivePeriod": "회의 추세 (월간)",
+      "totalDecisions": "회의 인사이트 (1)",
+      "totalFollowUps": "회의 인사이트 (2)",
+      "completionRate": "완료 %",
+      "topActionMeetings": "총 회의 — 전체 실행 항목",
+      "meetingsCount": "{{count}} 총 회의",
+      "tasksCount": "{{completed}} / {{total}} 완료",
+      "noTopMeetings": "전체 실행 항목: 0"
+    },
+    "empty": {
+      "title": "회의 분석: 0",
+      "body": "총 회의 / 필터 초기화",
+      "uploadCta": "총 회의"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — 회의 분석",
+      "generatedOn": "회의 분석",
+      "appliedFilters": "필터 초기화",
+      "filterAllTime": "전체 기간",
+      "sectionOverview": "총 회의",
+      "sectionDuration": "총 회의 시간",
+      "sectionActions": "전체 실행 항목",
+      "sectionTrends": "회의 추세",
+      "sectionInsights": "회의 인사이트",
+      "colMetric": "회의 분석",
+      "colValue": "전체 실행 항목",
+      "colPeriod": "월간",
+      "colTotal": "총 회의",
+      "colCompleted": "완료",
+      "colProcessing": "진행 중",
+      "colFailed": "기한 초과"
+    },
+    "reportLoginRequired": "개인 분석 보고서를 생성하고 다운로드하려면 로그인하세요."
   }
-}
+};
 
-export default ko
+export default ko;

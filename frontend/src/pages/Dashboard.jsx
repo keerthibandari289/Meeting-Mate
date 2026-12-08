@@ -28,16 +28,23 @@ import { parseApiError } from '../utils/errorUtils'
 import { formatMeetingDate, getMeetingStatusMeta } from '../utils/meetingUtils'
 
 export default function Dashboard() {
-  const { user } = useAuth()
+  const { user, isAuthenticated } = useAuth()
   const { t, uiLanguage } = useTranslation()
   const [meetings, setMeetings] = useState([])
   const [actionItems, setActionItems] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(() => isAuthenticated)
   const [error, setError] = useState('')
 
   const loadDashboard = useCallback(async () => {
-    setLoading(true)
     setError('')
+    if (!isAuthenticated) {
+      setMeetings([])
+      setActionItems([])
+      setLoading(false)
+      return
+    }
+
+    setLoading(true)
     try {
       const [meetingsRes, actionsRes] = await Promise.all([
         meetingService.listMeetings({ sort_by: 'newest_first' }),
@@ -50,7 +57,7 @@ export default function Dashboard() {
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [isAuthenticated])
 
   useEffect(() => {
     loadDashboard()
@@ -109,7 +116,9 @@ export default function Dashboard() {
               <span>{t('common.workspaceSubtitle')}</span>
             </span>
             <h2 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-              {t('dashboard.welcomeBack', { name: user?.name || t('dashboard.defaultUser') })}
+              {isAuthenticated
+                ? t('dashboard.welcomeBack', { name: user?.name || user?.email })
+                : t('dashboard.welcomeGuest')}
             </h2>
             <p className="max-w-2xl text-sm text-slate-300">
               {t('dashboard.subtitle')}
@@ -375,7 +384,8 @@ export default function Dashboard() {
                 return (
                   <Link
                     key={meeting.id}
-                    to={`/meetings/${meeting.id}`}
+                    to={isAuthenticated ? `/meetings/${meeting.id}` : '/login'}
+                    state={isAuthenticated ? undefined : { from: { pathname: '/meetings' } }}
                     className="group flex items-center justify-between gap-3 rounded-xl border border-transparent px-3 py-3 transition-all hover:border-white/10 hover:bg-white/[0.05]"
                   >
                     <div className="min-w-0">

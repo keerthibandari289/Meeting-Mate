@@ -47,7 +47,9 @@ const zh = {
     "errorTitle": "页面加载失败",
     "errorFallback": "无法加载此页面。",
     "tryAgain": "重试",
-    "reloadApp": "重新加载应用"
+    "reloadApp": "重新加载应用",
+    "analytics": "会议分析",
+    "reminders": "提醒"
   },
   "nav": {
     "primaryNavigation": "主导航",
@@ -61,7 +63,10 @@ const zh = {
     "openMenu": "打开导航菜单",
     "closeMenu": "关闭导航菜单",
     "authenticatedUser": "已认证用户",
-    "account": "账户"
+    "account": "账户",
+    "analytics": "会议分析",
+    "reminders": "提醒",
+    "loginButton": "登录"
   },
   "topbar": {
     "apiConnected": "API 已连接",
@@ -146,7 +151,10 @@ const zh = {
       "invalidOrExpiredToken": "此密码重置链接无效或已过期。",
       "requestNewLink": "请求新的重置链接",
       "resetErrorFallback": "无法更新密码。请请求新链接后重试。",
-      "resetSuccess": "密码已成功更新。请使用您的新密码登录。"
+      "resetSuccess": "密码已成功更新。请使用您的新密码登录。",
+      "resendLinkSubmit": "重新发送重置链接",
+      "resendLinkIn": "{{seconds}}秒后重新发送链接",
+      "resendAvailableIn": "可在 {{seconds}} 秒后重新发送"
     },
     "notices": {
       "sessionExpired": "您的会话已过期，请重新登录。",
@@ -192,15 +200,16 @@ const zh = {
     "recentMeetingsTitle": "近期会议",
     "recentMeetingsSubtitle": "您工作区中的最新录音",
     "viewAll": "查看全部",
-    "noMeetingsTitle": "暂无会议",
+    "noMeetingsTitle": "尚未上传任何会议。",
     "noMeetingsBody": "上传音频录音以生成转写、摘要和行动项。",
     "recentActivityTitle": "近期动态",
     "recentActivitySubtitle": "近期会议及提取的行动项",
-    "noActivityTitle": "暂无近期动态",
+    "noActivityTitle": "暂无最近活动。",
     "noActivityBody": "上传或处理第一场会议后，动态将显示在这里。",
     "activityMeetingSubtitle": "会议 • {{date}}",
     "activityActionFrom": "来自 {{title}} 的行动项",
-    "activityActionMeeting": "行动项 • 会议 #{{id}}"
+    "activityActionMeeting": "行动项 • 会议 #{{id}}",
+    "welcomeGuest": "欢迎使用 Meeting Mate"
   },
   "meetings": {
     "heading": "您的会议",
@@ -308,7 +317,8 @@ const zh = {
       "emptyFile": "所选音频文件为空（0 字节）。",
       "exceedsLimit": "文件大小（{{size}}）超过了 1 GB（1,000,000,000 字节）的后端限制。",
       "invalidHeader": "文件头与有效的 {{format}} 录音不匹配。"
-    }
+    },
+    "loginRequired": "请登录以上传并处理您的会议录音。"
   },
   "meetingDetails": {
     "backToMeetings": "返回会议列表",
@@ -675,7 +685,8 @@ const zh = {
       "validDateError": "请选择有效的日程日期（YYYY-MM-DD）。",
       "timesRequiredError": "开始时间和结束时间为必填项。",
       "endAfterStartError": "结束时间必须晚于开始时间。"
-    }
+    },
+    "loginRequired": "请登录以管理您的日历日程。"
   },
   "notifications": {
     "title": "通知、提醒与后续跟进",
@@ -808,7 +819,8 @@ const zh = {
       "setReminder": "设置提醒",
       "prefillTitle": "后续跟进：{{snippet}}",
       "prefillMessage": "{{meeting}} 的后续跟进：{{description}}"
-    }
+    },
+    "loginRequired": "请登录以管理您的通知与提醒。"
   },
   "settings": {
     "title": "账户与语言偏好设置",
@@ -838,8 +850,12 @@ const zh = {
       "confirmNewPasswordPlaceholder": "再次输入新密码",
       "updatePasswordButton": "更新密码",
       "passwordSaved": "密码已成功更新。",
-      "passwordError": "无法更新密码。"
-    }
+      "passwordError": "无法更新密码。",
+      "loginRequired": "请登录以更新您的密码。"
+    },
+    "loginRequired": "请登录以保存您的账户设置。",
+    "guestProfileTitle": "未登录",
+    "guestProfileSubtitle": "请使用侧边栏中的“登录”按钮登录并管理您的账户。"
   },
   "languageSelect": {
     "defaultLabel": "目标语言",
@@ -856,7 +872,154 @@ const zh = {
     "defaultBadge": "模块框架就绪",
     "defaultAction": "返回仪表盘",
     "endpointsHeading": "已连接的后端端点（服务层已配置）"
+  },
+  "assistant": {
+    "windowTitle": "Meeting Mate AI 助手",
+    "launcherAria": "打开 Meeting Mate AI 助手",
+    "onlineStatus": "在线",
+    "clearButton": "清空对话",
+    "minimizeButton": "最小化助手",
+    "closeButton": "关闭助手",
+    "welcomeMessage": "您好！我是您的 Meeting Mate AI 助手。欢迎随时询问有关您以往会议的任何问题！",
+    "inputPlaceholder": "询问有关您会议的问题...",
+    "inputAria": "询问有关您会议的问题",
+    "sendButton": "发送消息",
+    "loadingReply": "正在检索您的会议并生成回答...",
+    "errorFallback": "目前无法获取回答，请稍后重试。",
+    "emptyAnswerFallback": "在您保存的会议中未能找到此信息。",
+    "suggestionsHeading": "试试这样问",
+    "suggestions": {
+      "summarize": "总结我之前的会议。",
+      "pendingActions": "显示所有待处理的行动事项。",
+      "lastDecisions": "在我的上次会议中做出了哪些决定？"
+    },
+    "sources": {
+      "heading": "来源",
+      "types": {
+        "summary": "会议摘要",
+        "transcript": "文字记录",
+        "decision": "决定",
+        "action_item": "行动事项",
+        "follow_up": "跟进事项",
+        "translation": "翻译",
+        "suggestion": "AI 建议"
+      }
+    },
+    "loginRequired": "请登录以向 Meeting Mate AI 助手提问。"
+  },
+  "analytics": {
+    "badge": "分析中心",
+    "title": "会议分析",
+    "subtitle": "会议分析 — 总会议数, 总会议时长, 总待办事项",
+    "downloadReport": "下载分析报告",
+    "downloadingReport": "下载分析报告...",
+    "reportReady": "下载分析报告 (PDF)",
+    "reportFailed": "下载分析报告 - Retry",
+    "loadErrorTitle": "会议分析",
+    "filters": {
+      "title": "会议分析",
+      "rangeLabel": "全部时间",
+      "presets": {
+        "7d": "最近7天",
+        "30d": "最近30天",
+        "3m": "最近3个月",
+        "6m": "最近6个月",
+        "all": "全部时间"
+      },
+      "startDate": "最近7天",
+      "endDate": "最近30天",
+      "status": "已完成 / 待处理",
+      "statusAll": "全部时间",
+      "search": "会议分析",
+      "searchPlaceholder": "会议分析...",
+      "reset": "重置筛选",
+      "invalidRange": "最近7天 > 最近30天"
+    },
+    "cards": {
+      "totalMeetings": "总会议数",
+      "completedMeetings": "已完成会议",
+      "processingMeetings": "进行中",
+      "failedMeetings": "已逾期",
+      "totalDuration": "总会议时长",
+      "totalActionItems": "总待办事项",
+      "completedActionItems": "已完成 (总待办事项)",
+      "pendingActionItems": "待处理 (总待办事项)"
+    },
+    "duration": {
+      "title": "会议分析 — 总会议时长",
+      "subtitle": "总会议时长",
+      "totalLabel": "总会议时长",
+      "averageLabel": "总会议时长 (Avg)",
+      "longestLabel": "总会议时长 (Max)",
+      "shortestLabel": "总会议时长 (Min)",
+      "noDurationData": "总会议时长: 0",
+      "chartAvg": "总会议时长 (Avg)",
+      "chartTotal": "总会议时长",
+      "chartMeetingsCount": "{{count}} 总会议数"
+    },
+    "actions": {
+      "title": "总待办事项",
+      "subtitle": "已完成, 进行中, 待处理, 已逾期",
+      "completionRate": "已完成 %",
+      "donutTitle": "已完成 / 待处理",
+      "barTitle": "已完成 vs 待处理",
+      "completed": "已完成",
+      "inProgress": "进行中",
+      "pending": "待处理",
+      "overdue": "已逾期",
+      "noActionItems": "总待办事项: 0"
+    },
+    "trends": {
+      "title": "会议趋势",
+      "subtitle": "按天 / 按周 / 按月",
+      "daily": "按天",
+      "weekly": "按周",
+      "monthly": "按月",
+      "totalSeries": "总会议数",
+      "completedSeries": "已完成",
+      "failedSeries": "已逾期",
+      "noTrends": "会议趋势: 0"
+    },
+    "insights": {
+      "title": "会议洞察",
+      "subtitle": "会议洞察",
+      "busiestDay": "会议趋势 (按天)",
+      "busiestWeekday": "会议趋势 (按周)",
+      "avgDuration": "总会议时长",
+      "mostActivePeriod": "会议趋势 (按月)",
+      "totalDecisions": "会议洞察 (1)",
+      "totalFollowUps": "会议洞察 (2)",
+      "completionRate": "已完成 %",
+      "topActionMeetings": "总会议数 — 总待办事项",
+      "meetingsCount": "{{count}} 总会议数",
+      "tasksCount": "{{completed}} / {{total}} 已完成",
+      "noTopMeetings": "总待办事项: 0"
+    },
+    "empty": {
+      "title": "会议分析: 0",
+      "body": "总会议数 / 重置筛选",
+      "uploadCta": "总会议数"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — 会议分析",
+      "generatedOn": "会议分析",
+      "appliedFilters": "重置筛选",
+      "filterAllTime": "全部时间",
+      "sectionOverview": "总会议数",
+      "sectionDuration": "总会议时长",
+      "sectionActions": "总待办事项",
+      "sectionTrends": "会议趋势",
+      "sectionInsights": "会议洞察",
+      "colMetric": "会议分析",
+      "colValue": "总待办事项",
+      "colPeriod": "按月",
+      "colTotal": "总会议数",
+      "colCompleted": "已完成",
+      "colProcessing": "进行中",
+      "colFailed": "已逾期"
+    },
+    "reportLoginRequired": "请登录以生成并下载私人分析报告。"
   }
-}
+};
 
-export default zh
+export default zh;

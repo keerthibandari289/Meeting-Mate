@@ -47,7 +47,9 @@ const hi = {
     "errorTitle": "पृष्ठ लोड करने में विफल",
     "errorFallback": "यह पृष्ठ लोड नहीं हो सका।",
     "tryAgain": "पुनः प्रयास करें",
-    "reloadApp": "ऐप रीलोड करें"
+    "reloadApp": "ऐप रीलोड करें",
+    "analytics": "मीटिंग विश्लेषण",
+    "reminders": "रिमाइंडर"
   },
   "nav": {
     "primaryNavigation": "मुख्य नेविगेशन",
@@ -61,7 +63,10 @@ const hi = {
     "openMenu": "नेविगेशन मेनू खोलें",
     "closeMenu": "नेविगेशन मेनू बंद करें",
     "authenticatedUser": "प्रमाणित उपयोगकर्ता",
-    "account": "खाता"
+    "account": "खाता",
+    "analytics": "मीटिंग विश्लेषण",
+    "reminders": "रिमाइंडर",
+    "loginButton": "लॉग इन करें"
   },
   "topbar": {
     "apiConnected": "API कनेक्टेड",
@@ -146,7 +151,10 @@ const hi = {
       "invalidOrExpiredToken": "यह पासवर्ड रीसेट लिंक अमान्य है या इसकी समय-सीमा समाप्त हो गई है।",
       "requestNewLink": "नया रीसेट लिंक मांगें",
       "resetErrorFallback": "पासवर्ड अपडेट करने में असमर्थ। कृपया नया रीसेट लिंक मांगें और पुनः प्रयास करें।",
-      "resetSuccess": "पासवर्ड सफलतापूर्वक अपडेट किया गया। अपने नए पासवर्ड से साइन इन करें।"
+      "resetSuccess": "पासवर्ड सफलतापूर्वक अपडेट किया गया। अपने नए पासवर्ड से साइन इन करें।",
+      "resendLinkSubmit": "रीसेट लिंक फिर से भेजें",
+      "resendLinkIn": "{{seconds}} सेकंड में लिंक फिर से भेजें",
+      "resendAvailableIn": "{{seconds}} सेकंड में पुनः भेजने के लिए उपलब्ध"
     },
     "notices": {
       "sessionExpired": "आपका सत्र समाप्त हो गया है। कृपया पुनः साइन इन करें।",
@@ -192,15 +200,16 @@ const hi = {
     "recentMeetingsTitle": "हाल की मीटिंग्स",
     "recentMeetingsSubtitle": "आपके कार्यक्षेत्र से नवीनतम रिकॉर्डिंग",
     "viewAll": "सभी देखें",
-    "noMeetingsTitle": "अभी कोई मीटिंग नहीं",
+    "noMeetingsTitle": "अभी तक कोई मीटिंग अपलोड नहीं की गई है।",
     "noMeetingsBody": "ट्रांसक्रिप्ट, सारांश और कार्य-सूची बनाने के लिए ऑडियो रिकॉर्डिंग अपलोड करें।",
     "recentActivityTitle": "हाल की गतिविधि",
     "recentActivitySubtitle": "हाल की मीटिंग्स और निकाले गए कार्य आइटम",
-    "noActivityTitle": "अभी कोई हाल की गतिविधि नहीं",
+    "noActivityTitle": "कोई हालिया गतिविधि नहीं।",
     "noActivityBody": "जब आप अपनी पहली मीटिंग अपलोड या प्रोसेस करेंगे तो गतिविधि यहां दिखाई देगी।",
     "activityMeetingSubtitle": "मीटिंग • {{date}}",
     "activityActionFrom": "{{title}} से कार्य आइटम",
-    "activityActionMeeting": "कार्य आइटम • मीटिंग #{{id}}"
+    "activityActionMeeting": "कार्य आइटम • मीटिंग #{{id}}",
+    "welcomeGuest": "Meeting Mate में आपका स्वागत है"
   },
   "meetings": {
     "heading": "आपकी मीटिंग्स",
@@ -308,7 +317,8 @@ const hi = {
       "emptyFile": "चयनित ऑडियो फ़ाइल खाली है (0 बाइट्स)।",
       "exceedsLimit": "फ़ाइल आकार ({{size}}) 1 GB (1,000,000,000 बाइट्स) बैकएंड सीमा से अधिक है।",
       "invalidHeader": "फ़ाइल हेडर मान्य {{format}} रिकॉर्डिंग से मेल नहीं खाता।"
-    }
+    },
+    "loginRequired": "अपनी मीटिंग रिकॉर्डिंग अपलोड और प्रोसेस करने के लिए कृपया लॉग इन करें।"
   },
   "meetingDetails": {
     "backToMeetings": "मीटिंग्स पर वापस जाएं",
@@ -675,7 +685,8 @@ const hi = {
       "validDateError": "कृपया एक मान्य ईवेंट तिथि (YYYY-MM-DD) चुनें।",
       "timesRequiredError": "प्रारंभ और समाप्ति समय आवश्यक हैं।",
       "endAfterStartError": "समाप्ति समय प्रारंभ समय के बाद होना चाहिए।"
-    }
+    },
+    "loginRequired": "अपने कैलेंडर ईवेंट प्रबंधित करने के लिए कृपया लॉग इन करें।"
   },
   "notifications": {
     "title": "सूचनाएं, रिमाइंडर और फ़ॉलो-अप",
@@ -808,7 +819,8 @@ const hi = {
       "setReminder": "रिमाइंडर सेट करें",
       "prefillTitle": "फ़ॉलो-अप: {{snippet}}",
       "prefillMessage": "{{meeting}} के लिए फ़ॉलो-अप: {{description}}"
-    }
+    },
+    "loginRequired": "अपनी सूचनाएँ और रिमाइंडर प्रबंधित करने के लिए कृपया लॉग इन करें।"
   },
   "settings": {
     "title": "खाता और भाषा प्राथमिकताएं",
@@ -838,8 +850,12 @@ const hi = {
       "confirmNewPasswordPlaceholder": "अपना नया पासवर्ड पुनः दर्ज करें",
       "updatePasswordButton": "पासवर्ड अपडेट करें",
       "passwordSaved": "पासवर्ड सफलतापूर्वक अपडेट किया गया।",
-      "passwordError": "पासवर्ड अपडेट करने में असमर्थ।"
-    }
+      "passwordError": "पासवर्ड अपडेट करने में असमर्थ।",
+      "loginRequired": "अपना पासवर्ड अपडेट करने के लिए कृपया लॉग इन करें।"
+    },
+    "loginRequired": "अपनी खाता सेटिंग्स सहेजने के लिए कृपया लॉग इन करें।",
+    "guestProfileTitle": "साइन इन नहीं है",
+    "guestProfileSubtitle": "अपने खाते तक पहुँचने के लिए साइडबार में लॉगिन बटन का उपयोग करें।"
   },
   "languageSelect": {
     "defaultLabel": "लक्ष्य भाषा",
@@ -856,7 +872,154 @@ const hi = {
     "defaultBadge": "मॉड्यूल शेल तैयार",
     "defaultAction": "डैशबोर्ड पर वापस जाएं",
     "endpointsHeading": "कनेक्टेड बैकएंड एंडपॉइंट (सर्विस लेयर कॉन्फ़िगर की गई)"
+  },
+  "assistant": {
+    "windowTitle": "Meeting Mate AI सहायक",
+    "launcherAria": "Meeting Mate AI सहायक खोलें",
+    "onlineStatus": "ऑनलाइन",
+    "clearButton": "चैट साफ़ करें",
+    "minimizeButton": "सहायक छोटा करें",
+    "closeButton": "सहायक बंद करें",
+    "welcomeMessage": "नमस्ते! मैं आपका Meeting Mate AI सहायक हूँ। अपनी पिछली मीटिंग्स के बारे में कुछ भी पूछें!",
+    "inputPlaceholder": "अपनी मीटिंग्स के बारे में पूछें...",
+    "inputAria": "अपनी मीटिंग्स के बारे में पूछें",
+    "sendButton": "संदेश भेजें",
+    "loadingReply": "आपकी मीटिंग्स खोजकर उत्तर तैयार किया जा रहा है...",
+    "errorFallback": "अभी उत्तर प्राप्त करने में असमर्थ। कृपया पुनः प्रयास करें।",
+    "emptyAnswerFallback": "आपकी सहेजी गई मीटिंग्स में यह जानकारी नहीं मिली।",
+    "suggestionsHeading": "ये पूछकर देखें",
+    "suggestions": {
+      "summarize": "मेरी पिछली मीटिंग्स का सारांश दें।",
+      "pendingActions": "सभी लंबित कार्य आइटम दिखाएं।",
+      "lastDecisions": "मेरी पिछली मीटिंग में क्या निर्णय लिए गए थे?"
+    },
+    "sources": {
+      "heading": "स्रोत",
+      "types": {
+        "summary": "मीटिंग सारांश",
+        "transcript": "प्रतिलेख",
+        "decision": "निर्णय",
+        "action_item": "कार्य आइटम",
+        "follow_up": "फ़ॉलो-अप",
+        "translation": "अनुवाद",
+        "suggestion": "AI सुझाव"
+      }
+    },
+    "loginRequired": "Meeting Mate AI सहायक से पूछने के लिए कृपया लॉग इन करें।"
+  },
+  "analytics": {
+    "badge": "विश्लेषण केंद्र",
+    "title": "मीटिंग विश्लेषण",
+    "subtitle": "मीटिंग की गति, अवधि आंकड़े, कार्य-सूची निष्पादन और प्रमुख अंतर्दृष्टि ट्रैक करें।",
+    "downloadReport": "विश्लेषण रिपोर्ट डाउनलोड करें",
+    "downloadingReport": "PDF तैयार हो रही है...",
+    "reportReady": "विश्लेषण PDF रिपोर्ट सफलतापूर्वक डाउनलोड हुई।",
+    "reportFailed": "विश्लेषण PDF रिपोर्ट बनाने में विफल।",
+    "loadErrorTitle": "विश्लेषण लोड करने में असमर्थ",
+    "filters": {
+      "title": "विश्लेषण फ़िल्टर",
+      "rangeLabel": "समयावधि",
+      "presets": {
+        "7d": "पिछले 7 दिन",
+        "30d": "पिछले 30 दिन",
+        "3m": "पिछले 3 महीने",
+        "6m": "पिछले 6 महीने",
+        "all": "पूरा समय"
+      },
+      "startDate": "प्रारंभ तिथि",
+      "endDate": "समाप्ति तिथि",
+      "status": "मीटिंग स्थिति",
+      "statusAll": "सभी स्थितियाँ",
+      "search": "मीटिंग शीर्षक खोजें",
+      "searchPlaceholder": "शीर्षक से फ़िल्टर करें...",
+      "reset": "फ़िल्टर रीसेट करें",
+      "invalidRange": "प्रारंभ तिथि समाप्ति तिथि के बाद नहीं हो सकती।"
+    },
+    "cards": {
+      "totalMeetings": "कुल मीटिंग",
+      "completedMeetings": "पूर्ण मीटिंग",
+      "processingMeetings": "प्रक्रियाधीन मीटिंग",
+      "failedMeetings": "विफल मीटिंग",
+      "totalDuration": "कुल मीटिंग अवधि",
+      "totalActionItems": "कुल कार्य आइटम",
+      "completedActionItems": "पूर्ण कार्य",
+      "pendingActionItems": "लंबित कार्य"
+    },
+    "duration": {
+      "title": "मीटिंग अवधि विश्लेषण",
+      "subtitle": "समय के साथ कुल, औसत, सबसे छोटी और सबसे लंबी अवधि।",
+      "totalLabel": "कुल अवधि",
+      "averageLabel": "औसत अवधि",
+      "longestLabel": "सबसे लंबी मीटिंग",
+      "shortestLabel": "सबसे छोटी मीटिंग",
+      "noDurationData": "चयनित फ़िल्टर के लिए कोई रिकॉर्ड अवधि नहीं।",
+      "chartAvg": "औसत अवधि",
+      "chartTotal": "कुल अवधि",
+      "chartMeetingsCount": "{{count}} मीटिंग"
+    },
+    "actions": {
+      "title": "कार्य आइटम विश्लेषण",
+      "subtitle": "पूर्ण, प्रगति पर, लंबित और अतिदेय कार्यों का विवरण।",
+      "completionRate": "कुल कार्य पूर्णता",
+      "donutTitle": "स्थिति वितरण",
+      "barTitle": "पूर्ण बनाम लंबित और अतिदेय",
+      "completed": "पूर्ण",
+      "inProgress": "प्रगति पर",
+      "pending": "लंबित",
+      "overdue": "अतिदेय",
+      "noActionItems": "चयनित फ़िल्टर के लिए कोई कार्य आइटम नहीं मिला।"
+    },
+    "trends": {
+      "title": "मीटिंग रुझान",
+      "subtitle": "समय के साथ मीटिंग की संख्या और सफल बनाम विफल स्थिति।",
+      "daily": "दैनिक",
+      "weekly": "साप्ताहिक",
+      "monthly": "मासिक",
+      "totalSeries": "कुल",
+      "completedSeries": "पूर्ण",
+      "failedSeries": "विफल",
+      "noTrends": "इस चयन के लिए कोई रुझान डेटा उपलब्ध नहीं है।"
+    },
+    "insights": {
+      "title": "मीटिंग अंतर्दृष्टि",
+      "subtitle": "आपकी संग्रहीत मीटिंगों से प्राप्त वास्तविक डेटा-आधारित अवलोकन।",
+      "busiestDay": "सबसे व्यस्त दिन",
+      "busiestWeekday": "सबसे सक्रिय सप्ताह का दिन",
+      "avgDuration": "औसत मीटिंग अवधि",
+      "mostActivePeriod": "सबसे सक्रिय अवधि",
+      "totalDecisions": "कुल दर्ज निर्णय",
+      "totalFollowUps": "कुल अनुवर्ती आइटम",
+      "completionRate": "कार्य पूर्णता दर",
+      "topActionMeetings": "सर्वाधिक कार्य वाली मीटिंग",
+      "meetingsCount": "{{count}} मीटिंग",
+      "tasksCount": "{{completed}} / {{total}} पूर्ण",
+      "noTopMeetings": "अभी तक कार्य आइटम वाली कोई मीटिंग नहीं।"
+    },
+    "empty": {
+      "title": "अभी कोई विश्लेषण डेटा नहीं",
+      "body": "विश्लेषण देखने के लिए मीटिंग अपलोड करें या फ़िल्टर बदलें।",
+      "uploadCta": "मीटिंग अपलोड करें"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate विश्लेषण रिपोर्ट",
+      "generatedOn": "निर्माण तिथि",
+      "appliedFilters": "लागू फ़िल्टर",
+      "filterAllTime": "पूरा समय",
+      "sectionOverview": "विश्लेषण सारांश",
+      "sectionDuration": "मीटिंग अवधि सांख्यिकी",
+      "sectionActions": "कार्य आइटम सांख्यिकी",
+      "sectionTrends": "मीटिंग रुझान",
+      "sectionInsights": "मीटिंग अंतर्दृष्टि",
+      "colMetric": "मापदंड",
+      "colValue": "मान",
+      "colPeriod": "अवधि",
+      "colTotal": "कुल",
+      "colCompleted": "पूर्ण",
+      "colProcessing": "प्रक्रियाधीन",
+      "colFailed": "विफल"
+    },
+    "reportLoginRequired": "निजी विश्लेषण रिपोर्ट बनाने और डाउनलोड करने के लिए कृपया लॉग इन करें।"
   }
-}
+};
 
-export default hi
+export default hi;

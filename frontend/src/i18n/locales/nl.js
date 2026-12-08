@@ -47,7 +47,9 @@ const nl = {
     "errorTitle": "Kan pagina niet laden",
     "errorFallback": "Deze pagina kan niet worden geladen.",
     "tryAgain": "Opnieuw proberen",
-    "reloadApp": "App opnieuw laden"
+    "reloadApp": "App opnieuw laden",
+    "analytics": "Vergaderanalyse",
+    "reminders": "Herinneringen"
   },
   "nav": {
     "primaryNavigation": "Hoofdnavigatie",
@@ -61,7 +63,10 @@ const nl = {
     "openMenu": "Navigatiemenu openen",
     "closeMenu": "Navigatiemenu sluiten",
     "authenticatedUser": "Geverifieerde gebruiker",
-    "account": "Account"
+    "account": "Account",
+    "analytics": "Vergaderanalyse",
+    "reminders": "Herinneringen",
+    "loginButton": "Inloggen"
   },
   "topbar": {
     "apiConnected": "API verbonden",
@@ -146,7 +151,10 @@ const nl = {
       "invalidOrExpiredToken": "Deze wachtwoordherstellink is ongeldig of verlopen.",
       "requestNewLink": "Nieuwe herstellink aanvragen",
       "resetErrorFallback": "Wachtwoord kon niet worden bijgewerkt. Vraag een nieuwe link aan en probeer het opnieuw.",
-      "resetSuccess": "Wachtwoord succesvol bijgewerkt. Log in met uw nieuwe wachtwoord."
+      "resetSuccess": "Wachtwoord succesvol bijgewerkt. Log in met uw nieuwe wachtwoord.",
+      "resendLinkSubmit": "Resetlink opnieuw verzenden",
+      "resendLinkIn": "Opnieuw verzenden over {{seconds}}s",
+      "resendAvailableIn": "Opnieuw verzenden beschikbaar over {{seconds}} seconden"
     },
     "notices": {
       "sessionExpired": "Uw sessie is verlopen. Log opnieuw in.",
@@ -192,15 +200,16 @@ const nl = {
     "recentMeetingsTitle": "Recente vergaderingen",
     "recentMeetingsSubtitle": "Nieuwste opnames uit uw werkruimte",
     "viewAll": "Alles bekijken",
-    "noMeetingsTitle": "Nog geen vergaderingen",
+    "noMeetingsTitle": "Nog geen vergaderingen geüpload.",
     "noMeetingsBody": "Upload een audio-opname om transcripties, samenvattingen en actiepunten te genereren.",
     "recentActivityTitle": "Recente activiteit",
     "recentActivitySubtitle": "Recente vergaderingen en geëxtraheerde actiepunten",
-    "noActivityTitle": "Nog geen recente activiteit",
+    "noActivityTitle": "Geen recente activiteit.",
     "noActivityBody": "Activiteit verschijnt hier zodra u uw eerste vergadering uploadt of verwerkt.",
     "activityMeetingSubtitle": "Vergadering • {{date}}",
     "activityActionFrom": "Actiepunt uit {{title}}",
-    "activityActionMeeting": "Actiepunt • Vergadering #{{id}}"
+    "activityActionMeeting": "Actiepunt • Vergadering #{{id}}",
+    "welcomeGuest": "Welkom bij Meeting Mate"
   },
   "meetings": {
     "heading": "Uw vergaderingen",
@@ -308,7 +317,8 @@ const nl = {
       "emptyFile": "Het geselecteerde audiobestand is leeg (0 bytes).",
       "exceedsLimit": "Bestandsgrootte ({{size}}) overschrijdt de backendlimiet van 1 GB (1.000.000.000 bytes).",
       "invalidHeader": "De bestandskop komt niet overeen met een geldige {{format}}-opname."
-    }
+    },
+    "loginRequired": "Log in om uw vergaderopnamen te uploaden en te verwerken."
   },
   "meetingDetails": {
     "backToMeetings": "Terug naar vergaderingen",
@@ -675,7 +685,8 @@ const nl = {
       "validDateError": "Selecteer een geldige datum (YYYY-MM-DD).",
       "timesRequiredError": "Begin- en eindtijd zijn verplicht.",
       "endAfterStartError": "De eindtijd moet na de begintijd liggen."
-    }
+    },
+    "loginRequired": "Log in om uw agenda-items te beheren."
   },
   "notifications": {
     "title": "Meldingen, Herinneringen & Vervolgacties",
@@ -808,7 +819,8 @@ const nl = {
       "setReminder": "Herinnering instellen",
       "prefillTitle": "Vervolgactie: {{snippet}}",
       "prefillMessage": "Vervolgactie voor {{meeting}}: {{description}}"
-    }
+    },
+    "loginRequired": "Log in om uw meldingen en herinneringen te beheren."
   },
   "settings": {
     "title": "Account- & Taalvoorkeuren",
@@ -838,8 +850,12 @@ const nl = {
       "confirmNewPasswordPlaceholder": "Voer het nieuwe wachtwoord opnieuw in",
       "updatePasswordButton": "Wachtwoord bijwerken",
       "passwordSaved": "Wachtwoord succesvol bijgewerkt.",
-      "passwordError": "Kan wachtwoord niet bijwerken."
-    }
+      "passwordError": "Kan wachtwoord niet bijwerken.",
+      "loginRequired": "Log in om uw wachtwoord bij te werken."
+    },
+    "loginRequired": "Log in om uw accountinstellingen op te slaan.",
+    "guestProfileTitle": "Niet ingelogd",
+    "guestProfileSubtitle": "Gebruik de knop Inloggen in de zijbalk om toegang te krijgen tot uw account."
   },
   "languageSelect": {
     "defaultLabel": "Doeltaal",
@@ -856,7 +872,154 @@ const nl = {
     "defaultBadge": "Modulesjabloon gereed",
     "defaultAction": "Terug naar dashboard",
     "endpointsHeading": "Verbonden backend-eindpunten (servicelaag geconfigureerd)"
+  },
+  "assistant": {
+    "windowTitle": "Meeting Mate AI-assistent",
+    "launcherAria": "Meeting Mate AI-assistent openen",
+    "onlineStatus": "Online",
+    "clearButton": "Gesprek wissen",
+    "minimizeButton": "Assistent minimaliseren",
+    "closeButton": "Assistent sluiten",
+    "welcomeMessage": "Hallo! Ik ben uw Meeting Mate AI-assistent. Stel gerust vragen over uw eerdere vergaderingen!",
+    "inputPlaceholder": "Vraag iets over uw vergaderingen...",
+    "inputAria": "Vraag iets over uw vergaderingen",
+    "sendButton": "Bericht verzenden",
+    "loadingReply": "Vergaderingen doorzoeken en antwoord opstellen...",
+    "errorFallback": "Kan nu geen antwoord ophalen. Probeer het opnieuw.",
+    "emptyAnswerFallback": "Ik kon deze informatie niet vinden in uw opgeslagen vergaderingen.",
+    "suggestionsHeading": "Probeer te vragen",
+    "suggestions": {
+      "summarize": "Vat mijn eerdere vergaderingen samen.",
+      "pendingActions": "Toon alle openstaande actiepunten.",
+      "lastDecisions": "Welke beslissingen zijn genomen in mijn laatste vergadering?"
+    },
+    "sources": {
+      "heading": "Bronnen",
+      "types": {
+        "summary": "Vergadersamenvatting",
+        "transcript": "Transcriptie",
+        "decision": "Beslissing",
+        "action_item": "Actiepunt",
+        "follow_up": "Opvolging",
+        "translation": "Vertaling",
+        "suggestion": "AI-suggestie"
+      }
+    },
+    "loginRequired": "Log in om de Meeting Mate AI-assistent iets te vragen."
+  },
+  "analytics": {
+    "badge": "Analysecentrum",
+    "title": "Vergaderanalyse",
+    "subtitle": "Vergaderanalyse — Totaal Vergaderingen, Totale Duur, Actiepunten",
+    "downloadReport": "Analyserapport Downloaden",
+    "downloadingReport": "Analyserapport Downloaden...",
+    "reportReady": "Analyserapport Downloaden (PDF)",
+    "reportFailed": "Analyserapport Downloaden - Retry",
+    "loadErrorTitle": "Vergaderanalyse",
+    "filters": {
+      "title": "Vergaderanalyse",
+      "rangeLabel": "Altijd",
+      "presets": {
+        "7d": "Laatste 7 dagen",
+        "30d": "Laatste 30 dagen",
+        "3m": "Laatste 3 maanden",
+        "6m": "Laatste 6 maanden",
+        "all": "Altijd"
+      },
+      "startDate": "Laatste 7 dagen",
+      "endDate": "Laatste 30 dagen",
+      "status": "Voltooid / In Afwachting",
+      "statusAll": "Altijd",
+      "search": "Vergaderanalyse",
+      "searchPlaceholder": "Vergaderanalyse...",
+      "reset": "Filters Herstellen",
+      "invalidRange": "Laatste 7 dagen > Laatste 30 dagen"
+    },
+    "cards": {
+      "totalMeetings": "Totaal Vergaderingen",
+      "completedMeetings": "Voltooide Vergaderingen",
+      "processingMeetings": "Bezig",
+      "failedMeetings": "Verlopen",
+      "totalDuration": "Totale Duur",
+      "totalActionItems": "Actiepunten",
+      "completedActionItems": "Voltooid (Actiepunten)",
+      "pendingActionItems": "In Afwachting (Actiepunten)"
+    },
+    "duration": {
+      "title": "Vergaderanalyse — Totale Duur",
+      "subtitle": "Totale Duur",
+      "totalLabel": "Totale Duur",
+      "averageLabel": "Totale Duur (Avg)",
+      "longestLabel": "Totale Duur (Max)",
+      "shortestLabel": "Totale Duur (Min)",
+      "noDurationData": "Totale Duur: 0",
+      "chartAvg": "Totale Duur (Avg)",
+      "chartTotal": "Totale Duur",
+      "chartMeetingsCount": "{{count}} Totaal Vergaderingen"
+    },
+    "actions": {
+      "title": "Actiepunten",
+      "subtitle": "Voltooid, Bezig, In Afwachting, Verlopen",
+      "completionRate": "Voltooid %",
+      "donutTitle": "Voltooid / In Afwachting",
+      "barTitle": "Voltooid vs In Afwachting",
+      "completed": "Voltooid",
+      "inProgress": "Bezig",
+      "pending": "In Afwachting",
+      "overdue": "Verlopen",
+      "noActionItems": "Actiepunten: 0"
+    },
+    "trends": {
+      "title": "Vergadertrends",
+      "subtitle": "Dagelijks / Wekelijks / Maandelijks",
+      "daily": "Dagelijks",
+      "weekly": "Wekelijks",
+      "monthly": "Maandelijks",
+      "totalSeries": "Totaal Vergaderingen",
+      "completedSeries": "Voltooid",
+      "failedSeries": "Verlopen",
+      "noTrends": "Vergadertrends: 0"
+    },
+    "insights": {
+      "title": "Inzichten",
+      "subtitle": "Inzichten",
+      "busiestDay": "Vergadertrends (Dagelijks)",
+      "busiestWeekday": "Vergadertrends (Wekelijks)",
+      "avgDuration": "Totale Duur",
+      "mostActivePeriod": "Vergadertrends (Maandelijks)",
+      "totalDecisions": "Inzichten (1)",
+      "totalFollowUps": "Inzichten (2)",
+      "completionRate": "Voltooid %",
+      "topActionMeetings": "Totaal Vergaderingen — Actiepunten",
+      "meetingsCount": "{{count}} Totaal Vergaderingen",
+      "tasksCount": "{{completed}} / {{total}} Voltooid",
+      "noTopMeetings": "Actiepunten: 0"
+    },
+    "empty": {
+      "title": "Vergaderanalyse: 0",
+      "body": "Totaal Vergaderingen / Filters Herstellen",
+      "uploadCta": "Totaal Vergaderingen"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — Vergaderanalyse",
+      "generatedOn": "Vergaderanalyse",
+      "appliedFilters": "Filters Herstellen",
+      "filterAllTime": "Altijd",
+      "sectionOverview": "Totaal Vergaderingen",
+      "sectionDuration": "Totale Duur",
+      "sectionActions": "Actiepunten",
+      "sectionTrends": "Vergadertrends",
+      "sectionInsights": "Inzichten",
+      "colMetric": "Vergaderanalyse",
+      "colValue": "Actiepunten",
+      "colPeriod": "Maandelijks",
+      "colTotal": "Totaal Vergaderingen",
+      "colCompleted": "Voltooid",
+      "colProcessing": "Bezig",
+      "colFailed": "Verlopen"
+    },
+    "reportLoginRequired": "Log in om privé-analyserapporten te genereren en te downloaden."
   }
-}
+};
 
-export default nl
+export default nl;

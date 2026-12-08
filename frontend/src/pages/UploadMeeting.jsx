@@ -18,6 +18,7 @@ import { InputField } from '../components/common/InputField'
 import { StatusBadge } from '../components/common/StatusBadge'
 import { ProcessingStatusCard } from '../components/meetings/ProcessingStatusCard'
 import { useLanguage } from '../context/LanguageContext'
+import { useAuth } from '../hooks/useAuth'
 import { useProcessingStatus } from '../hooks/useProcessingStatus'
 import { meetingService } from '../services/meetingService'
 import { uploadService } from '../services/uploadService'
@@ -38,6 +39,7 @@ function formatDateTimeForBackend(localDateTime) {
 
 export default function UploadMeeting() {
   const navigate = useNavigate()
+  const { isAuthenticated } = useAuth()
   const { languages, preferredLanguage, uiLanguage, t } = useLanguage()
 
   const [selectedFile, setSelectedFile] = useState(null)
@@ -74,6 +76,10 @@ export default function UploadMeeting() {
 
   const handleSelectFile = async (candidateFile) => {
     if (isBusy) return
+    if (!isAuthenticated) {
+      setErrorMessage(t('upload.loginRequired'))
+      return
+    }
     setErrorMessage('')
     setCreatedJob(null)
     setUploadedInfo(null)
@@ -130,6 +136,10 @@ export default function UploadMeeting() {
   const handleSubmit = async (event) => {
     event.preventDefault()
     if (isSubmittingRef.current || isBusy) return
+    if (!isAuthenticated) {
+      setErrorMessage(t('upload.loginRequired'))
+      return
+    }
 
     setErrorMessage('')
     if (!selectedFile) {

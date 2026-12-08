@@ -7,6 +7,7 @@ import { meetingService } from '../../services/meetingService'
 import { parseApiError } from '../../utils/errorUtils'
 import { getActionStatusMeta } from '../../utils/meetingUtils'
 import { Card } from '../common/Card'
+import { FormattedContent } from '../common/FormattedContent'
 import { StatusBadge } from '../common/StatusBadge'
 
 const ACTION_STATUS_OPTIONS = [
@@ -147,9 +148,9 @@ export function ActionItemsSection({
                     )}
                   </div>
 
-                  <p dir="auto" className="text-sm font-medium text-white">
-                    {item.task}
-                  </p>
+                  <div className="text-sm font-medium text-white">
+                    <FormattedContent content={item.task} size="sm" />
+                  </div>
 
                   <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400">
                     <span className="inline-flex items-center gap-1.5">

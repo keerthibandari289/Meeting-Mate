@@ -24,10 +24,10 @@ import {
 } from '../utils/calendarUtils'
 import { parseApiError } from '../utils/errorUtils'
 
-export default function Notifications() {
-  const { user, syncUser } = useAuth()
+export default function Notifications({ initialSection = 'notifications' }) {
+  const { user, isAuthenticated, syncUser } = useAuth()
   const { t, uiLanguage } = useTranslation()
-  const { unreadCount, refreshUnreadCount, syncUnreadCount } = useNotifications()
+  const { unreadCount: contextUnreadCount, refreshUnreadCount, syncUnreadCount } = useNotifications()
   const userTimezone = user?.timezone || 'UTC'
 
   const todayDate = useMemo(() => getTodayInTimezone(userTimezone), [userTimezone])
@@ -39,14 +39,14 @@ export default function Notifications() {
 
   const [notifFilter, setNotifFilter] = useState('all')
   const [notifications, setNotifications] = useState([])
-  const [notifLoading, setNotifLoading] = useState(true)
+  const [notifLoading, setNotifLoading] = useState(() => isAuthenticated)
   const [notifError, setNotifError] = useState('')
   const [busyNotifId, setBusyNotifId] = useState(null)
   const [markingAll, setMarkingAll] = useState(false)
 
   const [reminderStatusFilter, setReminderStatusFilter] = useState('all')
   const [reminders, setReminders] = useState([])
-  const [remindersLoading, setRemindersLoading] = useState(true)
+  const [remindersLoading, setRemindersLoading] = useState(() => isAuthenticated)
   const [remindersError, setRemindersError] = useState('')
   const [reminderFeedback, setReminderFeedback] = useState('')
   const [busyReminderId, setBusyReminderId] = useState(null)
@@ -66,10 +66,19 @@ export default function Notifications() {
 
   const [meetings, setMeetings] = useState([])
   const [followUps, setFollowUps] = useState([])
-  const [followUpsLoading, setFollowUpsLoading] = useState(true)
+  const [followUpsLoading, setFollowUpsLoading] = useState(() => isAuthenticated)
   const [followUpsError, setFollowUpsError] = useState('')
 
+  const [authActionError, setAuthActionError] = useState('')
+  const unreadCount = isAuthenticated ? contextUnreadCount : 0
+
   const loadNotifications = useCallback(async () => {
+    if (!isAuthenticated) {
+      setNotifications([])
+      setNotifError('')
+      setNotifLoading(false)
+      return
+    }
     setNotifLoading(true)
     setNotifError('')
     try {
@@ -86,13 +95,19 @@ export default function Notifications() {
     } finally {
       setNotifLoading(false)
     }
-  }, [notifFilter, syncUnreadCount])
+  }, [isAuthenticated, notifFilter, syncUnreadCount])
 
   useEffect(() => {
     loadNotifications()
   }, [loadNotifications])
 
   const loadReminders = useCallback(async () => {
+    if (!isAuthenticated) {
+      setReminders([])
+      setRemindersError('')
+      setRemindersLoading(false)
+      return
+    }
     setRemindersLoading(true)
     setRemindersError('')
     try {
@@ -107,13 +122,20 @@ export default function Notifications() {
     } finally {
       setRemindersLoading(false)
     }
-  }, [reminderStatusFilter])
+  }, [isAuthenticated, reminderStatusFilter])
 
   useEffect(() => {
     loadReminders()
   }, [loadReminders])
 
   const loadMeetingsAndFollowUps = useCallback(async () => {
+    if (!isAuthenticated) {
+      setMeetings([])
+      setFollowUps([])
+      setFollowUpsError('')
+      setFollowUpsLoading(false)
+      return
+    }
     setFollowUpsLoading(true)
     setFollowUpsError('')
     try {
@@ -128,13 +150,21 @@ export default function Notifications() {
     } finally {
       setFollowUpsLoading(false)
     }
-  }, [])
+  }, [isAuthenticated])
 
   useEffect(() => {
     loadMeetingsAndFollowUps()
   }, [loadMeetingsAndFollowUps])
 
+  const requireLogin = useCallback(() => {
+    setAuthActionError(t('notifications.loginRequired'))
+  }, [t])
+
   const handleTimezoneChange = async (event) => {
+    if (!isAuthenticated) {
+      requireLogin()
+      return
+    }
     const nextTimezone = event.target.value
     if (!user?.id || !nextTimezone || nextTimezone === userTimezone) return
 
@@ -155,6 +185,10 @@ export default function Notifications() {
   }
 
   const handleMarkRead = async (notificationId) => {
+    if (!isAuthenticated) {
+      requireLogin()
+      return
+    }
     setBusyNotifId(notificationId)
     setNotifError('')
     try {
@@ -168,6 +202,10 @@ export default function Notifications() {
   }
 
   const handleMarkUnread = async (notificationId) => {
+    if (!isAuthenticated) {
+      requireLogin()
+      return
+    }
     setBusyNotifId(notificationId)
     setNotifError('')
     try {
@@ -181,6 +219,10 @@ export default function Notifications() {
   }
 
   const handleMarkAllRead = async () => {
+    if (!isAuthenticated) {
+      requireLogin()
+      return
+    }
     setMarkingAll(true)
     setNotifError('')
     try {
@@ -195,6 +237,10 @@ export default function Notifications() {
   }
 
   const openCreateReminderModal = (prefill = null) => {
+    if (!isAuthenticated) {
+      requireLogin()
+      return
+    }
     setModalMode('create')
     setEditingReminder(null)
     setPrefillReminder(prefill)
@@ -203,6 +249,10 @@ export default function Notifications() {
   }
 
   const openEditReminderModal = (reminder) => {
+    if (!isAuthenticated) {
+      requireLogin()
+      return
+    }
     setModalMode('edit')
     setEditingReminder(reminder)
     setPrefillReminder(null)
@@ -254,6 +304,10 @@ export default function Notifications() {
   }
 
   const handleCompleteReminder = async (reminderId) => {
+    if (!isAuthenticated) {
+      requireLogin()
+      return
+    }
     setBusyReminderId(reminderId)
     setRemindersError('')
     setReminderFeedback('')
@@ -286,6 +340,10 @@ export default function Notifications() {
   }
 
   const handleSyncMeetingReminders = async (meetingId) => {
+    if (!isAuthenticated) {
+      requireLogin()
+      return
+    }
     setSyncingReminders(true)
     setRemindersError('')
     setReminderFeedback('')
@@ -309,6 +367,10 @@ export default function Notifications() {
   }
 
   const handleProcessDueReminders = async () => {
+    if (!isAuthenticated) {
+      requireLogin()
+      return
+    }
     setProcessingDue(true)
     setRemindersError('')
     setReminderFeedback('')
@@ -333,6 +395,54 @@ export default function Notifications() {
       setProcessingDue(false)
     }
   }
+
+  const notificationCenterNode = (
+    <NotificationCenterSection
+      notifications={notifications}
+      unreadCount={unreadCount}
+      filter={notifFilter}
+      userTimezone={userTimezone}
+      loading={notifLoading}
+      markingAll={markingAll}
+      busyNotificationId={busyNotifId}
+      error={notifError}
+      onChangeFilter={setNotifFilter}
+      onRefresh={loadNotifications}
+      onMarkRead={handleMarkRead}
+      onMarkUnread={handleMarkUnread}
+      onMarkAllRead={handleMarkAllRead}
+    />
+  )
+
+  const remindersNode = (
+    <RemindersSection
+      reminders={reminders}
+      meetings={meetings}
+      statusFilter={reminderStatusFilter}
+      userTimezone={userTimezone}
+      loading={remindersLoading}
+      syncing={syncingReminders}
+      processingDue={processingDue}
+      busyReminderId={busyReminderId}
+      error={remindersError}
+      actionFeedback={reminderFeedback}
+      onChangeStatusFilter={setReminderStatusFilter}
+      onRefresh={loadReminders}
+      onCreateClick={() => openCreateReminderModal(null)}
+      onEditClick={openEditReminderModal}
+      onCompleteReminder={handleCompleteReminder}
+      onDeleteClick={(rem) => {
+        if (!isAuthenticated) {
+          requireLogin()
+          return
+        }
+        setDeleteError('')
+        setDeleteTarget(rem)
+      }}
+      onSyncMeeting={handleSyncMeetingReminders}
+      onProcessDue={handleProcessDueReminders}
+    />
+  )
 
   return (
     <div className="space-y-6">
@@ -396,54 +506,24 @@ export default function Notifications() {
         </div>
       )}
 
-      {timezoneError && (
-        <div className="flex items-start gap-2 rounded-xl border border-rose-400/35 bg-rose-500/12 px-4 py-3 text-sm text-rose-200">
+      {(authActionError || timezoneError) && (
+        <div role="alert" className="flex items-start gap-2 rounded-xl border border-rose-400/35 bg-rose-500/12 px-4 py-3 text-sm text-rose-200">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
-          <span>{timezoneError}</span>
+          <span>{authActionError || timezoneError}</span>
         </div>
       )}
 
-      {/* Notification Center */}
-      <NotificationCenterSection
-        notifications={notifications}
-        unreadCount={unreadCount}
-        filter={notifFilter}
-        userTimezone={userTimezone}
-        loading={notifLoading}
-        markingAll={markingAll}
-        busyNotificationId={busyNotifId}
-        error={notifError}
-        onChangeFilter={setNotifFilter}
-        onRefresh={loadNotifications}
-        onMarkRead={handleMarkRead}
-        onMarkUnread={handleMarkUnread}
-        onMarkAllRead={handleMarkAllRead}
-      />
-
-      {/* Scheduled Reminders */}
-      <RemindersSection
-        reminders={reminders}
-        meetings={meetings}
-        statusFilter={reminderStatusFilter}
-        userTimezone={userTimezone}
-        loading={remindersLoading}
-        syncing={syncingReminders}
-        processingDue={processingDue}
-        busyReminderId={busyReminderId}
-        error={remindersError}
-        actionFeedback={reminderFeedback}
-        onChangeStatusFilter={setReminderStatusFilter}
-        onRefresh={loadReminders}
-        onCreateClick={() => openCreateReminderModal(null)}
-        onEditClick={openEditReminderModal}
-        onCompleteReminder={handleCompleteReminder}
-        onDeleteClick={(rem) => {
-          setDeleteError('')
-          setDeleteTarget(rem)
-        }}
-        onSyncMeeting={handleSyncMeetingReminders}
-        onProcessDue={handleProcessDueReminders}
-      />
+      {initialSection === 'reminders' ? (
+        <>
+          {remindersNode}
+          {notificationCenterNode}
+        </>
+      ) : (
+        <>
+          {notificationCenterNode}
+          {remindersNode}
+        </>
+      )}
 
       {/* Meeting Follow-Ups */}
       <FollowUpsSection

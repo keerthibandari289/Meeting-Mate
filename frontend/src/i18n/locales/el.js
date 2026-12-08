@@ -47,7 +47,9 @@ const el = {
     "errorTitle": "Αποτυχία φόρτωσης σελίδας",
     "errorFallback": "Δεν είναι δυνατή η φόρτωση αυτής της σελίδας.",
     "tryAgain": "Δοκιμάστε ξανά",
-    "reloadApp": "Επαναφόρτωση εφαρμογής"
+    "reloadApp": "Επαναφόρτωση εφαρμογής",
+    "analytics": "Αναλυτικά Συναντήσεων",
+    "reminders": "Υπενθυμίσεις"
   },
   "nav": {
     "primaryNavigation": "Κύρια πλοήγηση",
@@ -61,7 +63,10 @@ const el = {
     "openMenu": "Άνοιγμα μενού πλοήγησης",
     "closeMenu": "Κλείσιμο μενού πλοήγησης",
     "authenticatedUser": "Πιστοποιημένος χρήστης",
-    "account": "Λογαριασμός"
+    "account": "Λογαριασμός",
+    "analytics": "Αναλυτικά Συναντήσεων",
+    "reminders": "Υπενθυμίσεις",
+    "loginButton": "Σύνδεση"
   },
   "topbar": {
     "apiConnected": "API συνδεδεμένο",
@@ -146,7 +151,10 @@ const el = {
       "invalidOrExpiredToken": "Αυτός ο σύνδεσμος επαναφοράς κωδικού δεν είναι έγκυρος ή έχει λήξει.",
       "requestNewLink": "Αίτημα νέου συνδέσμου επαναφοράς",
       "resetErrorFallback": "Δεν ήταν δυνατή η ενημέρωση του κωδικού. Ζητήστε νέο σύνδεσμο και δοκιμάστε ξανά.",
-      "resetSuccess": "Ο κωδικός πρόσβασης ενημερώθηκε με επιτυχία. Συνδεθείτε με τον νέο σας κωδικό."
+      "resetSuccess": "Ο κωδικός πρόσβασης ενημερώθηκε με επιτυχία. Συνδεθείτε με τον νέο σας κωδικό.",
+      "resendLinkSubmit": "Εκ νέου αποστολή συνδέσμου επαναφοράς",
+      "resendLinkIn": "Εκ νέου αποστολή σε {{seconds}} δευτ.",
+      "resendAvailableIn": "Δυνατότητα εκ νέου αποστολής σε {{seconds}} δευτερόλεπτα"
     },
     "notices": {
       "sessionExpired": "Η συνεδρία σας έληξε. Παρακαλούμε συνδεθείτε ξανά.",
@@ -192,15 +200,16 @@ const el = {
     "recentMeetingsTitle": "Πρόσφατες συσκέψεις",
     "recentMeetingsSubtitle": "Τελευταίες ηχογραφήσεις από τον χώρο εργασίας σας",
     "viewAll": "Προβολή όλων",
-    "noMeetingsTitle": "Δεν υπάρχουν συσκέψεις ακόμη",
+    "noMeetingsTitle": "Δεν έχουν μεταφορτωθεί συναντήσεις ακόμα.",
     "noMeetingsBody": "Μεταφορτώστε μια ηχογράφηση για να δημιουργήσετε απομαγνητοφωνήσεις, περιλήψεις και ενέργειες.",
     "recentActivityTitle": "Πρόσφατη δραστηριότητα",
     "recentActivitySubtitle": "Πρόσφατες συσκέψεις και εξαχθείσες ενέργειες",
-    "noActivityTitle": "Δεν υπάρχει πρόσφατη δραστηριότητα ακόμη",
+    "noActivityTitle": "Δεν υπάρχει πρόσφατη δραστηριότητα.",
     "noActivityBody": "Η δραστηριότητα θα εμφανιστεί εδώ μόλις μεταφορτώσετε ή επεξεργαστείτε την πρώτη σας σύσκεψη.",
     "activityMeetingSubtitle": "Σύσκεψη • {{date}}",
     "activityActionFrom": "Ενέργεια από {{title}}",
-    "activityActionMeeting": "Ενέργεια • Σύσκεψη #{{id}}"
+    "activityActionMeeting": "Ενέργεια • Σύσκεψη #{{id}}",
+    "welcomeGuest": "Καλώς ήρθατε στο Meeting Mate"
   },
   "meetings": {
     "heading": "Οι συσκέψεις σας",
@@ -308,7 +317,8 @@ const el = {
       "emptyFile": "Το επιλεγμένο αρχείο ήχου είναι κενό (0 bytes).",
       "exceedsLimit": "Το μέγεθος αρχείου ({{size}}) υπερβαίνει το όριο backend 1 GB (1.000.000.000 bytes).",
       "invalidHeader": "Η κεφαλίδα του αρχείου δεν αντιστοιχεί σε έγκυρη εγγραφή {{format}}."
-    }
+    },
+    "loginRequired": "Συνδεθείτε για να ανεβάσετε και να επεξεργαστείτε τις ηχογραφήσεις σας."
   },
   "meetingDetails": {
     "backToMeetings": "Πίσω στις συσκέψεις",
@@ -675,7 +685,8 @@ const el = {
       "validDateError": "Επιλέξτε έγκυρη ημερομηνία συμβάντος (ΕΕΕΕ-ΜΜ-ΗΗ).",
       "timesRequiredError": "Η ώρα έναρξης και λήξης είναι υποχρεωτικές.",
       "endAfterStartError": "Η ώρα λήξης πρέπει να είναι μεταγενέστερη της ώρας έναρξης."
-    }
+    },
+    "loginRequired": "Συνδεθείτε για να διαχειριστείτε τα συμβάντα ημερολογίου σας."
   },
   "notifications": {
     "title": "Ειδοποιήσεις, Υπενθυμίσεις & Παρακολουθήσεις",
@@ -808,7 +819,8 @@ const el = {
       "setReminder": "Ορισμός υπενθύμισης",
       "prefillTitle": "Παρακολούθηση: {{snippet}}",
       "prefillMessage": "Παρακολούθηση για {{meeting}}: {{description}}"
-    }
+    },
+    "loginRequired": "Συνδεθείτε για να διαχειριστείτε ειδοποιήσεις και υπενθυμίσεις."
   },
   "settings": {
     "title": "Προτιμήσεις λογαριασμού & γλώσσας",
@@ -838,8 +850,12 @@ const el = {
       "confirmNewPasswordPlaceholder": "Εισαγάγετε ξανά τον νέο κωδικό",
       "updatePasswordButton": "Ενημέρωση κωδικού",
       "passwordSaved": "Ο κωδικός ενημερώθηκε επιτυχώς.",
-      "passwordError": "Αδυναμία ενημέρωσης κωδικού."
-    }
+      "passwordError": "Αδυναμία ενημέρωσης κωδικού.",
+      "loginRequired": "Συνδεθείτε για να ενημερώσετε τον κωδικό πρόσβασής σας."
+    },
+    "loginRequired": "Συνδεθείτε για να αποθηκεύσετε τις ρυθμίσεις του λογαριασμού σας.",
+    "guestProfileTitle": "Μη συνδεδεμένος",
+    "guestProfileSubtitle": "Χρησιμοποιήστε το κουμπί Σύνδεση στην πλαϊνή μπάρα."
   },
   "languageSelect": {
     "defaultLabel": "Γλώσσα-στόχος",
@@ -856,7 +872,154 @@ const el = {
     "defaultBadge": "Πλαίσιο ενότητας έτοιμο",
     "defaultAction": "Επιστροφή στον πίνακα ελέγχου",
     "endpointsHeading": "Συνδεδεμένα τελικά σημεία Backend (Το επίπεδο υπηρεσιών έχει ρυθμιστεί)"
+  },
+  "assistant": {
+    "windowTitle": "Βοηθός AI Meeting Mate",
+    "launcherAria": "Άνοιγμα βοηθού AI Meeting Mate",
+    "onlineStatus": "Σε σύνδεση",
+    "clearButton": "Εκκαθάριση συνομιλίας",
+    "minimizeButton": "Ελαχιστοποίηση βοηθού",
+    "closeButton": "Κλείσιμο βοηθού",
+    "welcomeMessage": "Γεια σας! Είμαι ο βοηθός AI του Meeting Mate. Ρωτήστε με οτιδήποτε για τις προηγούμενες συσκέψεις σας!",
+    "inputPlaceholder": "Ρωτήστε για τις συσκέψεις σας...",
+    "inputAria": "Ρωτήστε για τις συσκέψεις σας",
+    "sendButton": "Αποστολή μηνύματος",
+    "loadingReply": "Αναζήτηση στις συσκέψεις και δημιουργία απάντησης...",
+    "errorFallback": "Δεν ήταν δυνατή η λήψη απάντησης αυτή τη στιγμή. Προσπαθήστε ξανά.",
+    "emptyAnswerFallback": "Δεν μπόρεσα να βρω αυτή την πληροφορία στις αποθηκευμένες συσκέψεις σας.",
+    "suggestionsHeading": "Δοκιμάστε να ρωτήσετε",
+    "suggestions": {
+      "summarize": "Κάνε περίληψη των προηγούμενων συσκέψεών μου.",
+      "pendingActions": "Εμφάνισε όλες τις εκκρεμείς ενέργειες.",
+      "lastDecisions": "Ποιες αποφάσεις ελήφθησαν στην τελευταία μου σύσκεψη;"
+    },
+    "sources": {
+      "heading": "Πηγές",
+      "types": {
+        "summary": "Περίληψη σύσκεψης",
+        "transcript": "Απομαγνητοφώνηση",
+        "decision": "Απόφαση",
+        "action_item": "Ενέργεια",
+        "follow_up": "Επόμενο βήμα",
+        "translation": "Μετάφραση",
+        "suggestion": "Πρόταση AI"
+      }
+    },
+    "loginRequired": "Συνδεθείτε για να ρωτήσετε τον Βοηθό AI του Meeting Mate."
+  },
+  "analytics": {
+    "badge": "Κέντρο Αναλύσεων",
+    "title": "Αναλυτικά Συναντήσεων",
+    "subtitle": "Αναλυτικά Συναντήσεων — Σύνολο Συναντήσεων, Συνολική Διάρκεια, Ενέργειες",
+    "downloadReport": "Λήψη Αναφοράς",
+    "downloadingReport": "Λήψη Αναφοράς...",
+    "reportReady": "Λήψη Αναφοράς (PDF)",
+    "reportFailed": "Λήψη Αναφοράς - Retry",
+    "loadErrorTitle": "Αναλυτικά Συναντήσεων",
+    "filters": {
+      "title": "Αναλυτικά Συναντήσεων",
+      "rangeLabel": "Όλος ο χρόνος",
+      "presets": {
+        "7d": "Τελευταίες 7 ημέρες",
+        "30d": "Τελευταίες 30 ημέρες",
+        "3m": "Τελευταίοι 3 μήνες",
+        "6m": "Τελευταίοι 6 μήνες",
+        "all": "Όλος ο χρόνος"
+      },
+      "startDate": "Τελευταίες 7 ημέρες",
+      "endDate": "Τελευταίες 30 ημέρες",
+      "status": "Ολοκληρώθηκε / Εκκρεμεί",
+      "statusAll": "Όλος ο χρόνος",
+      "search": "Αναλυτικά Συναντήσεων",
+      "searchPlaceholder": "Αναλυτικά Συναντήσεων...",
+      "reset": "Επαναφορά Φίλτρων",
+      "invalidRange": "Τελευταίες 7 ημέρες > Τελευταίες 30 ημέρες"
+    },
+    "cards": {
+      "totalMeetings": "Σύνολο Συναντήσεων",
+      "completedMeetings": "Ολοκληρωμένες Συναντήσεις",
+      "processingMeetings": "Σε Εξέλιξη",
+      "failedMeetings": "Εκπρόθεσμο",
+      "totalDuration": "Συνολική Διάρκεια",
+      "totalActionItems": "Ενέργειες",
+      "completedActionItems": "Ολοκληρώθηκε (Ενέργειες)",
+      "pendingActionItems": "Εκκρεμεί (Ενέργειες)"
+    },
+    "duration": {
+      "title": "Αναλυτικά Συναντήσεων — Συνολική Διάρκεια",
+      "subtitle": "Συνολική Διάρκεια",
+      "totalLabel": "Συνολική Διάρκεια",
+      "averageLabel": "Συνολική Διάρκεια (Avg)",
+      "longestLabel": "Συνολική Διάρκεια (Max)",
+      "shortestLabel": "Συνολική Διάρκεια (Min)",
+      "noDurationData": "Συνολική Διάρκεια: 0",
+      "chartAvg": "Συνολική Διάρκεια (Avg)",
+      "chartTotal": "Συνολική Διάρκεια",
+      "chartMeetingsCount": "{{count}} Σύνολο Συναντήσεων"
+    },
+    "actions": {
+      "title": "Ενέργειες",
+      "subtitle": "Ολοκληρώθηκε, Σε Εξέλιξη, Εκκρεμεί, Εκπρόθεσμο",
+      "completionRate": "Ολοκληρώθηκε %",
+      "donutTitle": "Ολοκληρώθηκε / Εκκρεμεί",
+      "barTitle": "Ολοκληρώθηκε vs Εκκρεμεί",
+      "completed": "Ολοκληρώθηκε",
+      "inProgress": "Σε Εξέλιξη",
+      "pending": "Εκκρεμεί",
+      "overdue": "Εκπρόθεσμο",
+      "noActionItems": "Ενέργειες: 0"
+    },
+    "trends": {
+      "title": "Τάσεις Συναντήσεων",
+      "subtitle": "Ημερήσια / Εβδομαδιαία / Μηνιαία",
+      "daily": "Ημερήσια",
+      "weekly": "Εβδομαδιαία",
+      "monthly": "Μηνιαία",
+      "totalSeries": "Σύνολο Συναντήσεων",
+      "completedSeries": "Ολοκληρώθηκε",
+      "failedSeries": "Εκπρόθεσμο",
+      "noTrends": "Τάσεις Συναντήσεων: 0"
+    },
+    "insights": {
+      "title": "Πληροφορίες Συναντήσεων",
+      "subtitle": "Πληροφορίες Συναντήσεων",
+      "busiestDay": "Τάσεις Συναντήσεων (Ημερήσια)",
+      "busiestWeekday": "Τάσεις Συναντήσεων (Εβδομαδιαία)",
+      "avgDuration": "Συνολική Διάρκεια",
+      "mostActivePeriod": "Τάσεις Συναντήσεων (Μηνιαία)",
+      "totalDecisions": "Πληροφορίες Συναντήσεων (1)",
+      "totalFollowUps": "Πληροφορίες Συναντήσεων (2)",
+      "completionRate": "Ολοκληρώθηκε %",
+      "topActionMeetings": "Σύνολο Συναντήσεων — Ενέργειες",
+      "meetingsCount": "{{count}} Σύνολο Συναντήσεων",
+      "tasksCount": "{{completed}} / {{total}} Ολοκληρώθηκε",
+      "noTopMeetings": "Ενέργειες: 0"
+    },
+    "empty": {
+      "title": "Αναλυτικά Συναντήσεων: 0",
+      "body": "Σύνολο Συναντήσεων / Επαναφορά Φίλτρων",
+      "uploadCta": "Σύνολο Συναντήσεων"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — Αναλυτικά Συναντήσεων",
+      "generatedOn": "Αναλυτικά Συναντήσεων",
+      "appliedFilters": "Επαναφορά Φίλτρων",
+      "filterAllTime": "Όλος ο χρόνος",
+      "sectionOverview": "Σύνολο Συναντήσεων",
+      "sectionDuration": "Συνολική Διάρκεια",
+      "sectionActions": "Ενέργειες",
+      "sectionTrends": "Τάσεις Συναντήσεων",
+      "sectionInsights": "Πληροφορίες Συναντήσεων",
+      "colMetric": "Αναλυτικά Συναντήσεων",
+      "colValue": "Ενέργειες",
+      "colPeriod": "Μηνιαία",
+      "colTotal": "Σύνολο Συναντήσεων",
+      "colCompleted": "Ολοκληρώθηκε",
+      "colProcessing": "Σε Εξέλιξη",
+      "colFailed": "Εκπρόθεσμο"
+    },
+    "reportLoginRequired": "Συνδεθείτε για να δημιουργήσετε και να κατεβάσετε ιδιωτικές αναφορές αναλυτικών."
   }
-}
+};
 
-export default el
+export default el;

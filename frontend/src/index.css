@@ -136,7 +136,12 @@
 }
 
 .mm-fade-up {
-  animation: mm-fade-up var(--mm-duration-slow) cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: mm-fade-up var(--mm-duration-slow) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.mm-modal-panel {
+  max-height: 90vh;
+  max-height: 90dvh;
 }
 
 .mm-scale-in {

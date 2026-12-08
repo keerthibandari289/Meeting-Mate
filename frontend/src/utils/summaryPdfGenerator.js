@@ -1,6 +1,7 @@
 import { jsPDF } from 'jspdf'
 import { translateRuntime } from '../i18n/index.js'
 import { formatLocalizedNumber } from '../i18n/formatters.js'
+import { stripMarkdownToPlainText } from './markdownParser.js'
 import {
   formatDurationSeconds,
   formatMeetingDate,
@@ -233,9 +234,11 @@ export function buildMeetingSummaryPdfDocument({
   }
 
   const parsed = providedParsed || parseStructuredSummary(summaryText)
-  const overviewText = parsed.overview || summaryText.trim()
-  const fullSummaryText = parsed.raw || summaryText.trim()
-  const keyPoints = Array.isArray(parsed.keyPoints) ? parsed.keyPoints : []
+  const overviewText = stripMarkdownToPlainText(parsed.overview || summaryText.trim())
+  const fullSummaryText = stripMarkdownToPlainText(parsed.raw || summaryText.trim())
+  const keyPoints = (Array.isArray(parsed.keyPoints) ? parsed.keyPoints : [])
+    .map((pt) => stripMarkdownToPlainText(pt))
+    .filter(Boolean)
 
   const doc = new jsPDF({
     orientation: 'portrait',
@@ -551,7 +554,7 @@ export function buildMeetingSummaryPdfDocument({
       t('meetingDetails.pdf.colStatus'),
     ]
     const rows = actionItems.map((item) => [
-      item.task || '-',
+      stripMarkdownToPlainText(item.task) || '-',
       item.assigned_to || t('meetingDetails.unassigned'),
       item.deadline || t('meetingDetails.noDeadline'),
       getActionStatusMeta(item.status, t).label,
@@ -565,7 +568,7 @@ export function buildMeetingSummaryPdfDocument({
     const headers = ['#', t('meetingDetails.pdf.colDecision')]
     const rows = decisions.map((item, idx) => [
       formatLocalizedNumber(idx + 1, uiLanguage),
-      item.decision || '-',
+      stripMarkdownToPlainText(item.decision) || '-',
     ])
     drawTable(headers, rows, [14, CONTENT_WIDTH - 14])
   }
@@ -578,7 +581,7 @@ export function buildMeetingSummaryPdfDocument({
       t('meetingDetails.pdf.colDeadline'),
     ]
     const rows = followUps.map((item) => [
-      item.description || '-',
+      stripMarkdownToPlainText(item.description) || '-',
       item.follow_up_date || t('meetingDetails.noDateSpecified'),
     ])
     drawTable(headers, rows, [CONTENT_WIDTH - 46, 46])

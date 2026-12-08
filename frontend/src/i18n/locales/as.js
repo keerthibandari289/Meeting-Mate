@@ -47,7 +47,9 @@ const as = {
     "errorTitle": "পৃষ্ঠা লোড কৰিবলৈ বিফল",
     "errorFallback": "এই পৃষ্ঠাটো লোড কৰিব পৰা নগ’ল।",
     "tryAgain": "পুনৰ চেষ্টা কৰক",
-    "reloadApp": "এপ্ পুনৰ ল’ড কৰক"
+    "reloadApp": "এপ্ পুনৰ ল’ড কৰক",
+    "analytics": "বৈঠক বিশ্লেষণ",
+    "reminders": "স্মাৰক"
   },
   "nav": {
     "primaryNavigation": "মুখ্য নেভিগেচন",
@@ -61,7 +63,10 @@ const as = {
     "openMenu": "নেভিগেচন মেনু খোলক",
     "closeMenu": "নেভিগেচন মেনু বন্ধ কৰক",
     "authenticatedUser": "প্ৰমাণীকৃত ব্যৱহাৰকাৰী",
-    "account": "একাউণ্ট"
+    "account": "একাউণ্ট",
+    "analytics": "বৈঠক বিশ্লেষণ",
+    "reminders": "স্মাৰক",
+    "loginButton": "লগইন"
   },
   "topbar": {
     "apiConnected": "API সংযুক্ত",
@@ -146,7 +151,10 @@ const as = {
       "invalidOrExpiredToken": "এই পাছৱৰ্ড ৰিছেট লিংক অবৈধ বা ম্যাদ উকলি গৈছে।",
       "requestNewLink": "নতুন ৰিছেট লিংক অনুৰোধ কৰক",
       "resetErrorFallback": "পাছৱৰ্ড আপডেট কৰিব পৰা নগ’ল। নতুন লিংক অনুৰোধ কৰি পুনৰ চেষ্টা কৰক।",
-      "resetSuccess": "পাছৱৰ্ড সফলতাৰে আপডেট কৰা হ’ল। আপোনাৰ নতুন পাছৱৰ্ডেৰে ছাইন ইন কৰক।"
+      "resetSuccess": "পাছৱৰ্ড সফলতাৰে আপডেট কৰা হ’ল। আপোনাৰ নতুন পাছৱৰ্ডেৰে ছাইন ইন কৰক।",
+      "resendLinkSubmit": "ৰিছেট লিংক পুনৰ পঠিয়াওক",
+      "resendLinkIn": "{{seconds}} ছেকেণ্ডত পুনৰ পঠিয়াওক",
+      "resendAvailableIn": "{{seconds}} ছেকেণ্ডত পুনৰ পঠিয়াবলৈ উপলব্ধ"
     },
     "notices": {
       "sessionExpired": "আপোনাৰ ছেছন শেষ হৈছে। অনুগ্ৰহ কৰি পুনৰ ছাইন ইন কৰক।",
@@ -192,15 +200,16 @@ const as = {
     "recentMeetingsTitle": "শেহতীয়া বৈঠকসমূহ",
     "recentMeetingsSubtitle": "আপোনাৰ কৰ্মক্ষেত্ৰৰ শেহতীয়া ৰেকৰ্ডিংসমূহ",
     "viewAll": "সকলো চাওক",
-    "noMeetingsTitle": "এতিয়ালৈকে কোনো বৈঠক নাই",
+    "noMeetingsTitle": "এতিয়ালৈকে কোনো বৈঠক আপলোড কৰা হোৱা নাই।",
     "noMeetingsBody": "ট্ৰেন্সক্ৰিপ্ট, সাৰাংশ আৰু কাৰ্য-তালিকা তৈয়াৰ কৰিবলৈ এটা অডিঅ’ ৰেকৰ্ডিং আপল’ড কৰক।",
     "recentActivityTitle": "শেহতীয়া কাৰ্যকলাপ",
     "recentActivitySubtitle": "শেহতীয়া বৈঠক আৰু নিষ্কাশিত কাৰ্য-তালিকা",
-    "noActivityTitle": "এতিয়ালৈকে কোনো শেহতীয়া কাৰ্যকলাপ নাই",
+    "noActivityTitle": "কোনো শেহতীয়া কাৰ্যকলাপ নাই।",
     "noActivityBody": "আপোনাৰ প্ৰথম বৈঠক আপল’ড বা প্ৰক্ৰিয়াকৰণ কৰিলে কাৰ্যকলাপ ইয়াত দেখা যাব।",
     "activityMeetingSubtitle": "বৈঠক • {{date}}",
     "activityActionFrom": "{{title}} ৰ পৰা কাৰ্য বিষয়",
-    "activityActionMeeting": "কাৰ্য বিষয় • বৈঠক #{{id}}"
+    "activityActionMeeting": "কাৰ্য বিষয় • বৈঠক #{{id}}",
+    "welcomeGuest": "Meeting Mate-লৈ স্বাগতম"
   },
   "meetings": {
     "heading": "আপোনাৰ বৈঠকসমূহ",
@@ -308,7 +317,8 @@ const as = {
       "emptyFile": "বাছনি কৰা অডিঅ’ ফাইলটো খালী (০ বাইট)।",
       "exceedsLimit": "ফাইলৰ আকাৰ ({{size}}) ১ GB (১,০০০,০০০,০০০ বাইট) বেকএণ্ড সীমা অতিক্ৰম কৰিছে।",
       "invalidHeader": "ফাইল হেডাৰ বৈধ {{format}} ৰেকৰ্ডিঙৰ সৈতে মিলা নাই।"
-    }
+    },
+    "loginRequired": "আপোনাৰ বৈঠকৰ ৰেকৰ্ডিং আপলোড আৰু প্ৰক্ৰিয়াকৰণ কৰিবলৈ অনুগ্ৰহ কৰি লগইন কৰক।"
   },
   "meetingDetails": {
     "backToMeetings": "বৈঠকসমূহলৈ ঘূৰি যাওক",
@@ -675,7 +685,8 @@ const as = {
       "validDateError": "অনুগ্ৰহ কৰি এটা বৈধ ইভেণ্ট তাৰিখ (YYYY-MM-DD) বাছনি কৰক।",
       "timesRequiredError": "আৰম্ভণি আৰু সমাপ্তিৰ সময় প্ৰয়োজন।",
       "endAfterStartError": "সমাপ্তিৰ সময় আৰম্ভণিৰ সময়তকৈ পাছত হ’ব লাগিব।"
-    }
+    },
+    "loginRequired": "আপোনাৰ কেলেণ্ডাৰ ইভেণ্টসমূহ পৰিচালনা কৰিবলৈ লগইন কৰক।"
   },
   "notifications": {
     "title": "জাননী, ৰিমাইণ্ডাৰ আৰু ফলো-আপ",
@@ -808,7 +819,8 @@ const as = {
       "setReminder": "ৰিমাইণ্ডাৰ ছেট কৰক",
       "prefillTitle": "ফলো-আপ: {{snippet}}",
       "prefillMessage": "{{meeting}} ৰ বাবে ফলো-আপ: {{description}}"
-    }
+    },
+    "loginRequired": "জাননী আৰু স্মাৰক পৰিচালনা কৰিবলৈ লগইন কৰক।"
   },
   "settings": {
     "title": "একাউণ্ট আৰু ভাষাৰ পছন্দসমূহ",
@@ -838,8 +850,12 @@ const as = {
       "confirmNewPasswordPlaceholder": "আপোনাৰ নতুন পাছৱৰ্ড পুনৰ লিখক",
       "updatePasswordButton": "পাছৱৰ্ড আপডেট কৰক",
       "passwordSaved": "পাছৱৰ্ড সফলতাৰে আপডেট হ’ল।",
-      "passwordError": "পাছৱৰ্ড আপডেট কৰিব পৰা নগ’ল।"
-    }
+      "passwordError": "পাছৱৰ্ড আপডেট কৰিব পৰা নগ’ল।",
+      "loginRequired": "পাছৱৰ্ড আপডেট কৰিবলৈ লগইন কৰক।"
+    },
+    "loginRequired": "আপোনাৰ একাউণ্ট ছেটিংছ সংৰক্ষণ কৰিবলৈ লগইন কৰক।",
+    "guestProfileTitle": "ছাইন ইন কৰা নাই",
+    "guestProfileSubtitle": "আপোনাৰ একাউণ্ট পৰিচালনা কৰিবলৈ ছাইডবাৰত থকা লগইন বুটাম ব্যৱহাৰ কৰক।"
   },
   "languageSelect": {
     "defaultLabel": "লক্ষ্য ভাষা",
@@ -856,7 +872,154 @@ const as = {
     "defaultBadge": "মডিউল শ্বেল সাজু",
     "defaultAction": "ডেছব’ৰ্ডলৈ ঘূৰি যাওক",
     "endpointsHeading": "সংযুক্ত বেকএণ্ড এণ্ডপইণ্টসমূহ (চাৰ্ভিচ লেয়াৰ কনফিগাৰ কৰা হৈছে)"
+  },
+  "assistant": {
+    "windowTitle": "Meeting Mate AI সহায়ক",
+    "launcherAria": "Meeting Mate AI সহায়ক খোলক",
+    "onlineStatus": "অনলাইন",
+    "clearButton": "কথা-বতৰা মচি পেলাওক",
+    "minimizeButton": "সহায়ক সৰু কৰক",
+    "closeButton": "সহায়ক বন্ধ কৰক",
+    "welcomeMessage": "নমস্কাৰ! মই আপোনাৰ Meeting Mate AI সহায়ক। আপোনাৰ আগৰ মিটিংসমূহৰ বিষয়ে যিকোনো প্ৰশ্ন সোধক!",
+    "inputPlaceholder": "আপোনাৰ মিটিংসমূহৰ বিষয়ে সোধক...",
+    "inputAria": "আপোনাৰ মিটিংসমূহৰ বিষয়ে সোধক",
+    "sendButton": "বাৰ্তা পঠিয়াওক",
+    "loadingReply": "আপোনাৰ মিটিংসমূহ অনুসন্ধান কৰি উত্তৰ তৈয়াৰ কৰা হৈছে...",
+    "errorFallback": "এই মুহূৰ্তত উত্তৰ পোৱা নগ’ল। অনুগ্ৰহ কৰি পুনৰ চেষ্টা কৰক।",
+    "emptyAnswerFallback": "আপোনাৰ সংৰক্ষিত মিটিংসমূহত এই তথ্য পোৱা নগ’ল।",
+    "suggestionsHeading": "সুধি চাব পাৰে",
+    "suggestions": {
+      "summarize": "মোৰ আগৰ মিটিংসমূহৰ সাৰাংশ দিয়ক।",
+      "pendingActions": "বাকী থকা সকলো কাৰ্য্য আইটেম দেখুৱাওক।",
+      "lastDecisions": "মোৰ শেষৰ মিটিঙত কি কি সিদ্ধান্ত লোৱা হৈছিল?"
+    },
+    "sources": {
+      "heading": "উৎসসমূহ",
+      "types": {
+        "summary": "মিটিঙৰ সাৰাংশ",
+        "transcript": "ট্ৰেন্সক্ৰিপ্ট",
+        "decision": "সিদ্ধান্ত",
+        "action_item": "কাৰ্য্য আইটেম",
+        "follow_up": "ফ’ল’-আপ",
+        "translation": "অনুবাদ",
+        "suggestion": "AI পৰামৰ্শ"
+      }
+    },
+    "loginRequired": "AI সহায়কক সুধিবলৈ লগইন কৰক।"
+  },
+  "analytics": {
+    "badge": "বিশ্লেষণ কেন্দ্ৰ",
+    "title": "বৈঠক বিশ্লেষণ",
+    "subtitle": "বৈঠক বিশ্লেষণ — মুঠ বৈঠক, মুঠ সময়কাল, মুঠ কাৰ্য",
+    "downloadReport": "বিশ্লেষণ প্ৰতিবেদন ডাউনলোড কৰক",
+    "downloadingReport": "বিশ্লেষণ প্ৰতিবেদন ডাউনলোড কৰক...",
+    "reportReady": "বিশ্লেষণ প্ৰতিবেদন ডাউনলোড কৰক (PDF)",
+    "reportFailed": "বিশ্লেষণ প্ৰতিবেদন ডাউনলোড কৰক - Retry",
+    "loadErrorTitle": "বৈঠক বিশ্লেষণ",
+    "filters": {
+      "title": "বৈঠক বিশ্লেষণ",
+      "rangeLabel": "সকলো সময়",
+      "presets": {
+        "7d": "যোৱা ৭ দিন",
+        "30d": "যোৱা ৩০ দিন",
+        "3m": "যোৱা ৩ মাহ",
+        "6m": "যোৱা ৬ মাহ",
+        "all": "সকলো সময়"
+      },
+      "startDate": "যোৱা ৭ দিন",
+      "endDate": "যোৱা ৩০ দিন",
+      "status": "সম্পূৰ্ণ / বাকী",
+      "statusAll": "সকলো সময়",
+      "search": "বৈঠক বিশ্লেষণ",
+      "searchPlaceholder": "বৈঠক বিশ্লেষণ...",
+      "reset": "ফিল্টাৰ ৰিছেট কৰক",
+      "invalidRange": "যোৱা ৭ দিন > যোৱা ৩০ দিন"
+    },
+    "cards": {
+      "totalMeetings": "মুঠ বৈঠক",
+      "completedMeetings": "সম্পূৰ্ণ বৈঠক",
+      "processingMeetings": "চলমান",
+      "failedMeetings": "সময় উকলি যোৱা",
+      "totalDuration": "মুঠ সময়কাল",
+      "totalActionItems": "মুঠ কাৰ্য",
+      "completedActionItems": "সম্পূৰ্ণ (মুঠ কাৰ্য)",
+      "pendingActionItems": "বাকী (মুঠ কাৰ্য)"
+    },
+    "duration": {
+      "title": "বৈঠক বিশ্লেষণ — মুঠ সময়কাল",
+      "subtitle": "মুঠ সময়কাল",
+      "totalLabel": "মুঠ সময়কাল",
+      "averageLabel": "মুঠ সময়কাল (Avg)",
+      "longestLabel": "মুঠ সময়কাল (Max)",
+      "shortestLabel": "মুঠ সময়কাল (Min)",
+      "noDurationData": "মুঠ সময়কাল: 0",
+      "chartAvg": "মুঠ সময়কাল (Avg)",
+      "chartTotal": "মুঠ সময়কাল",
+      "chartMeetingsCount": "{{count}} মুঠ বৈঠক"
+    },
+    "actions": {
+      "title": "মুঠ কাৰ্য",
+      "subtitle": "সম্পূৰ্ণ, চলমান, বাকী, সময় উকলি যোৱা",
+      "completionRate": "সম্পূৰ্ণ %",
+      "donutTitle": "সম্পূৰ্ণ / বাকী",
+      "barTitle": "সম্পূৰ্ণ vs বাকী",
+      "completed": "সম্পূৰ্ণ",
+      "inProgress": "চলমান",
+      "pending": "বাকী",
+      "overdue": "সময় উকলি যোৱা",
+      "noActionItems": "মুঠ কাৰ্য: 0"
+    },
+    "trends": {
+      "title": "বৈঠকৰ ধাৰা",
+      "subtitle": "দৈনিক / সাপ্তাহিক / মাহিলী",
+      "daily": "দৈনিক",
+      "weekly": "সাপ্তাহিক",
+      "monthly": "মাহিলী",
+      "totalSeries": "মুঠ বৈঠক",
+      "completedSeries": "সম্পূৰ্ণ",
+      "failedSeries": "সময় উকলি যোৱা",
+      "noTrends": "বৈঠকৰ ধাৰা: 0"
+    },
+    "insights": {
+      "title": "বৈঠকৰ অন্তৰ্দৃষ্টি",
+      "subtitle": "বৈঠকৰ অন্তৰ্দৃষ্টি",
+      "busiestDay": "বৈঠকৰ ধাৰা (দৈনিক)",
+      "busiestWeekday": "বৈঠকৰ ধাৰা (সাপ্তাহিক)",
+      "avgDuration": "মুঠ সময়কাল",
+      "mostActivePeriod": "বৈঠকৰ ধাৰা (মাহিলী)",
+      "totalDecisions": "বৈঠকৰ অন্তৰ্দৃষ্টি (1)",
+      "totalFollowUps": "বৈঠকৰ অন্তৰ্দৃষ্টি (2)",
+      "completionRate": "সম্পূৰ্ণ %",
+      "topActionMeetings": "মুঠ বৈঠক — মুঠ কাৰ্য",
+      "meetingsCount": "{{count}} মুঠ বৈঠক",
+      "tasksCount": "{{completed}} / {{total}} সম্পূৰ্ণ",
+      "noTopMeetings": "মুঠ কাৰ্য: 0"
+    },
+    "empty": {
+      "title": "বৈঠক বিশ্লেষণ: 0",
+      "body": "মুঠ বৈঠক / ফিল্টাৰ ৰিছেট কৰক",
+      "uploadCta": "মুঠ বৈঠক"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — বৈঠক বিশ্লেষণ",
+      "generatedOn": "বৈঠক বিশ্লেষণ",
+      "appliedFilters": "ফিল্টাৰ ৰিছেট কৰক",
+      "filterAllTime": "সকলো সময়",
+      "sectionOverview": "মুঠ বৈঠক",
+      "sectionDuration": "মুঠ সময়কাল",
+      "sectionActions": "মুঠ কাৰ্য",
+      "sectionTrends": "বৈঠকৰ ধাৰা",
+      "sectionInsights": "বৈঠকৰ অন্তৰ্দৃষ্টি",
+      "colMetric": "বৈঠক বিশ্লেষণ",
+      "colValue": "মুঠ কাৰ্য",
+      "colPeriod": "মাহিলী",
+      "colTotal": "মুঠ বৈঠক",
+      "colCompleted": "সম্পূৰ্ণ",
+      "colProcessing": "চলমান",
+      "colFailed": "সময় উকলি যোৱা"
+    },
+    "reportLoginRequired": "ব্যক্তিগত বিশ্লেষণ প্ৰতিবেদন সৃষ্টি আৰু ডাউনলোড কৰিবলৈ লগইন কৰক।"
   }
-}
+};
 
-export default as
+export default as;

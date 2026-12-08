@@ -347,12 +347,34 @@ class EmailResetAuthTests(unittest.TestCase):
                 self.client.post("/auth/forgot-password", json={"email": "riya@example.com"}).status_code,
                 200,
             )
+            # Immediate retry during cooldown is blocked (429) and keeps first token valid
+            blocked_res = self.client.post(
+                "/auth/forgot-password",
+                json={"email": "  RIYA@Example.com "},
+            )
+            self.assertEqual(blocked_res.status_code, 429)
+            self.assertEqual(len(captured_urls), 1)
+            first_token = parse_qs(urlparse(captured_urls[0]).query)["token"][0]
+            self.assertEqual(
+                self.client.get("/auth/reset-password/validate", params={"token": first_token}).status_code,
+                200,
+            )
+
+            # Simulate cooldown expiry so user can legitimately resend
+            past_str = (datetime.now(dt_timezone.utc).replace(tzinfo=None) - timedelta(seconds=5)).strftime(
+                "%Y-%m-%d %H:%M:%S"
+            )
+            conn = database.get_connection()
+            try:
+                conn.execute("UPDATE password_reset_cooldowns SET cooldown_until = ?", (past_str,))
+                conn.commit()
+            finally:
+                conn.close()
+
             self.assertEqual(
                 self.client.post("/auth/forgot-password", json={"email": "riya@example.com"}).status_code,
                 200,
             )
-
-        first_token = parse_qs(urlparse(captured_urls[0]).query)["token"][0]
         second_token = parse_qs(urlparse(captured_urls[1]).query)["token"][0]
 
         # Issuing a second reset request supersedes the first unused token
@@ -583,7 +605,17 @@ class EmailResetAuthTests(unittest.TestCase):
         self.assertIsNotNone(row["invalidated_at"])
         self.assertIsNone(row["used_at"])
 
-        # Port 465 SSL path uses SMTP_SSL cleanly
+        # Port 465 SSL path uses SMTP_SSL cleanly (expire prior cooldown first)
+        past_str = (datetime.now(dt_timezone.utc).replace(tzinfo=None) - timedelta(seconds=5)).strftime(
+            "%Y-%m-%d %H:%M:%S"
+        )
+        conn = database.get_connection()
+        try:
+            conn.execute("UPDATE password_reset_cooldowns SET cooldown_until = ?", (past_str,))
+            conn.commit()
+        finally:
+            conn.close()
+
         ssl_sent = []
         with (
             patch.dict(os.environ, {"SMTP_PORT": "465"}),
@@ -596,6 +628,107 @@ class EmailResetAuthTests(unittest.TestCase):
         self.assertEqual(res_ssl.status_code, 200)
         self.assertEqual(len(ssl_sent), 1)
         self.assertEqual(ssl_sent[0]["port"], 465)
+
+    def test_persistent_email_cooldown_survives_restarts_preserves_tokens_and_hides_registration_status(self):
+        user = user_repository.create_user(
+            name="Cooldown User",
+            email="cooldown.user@example.com",
+            preferred_language="en",
+            password_hash=auth.hash_password("InitialPass123!"),
+        )
+
+        sent_messages = []
+        with patch("app.email_service.smtplib.SMTP", new=self._mock_smtp_factory(sent_messages)):
+            # Registered email first request
+            reg_first = self.client.post(
+                "/auth/forgot-password",
+                json={"email": "cooldown.user@example.com"},
+            )
+            # Unknown email first request
+            unk_first = self.client.post(
+                "/auth/forgot-password",
+                json={"email": "unregistered.user@example.com"},
+            )
+
+            self.assertEqual(reg_first.status_code, 200)
+            self.assertEqual(unk_first.status_code, 200)
+            self.assertEqual(reg_first.json(), unk_first.json())
+            self.assertEqual(reg_first.json()["cooldown_seconds"], 60)
+            self.assertEqual(len(sent_messages), 1)
+
+            plain_body = sent_messages[0]["msg"].get_body(preferencelist=("plain",)).get_content()
+            match = re.search(r"http://localhost:5173/reset-password\?token=([^\s\"'<]+)", plain_body)
+            self.assertIsNotNone(match)
+            original_token = parse_qs(urlparse(match.group(0)).query)["token"][0]
+
+            # Repeated requests during cooldown (even with different casing/spaces) must NOT send or invalidate token
+            for attempt in ("cooldown.user@example.com", "  COOLDOWN.USER@EXAMPLE.COM "):
+                rep = self.client.post("/auth/forgot-password", json={"email": attempt})
+                self.assertEqual(rep.status_code, 429)
+                self.assertEqual(rep.json()["error_type"], "CooldownActive")
+                self.assertGreater(rep.json()["retry_after_seconds"], 0)
+                self.assertLessEqual(rep.json()["retry_after_seconds"], 60)
+                self.assertIn("retry-after", {k.lower() for k in rep.headers.keys()})
+
+            # Unknown email immediate retry gets identical 429 cooldown behavior
+            unk_rep = self.client.post(
+                "/auth/forgot-password",
+                json={"email": "unregistered.user@example.com"},
+            )
+            self.assertEqual(unk_rep.status_code, 429)
+            self.assertEqual(unk_rep.json()["error_type"], "CooldownActive")
+            self.assertGreater(unk_rep.json()["retry_after_seconds"], 0)
+            self.assertEqual(len(sent_messages), 1)
+
+            # Simulate backend restart with a brand new FastAPI instance backed by the same SQLite DB
+            restarted_client = TestClient(
+                api_module.create_app(enable_scheduler=False, rate_limit_enabled=False),
+                raise_server_exceptions=False,
+            )
+            after_restart = restarted_client.post(
+                "/auth/forgot-password",
+                json={"email": "cooldown.user@example.com"},
+            )
+            self.assertEqual(after_restart.status_code, 429)
+            self.assertEqual(len(sent_messages), 1)
+
+            # First issued reset link MUST still be valid during/after blocked attempts
+            self.assertEqual(
+                restarted_client.get(
+                    "/auth/reset-password/validate",
+                    params={"token": original_token},
+                ).status_code,
+                200,
+            )
+
+            # Backdate cooldown expiry -> next resend dispatches email and starts a fresh cooldown
+            past_str = (datetime.now(dt_timezone.utc).replace(tzinfo=None) - timedelta(seconds=5)).strftime(
+                "%Y-%m-%d %H:%M:%S"
+            )
+            conn = database.get_connection()
+            try:
+                conn.execute("UPDATE password_reset_cooldowns SET cooldown_until = ?", (past_str,))
+                conn.commit()
+            finally:
+                conn.close()
+
+            resend_ok = restarted_client.post(
+                "/auth/forgot-password",
+                json={"email": "cooldown.user@example.com"},
+            )
+            self.assertEqual(resend_ok.status_code, 200)
+            self.assertEqual(resend_ok.json()["cooldown_seconds"], 60)
+            self.assertEqual(len(sent_messages), 2)
+            # Immediate retry right after resend is blocked again
+            self.assertEqual(
+                restarted_client.post(
+                    "/auth/forgot-password",
+                    json={"email": "cooldown.user@example.com"},
+                ).status_code,
+                429,
+            )
+            self.assertEqual(len(sent_messages), 2)
+            self.assertIsNotNone(user_repository.get_user_by_id(user["id"]))
 
 
 if __name__ == "__main__":

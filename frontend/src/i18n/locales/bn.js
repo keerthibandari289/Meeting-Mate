@@ -47,7 +47,9 @@ const bn = {
     "errorTitle": "পৃষ্ঠা লোড করতে ব্যর্থ",
     "errorFallback": "এই পৃষ্ঠাটি লোড করা যায়নি।",
     "tryAgain": "আবার চেষ্টা করুন",
-    "reloadApp": "অ্যাপ রিলোড করুন"
+    "reloadApp": "অ্যাপ রিলোড করুন",
+    "analytics": "মিটিং অ্যানালিটিক্স",
+    "reminders": "রিমাইন্ডার"
   },
   "nav": {
     "primaryNavigation": "প্রাথমিক নেভিগেশন",
@@ -61,7 +63,10 @@ const bn = {
     "openMenu": "নেভিগেশন মেনু খুলুন",
     "closeMenu": "নেভিগেশন মেনু বন্ধ করুন",
     "authenticatedUser": "প্রমাণীকৃত ব্যবহারকারী",
-    "account": "অ্যাকাউন্ট"
+    "account": "অ্যাকাউন্ট",
+    "analytics": "মিটিং অ্যানালিটিক্স",
+    "reminders": "রিমাইন্ডার",
+    "loginButton": "লগইন"
   },
   "topbar": {
     "apiConnected": "API সংযুক্ত",
@@ -146,7 +151,10 @@ const bn = {
       "invalidOrExpiredToken": "এই পাসওয়ার্ড রিসেট লিংকটি অবৈধ বা মেয়াদোত্তীর্ণ।",
       "requestNewLink": "নতুন রিসেট লিংকের অনুরোধ করুন",
       "resetErrorFallback": "পাসওয়ার্ড আপডেট করা যায়নি। একটি নতুন লিংকের অনুরোধ করে আবার চেষ্টা করুন।",
-      "resetSuccess": "পাসওয়ার্ড সফলভাবে আপডেট হয়েছে। আপনার নতুন পাসওয়ার্ড দিয়ে সাইন ইন করুন।"
+      "resetSuccess": "পাসওয়ার্ড সফলভাবে আপডেট হয়েছে। আপনার নতুন পাসওয়ার্ড দিয়ে সাইন ইন করুন।",
+      "resendLinkSubmit": "রিসেট লিংক আবার পাঠান",
+      "resendLinkIn": "{{seconds}} সেকেন্ডে আবার পাঠান",
+      "resendAvailableIn": "{{seconds}} সেকেন্ড পরে আবার পাঠানো যাবে"
     },
     "notices": {
       "sessionExpired": "আপনার সেশন মেয়াদোত্তীর্ণ হয়েছে। অনুগ্রহ করে আবার সাইন ইন করুন।",
@@ -192,15 +200,16 @@ const bn = {
     "recentMeetingsTitle": "সাম্প্রতিক মিটিংসমূহ",
     "recentMeetingsSubtitle": "আপনার ওয়ার্কস্পেস থেকে সর্বশেষ রেকর্ডিং",
     "viewAll": "সব দেখুন",
-    "noMeetingsTitle": "এখনো কোনো মিটিং নেই",
+    "noMeetingsTitle": "এখনও কোনো মিটিং আপলোড করা হয়নি।",
     "noMeetingsBody": "ট্রান্সক্রিপ্ট, সারসংক্ষেপ এবং করণীয় তালিকা তৈরি করতে একটি অডিও রেকর্ডিং আপলোড করুন।",
     "recentActivityTitle": "সাম্প্রতিক কার্যকলাপ",
     "recentActivitySubtitle": "সাম্প্রতিক মিটিং এবং নিষ্কাশিত করণীয় বিষয়",
-    "noActivityTitle": "এখনো কোনো সাম্প্রতিক কার্যকলাপ নেই",
+    "noActivityTitle": "কোনো সাম্প্রতিক কার্যকলাপ নেই।",
     "noActivityBody": "আপনার প্রথম মিটিং আপলোড বা প্রক্রিয়া করার পরে কার্যকলাপ এখানে দেখা যাবে।",
     "activityMeetingSubtitle": "মিটিং • {{date}}",
     "activityActionFrom": "{{title}} থেকে করণীয় বিষয়",
-    "activityActionMeeting": "করণীয় বিষয় • মিটিং #{{id}}"
+    "activityActionMeeting": "করণীয় বিষয় • মিটিং #{{id}}",
+    "welcomeGuest": "Meeting Mate-এ স্বাগতম"
   },
   "meetings": {
     "heading": "আপনার মিটিংসমূহ",
@@ -308,7 +317,8 @@ const bn = {
       "emptyFile": "নির্বাচিত অডিও ফাইলটি খালি (০ বাইট)।",
       "exceedsLimit": "ফাইলের আকার ({{size}}) ১ GB (১,০০০,০০০,০০০ বাইট) ব্যাকএন্ড সীমা অতিক্রম করেছে।",
       "invalidHeader": "ফাইল হেডারটি বৈধ {{format}} রেকর্ডিংয়ের সাথে মেলে না।"
-    }
+    },
+    "loginRequired": "মিটিং রেকর্ডিং আপলোড ও প্রসেস করতে অনুগ্রহ করে লগ ইন করুন।"
   },
   "meetingDetails": {
     "backToMeetings": "মিটিংসমূহে ফিরে যান",
@@ -675,7 +685,8 @@ const bn = {
       "validDateError": "অনুগ্রহ করে একটি বৈধ ইভেন্ট তারিখ (YYYY-MM-DD) নির্বাচন করুন।",
       "timesRequiredError": "শুরু ও শেষের সময় প্রয়োজন।",
       "endAfterStartError": "শেষের সময় শুরুর সময়ের পরে হতে হবে।"
-    }
+    },
+    "loginRequired": "আপনার ক্যালেন্ডার ইভেন্ট পরিচালনা করতে অনুগ্রহ করে লগ ইন করুন।"
   },
   "notifications": {
     "title": "বিজ্ঞপ্তি, রিমাইন্ডার ও ফলো-আপ",
@@ -808,7 +819,8 @@ const bn = {
       "setReminder": "রিমাইন্ডার সেট করুন",
       "prefillTitle": "ফলো-আপ: {{snippet}}",
       "prefillMessage": "{{meeting}}-এর জন্য ফলো-আপ: {{description}}"
-    }
+    },
+    "loginRequired": "নোটিফিকেশন ও রিমাইন্ডার পরিচালনা করতে লগ ইন করুন।"
   },
   "settings": {
     "title": "অ্যাকাউন্ট ও ভাষার পছন্দসমূহ",
@@ -838,8 +850,12 @@ const bn = {
       "confirmNewPasswordPlaceholder": "নতুন পাসওয়ার্ডটি আবার লিখুন",
       "updatePasswordButton": "পাসওয়ার্ড আপডেট করুন",
       "passwordSaved": "পাসওয়ার্ড সফলভাবে আপডেট হয়েছে।",
-      "passwordError": "পাসওয়ার্ড আপডেট করা যায়নি।"
-    }
+      "passwordError": "পাসওয়ার্ড আপডেট করা যায়নি।",
+      "loginRequired": "পাসওয়ার্ড আপডেট করতে লগ ইন করুন।"
+    },
+    "loginRequired": "আপনার অ্যাকাউন্ট সেটিংস সংরক্ষণ করতে লগ ইন করুন।",
+    "guestProfileTitle": "সাইন ইন করা নেই",
+    "guestProfileSubtitle": "আপনার অ্যাকাউন্ট পরিচালনা করতে সাইডবারের লগইন বোতাম ব্যবহার করুন।"
   },
   "languageSelect": {
     "defaultLabel": "লক্ষ্য ভাষা",
@@ -856,7 +872,154 @@ const bn = {
     "defaultBadge": "মডিউল শেল প্রস্তুত",
     "defaultAction": "ড্যাশবোর্ডে ফিরে যান",
     "endpointsHeading": "সংযুক্ত ব্যাকএন্ড এন্ডপয়েন্ট (সার্ভিস লেয়ার কনফিগার করা হয়েছে)"
+  },
+  "assistant": {
+    "windowTitle": "Meeting Mate AI সহকারী",
+    "launcherAria": "Meeting Mate AI সহকারী খুলুন",
+    "onlineStatus": "অনলাইন",
+    "clearButton": "কথোপকথন মুছুন",
+    "minimizeButton": "সহকারী ছোট করুন",
+    "closeButton": "সহকারী বন্ধ করুন",
+    "welcomeMessage": "হ্যালো! আমি আপনার Meeting Mate AI সহকারী। আপনার আগের মিটিংগুলো সম্পর্কে যেকোনো প্রশ্ন করুন!",
+    "inputPlaceholder": "আপনার মিটিং সম্পর্কে জিজ্ঞাসা করুন...",
+    "inputAria": "আপনার মিটিং সম্পর্কে জিজ্ঞাসা করুন",
+    "sendButton": "বার্তা পাঠান",
+    "loadingReply": "আপনার মিটিং অনুসন্ধান করে উত্তর তৈরি করা হচ্ছে...",
+    "errorFallback": "এই মুহূর্তে উত্তর পাওয়া যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+    "emptyAnswerFallback": "আপনার সংরক্ষিত মিটিংগুলোতে এই তথ্য খুঁজে পাইনি।",
+    "suggestionsHeading": "জিজ্ঞাসা করে দেখুন",
+    "suggestions": {
+      "summarize": "আমার আগের মিটিংগুলোর সারসংক্ষেপ দিন।",
+      "pendingActions": "বাকি থাকা সব অ্যাকশন আইটেম দেখান।",
+      "lastDecisions": "আমার শেষ মিটিংয়ে কী কী সিদ্ধান্ত নেওয়া হয়েছিল?"
+    },
+    "sources": {
+      "heading": "উৎসসমূহ",
+      "types": {
+        "summary": "মিটিং সারসংক্ষেপ",
+        "transcript": "ট্রান্সক্রিপ্ট",
+        "decision": "সিদ্ধান্ত",
+        "action_item": "অ্যাকশন আইটেম",
+        "follow_up": "ফলো-আপ",
+        "translation": "অনুবাদ",
+        "suggestion": "AI পরামর্শ"
+      }
+    },
+    "loginRequired": "AI অ্যাসিস্ট্যান্টকে প্রশ্ন করতে লগ ইন করুন।"
+  },
+  "analytics": {
+    "badge": "বিশ্লেষণ কেন্দ্র",
+    "title": "মিটিং অ্যানালিটিক্স",
+    "subtitle": "মিটিং অ্যানালিটিক্স — মোট মিটিং, মোট সময়কাল, মোট করণীয়",
+    "downloadReport": "অ্যানালিটিক্স রিপোর্ট ডাউনলোড করুন",
+    "downloadingReport": "অ্যানালিটিক্স রিপোর্ট ডাউনলোড করুন...",
+    "reportReady": "অ্যানালিটিক্স রিপোর্ট ডাউনলোড করুন (PDF)",
+    "reportFailed": "অ্যানালিটিক্স রিপোর্ট ডাউনলোড করুন - Retry",
+    "loadErrorTitle": "মিটিং অ্যানালিটিক্স",
+    "filters": {
+      "title": "মিটিং অ্যানালিটিক্স",
+      "rangeLabel": "সর্বকালের",
+      "presets": {
+        "7d": "গত ৭ দিন",
+        "30d": "গত ৩০ দিন",
+        "3m": "গত ৩ মাস",
+        "6m": "গত ৬ মাস",
+        "all": "সর্বকালের"
+      },
+      "startDate": "গত ৭ দিন",
+      "endDate": "গত ৩০ দিন",
+      "status": "সম্পন্ন / বাকি",
+      "statusAll": "সর্বকালের",
+      "search": "মিটিং অ্যানালিটিক্স",
+      "searchPlaceholder": "মিটিং অ্যানালিটিক্স...",
+      "reset": "ফিল্টার রিসেট করুন",
+      "invalidRange": "গত ৭ দিন > গত ৩০ দিন"
+    },
+    "cards": {
+      "totalMeetings": "মোট মিটিং",
+      "completedMeetings": "সম্পন্ন মিটিং",
+      "processingMeetings": "চলমান",
+      "failedMeetings": "মেয়াদোত্তীর্ণ",
+      "totalDuration": "মোট সময়কাল",
+      "totalActionItems": "মোট করণীয়",
+      "completedActionItems": "সম্পন্ন (মোট করণীয়)",
+      "pendingActionItems": "বাকি (মোট করণীয়)"
+    },
+    "duration": {
+      "title": "মিটিং অ্যানালিটিক্স — মোট সময়কাল",
+      "subtitle": "মোট সময়কাল",
+      "totalLabel": "মোট সময়কাল",
+      "averageLabel": "মোট সময়কাল (Avg)",
+      "longestLabel": "মোট সময়কাল (Max)",
+      "shortestLabel": "মোট সময়কাল (Min)",
+      "noDurationData": "মোট সময়কাল: 0",
+      "chartAvg": "মোট সময়কাল (Avg)",
+      "chartTotal": "মোট সময়কাল",
+      "chartMeetingsCount": "{{count}} মোট মিটিং"
+    },
+    "actions": {
+      "title": "মোট করণীয়",
+      "subtitle": "সম্পন্ন, চলমান, বাকি, মেয়াদোত্তীর্ণ",
+      "completionRate": "সম্পন্ন %",
+      "donutTitle": "সম্পন্ন / বাকি",
+      "barTitle": "সম্পন্ন vs বাকি",
+      "completed": "সম্পন্ন",
+      "inProgress": "চলমান",
+      "pending": "বাকি",
+      "overdue": "মেয়াদোত্তীর্ণ",
+      "noActionItems": "মোট করণীয়: 0"
+    },
+    "trends": {
+      "title": "মিটিং প্রবণতা",
+      "subtitle": "দৈনিক / সাপ্তাহিক / মাসিক",
+      "daily": "দৈনিক",
+      "weekly": "সাপ্তাহিক",
+      "monthly": "মাসিক",
+      "totalSeries": "মোট মিটিং",
+      "completedSeries": "সম্পন্ন",
+      "failedSeries": "মেয়াদোত্তীর্ণ",
+      "noTrends": "মিটিং প্রবণতা: 0"
+    },
+    "insights": {
+      "title": "মিটিং অন্তর্দৃষ্টি",
+      "subtitle": "মিটিং অন্তর্দৃষ্টি",
+      "busiestDay": "মিটিং প্রবণতা (দৈনিক)",
+      "busiestWeekday": "মিটিং প্রবণতা (সাপ্তাহিক)",
+      "avgDuration": "মোট সময়কাল",
+      "mostActivePeriod": "মিটিং প্রবণতা (মাসিক)",
+      "totalDecisions": "মিটিং অন্তর্দৃষ্টি (1)",
+      "totalFollowUps": "মিটিং অন্তর্দৃষ্টি (2)",
+      "completionRate": "সম্পন্ন %",
+      "topActionMeetings": "মোট মিটিং — মোট করণীয়",
+      "meetingsCount": "{{count}} মোট মিটিং",
+      "tasksCount": "{{completed}} / {{total}} সম্পন্ন",
+      "noTopMeetings": "মোট করণীয়: 0"
+    },
+    "empty": {
+      "title": "মিটিং অ্যানালিটিক্স: 0",
+      "body": "মোট মিটিং / ফিল্টার রিসেট করুন",
+      "uploadCta": "মোট মিটিং"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — মিটিং অ্যানালিটিক্স",
+      "generatedOn": "মিটিং অ্যানালিটিক্স",
+      "appliedFilters": "ফিল্টার রিসেট করুন",
+      "filterAllTime": "সর্বকালের",
+      "sectionOverview": "মোট মিটিং",
+      "sectionDuration": "মোট সময়কাল",
+      "sectionActions": "মোট করণীয়",
+      "sectionTrends": "মিটিং প্রবণতা",
+      "sectionInsights": "মিটিং অন্তর্দৃষ্টি",
+      "colMetric": "মিটিং অ্যানালিটিক্স",
+      "colValue": "মোট করণীয়",
+      "colPeriod": "মাসিক",
+      "colTotal": "মোট মিটিং",
+      "colCompleted": "সম্পন্ন",
+      "colProcessing": "চলমান",
+      "colFailed": "মেয়াদোত্তীর্ণ"
+    },
+    "reportLoginRequired": "ব্যক্তিগত অ্যানালিটিক্স রিপোর্ট তৈরি ও ডাউনলোড করতে লগ ইন করুন।"
   }
-}
+};
 
-export default bn
+export default bn;

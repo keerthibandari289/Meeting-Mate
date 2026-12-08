@@ -47,7 +47,9 @@ const fa = {
     "errorTitle": "بارگذاری صفحه ناموفق بود",
     "errorFallback": "بارگذاری این صفحه ممکن نشد.",
     "tryAgain": "تلاش مجدد",
-    "reloadApp": "بارگذاری مجدد برنامه"
+    "reloadApp": "بارگذاری مجدد برنامه",
+    "analytics": "تحلیل جلسات",
+    "reminders": "یادآورها"
   },
   "nav": {
     "primaryNavigation": "ناوبری اصلی",
@@ -61,7 +63,10 @@ const fa = {
     "openMenu": "باز کردن منوی ناوبری",
     "closeMenu": "بستن منوی ناوبری",
     "authenticatedUser": "کاربر احراز هویت شده",
-    "account": "حساب کاربری"
+    "account": "حساب کاربری",
+    "analytics": "تحلیل جلسات",
+    "reminders": "یادآورها",
+    "loginButton": "ورود"
   },
   "topbar": {
     "apiConnected": "API متصل است",
@@ -146,7 +151,10 @@ const fa = {
       "invalidOrExpiredToken": "این پیوند بازنشانی رمز عبور نامعتبر یا منقضی شده است.",
       "requestNewLink": "درخواست پیوند جدید",
       "resetErrorFallback": "به‌روزرسانی رمز عبور انجام نشد. پیوند جدیدی درخواست کنید و دوباره تلاش کنید.",
-      "resetSuccess": "رمز عبور با موفقیت به‌روزرسانی شد. با رمز عبور جدید خود وارد شوید."
+      "resetSuccess": "رمز عبور با موفقیت به‌روزرسانی شد. با رمز عبور جدید خود وارد شوید.",
+      "resendLinkSubmit": "ارسال مجدد پیوند بازنشانی",
+      "resendLinkIn": "ارسال مجدد در {{seconds}} ثانیه",
+      "resendAvailableIn": "امکان ارسال مجدد در {{seconds}} ثانیه آینده"
     },
     "notices": {
       "sessionExpired": "نشست شما منقضی شده است. لطفاً دوباره وارد شوید.",
@@ -192,15 +200,16 @@ const fa = {
     "recentMeetingsTitle": "جلسات اخیر",
     "recentMeetingsSubtitle": "جدیدترین ضبط‌ها از فضای کاری شما",
     "viewAll": "مشاهده همه",
-    "noMeetingsTitle": "هنوز جلسه‌ای وجود ندارد",
+    "noMeetingsTitle": "هنوز هیچ جلسه‌ای بارگذاری نشده است.",
     "noMeetingsBody": "برای تولید متن، خلاصه و موارد اقدام، یک ضبط صوتی بارگذاری کنید.",
     "recentActivityTitle": "فعالیت‌های اخیر",
     "recentActivitySubtitle": "جلسات اخیر و موارد اقدام استخراج‌شده",
-    "noActivityTitle": "هنوز فعالیت اخیری وجود ندارد",
+    "noActivityTitle": "فعالیت اخیری وجود ندارد.",
     "noActivityBody": "پس از بارگذاری یا پردازش اولین جلسه، فعالیت در اینجا نمایش داده می‌شود.",
     "activityMeetingSubtitle": "جلسه • {{date}}",
     "activityActionFrom": "مورد اقدام از {{title}}",
-    "activityActionMeeting": "مورد اقدام • جلسه #{{id}}"
+    "activityActionMeeting": "مورد اقدام • جلسه #{{id}}",
+    "welcomeGuest": "به Meeting Mate خوش آمدید"
   },
   "meetings": {
     "heading": "جلسات شما",
@@ -308,7 +317,8 @@ const fa = {
       "emptyFile": "فایل صوتی انتخاب‌شده خالی است (0 بایت).",
       "exceedsLimit": "اندازه فایل ({{size}}) از حد مجاز سرور 1 GB (1,000,000,000 بایت) بیشتر است.",
       "invalidHeader": "سرآیند فایل با یک ضبط معتبر {{format}} مطابقت ندارد."
-    }
+    },
+    "loginRequired": "لطفاً برای بارگذاری و پردازش فایل‌های جلسه وارد شوید."
   },
   "meetingDetails": {
     "backToMeetings": "بازگشت به جلسات",
@@ -675,7 +685,8 @@ const fa = {
       "validDateError": "لطفاً یک تاریخ رویداد معتبر (YYYY-MM-DD) انتخاب کنید.",
       "timesRequiredError": "ساعت شروع و پایان الزامی است.",
       "endAfterStartError": "ساعت پایان باید پس از ساعت شروع باشد."
-    }
+    },
+    "loginRequired": "لطفاً برای مدیریت رویدادهای تقویم وارد شوید."
   },
   "notifications": {
     "title": "اعلان‌ها، یادآورها و پیگیری‌ها",
@@ -808,7 +819,8 @@ const fa = {
       "setReminder": "تنظیم یادآور",
       "prefillTitle": "پیگیری: {{snippet}}",
       "prefillMessage": "پیگیری برای {{meeting}}: {{description}}"
-    }
+    },
+    "loginRequired": "لطفاً برای مدیریت اعلان‌ها و یادآورها وارد شوید."
   },
   "settings": {
     "title": "تنظیمات حساب و زبان",
@@ -838,8 +850,12 @@ const fa = {
       "confirmNewPasswordPlaceholder": "رمز عبور جدید را دوباره وارد کنید",
       "updatePasswordButton": "به‌روزرسانی رمز عبور",
       "passwordSaved": "رمز عبور با موفقیت به‌روزرسانی شد.",
-      "passwordError": "امکان به‌روزرسانی رمز عبور وجود ندارد."
-    }
+      "passwordError": "امکان به‌روزرسانی رمز عبور وجود ندارد.",
+      "loginRequired": "لطفاً برای به‌روزرسانی رمز عبور وارد شوید."
+    },
+    "loginRequired": "لطفاً برای ذخیره تنظیمات حساب وارد شوید.",
+    "guestProfileTitle": "وارد نشده‌اید",
+    "guestProfileSubtitle": "از دکمه ورود در نوار کناری برای دسترسی به حساب خود استفاده کنید."
   },
   "languageSelect": {
     "defaultLabel": "زبان مقصد",
@@ -856,7 +872,154 @@ const fa = {
     "defaultBadge": "پوسته ماژول آماده است",
     "defaultAction": "بازگشت به داشبورد",
     "endpointsHeading": "نقاط پایانی متصل سرور (لایه سرویس پیکربندی شده است)"
+  },
+  "assistant": {
+    "windowTitle": "دستیار هوش مصنوعی Meeting Mate",
+    "launcherAria": "باز کردن دستیار هوش مصنوعی Meeting Mate",
+    "onlineStatus": "آنلاین",
+    "clearButton": "پاک کردن گفتگو",
+    "minimizeButton": "کوچک کردن دستیار",
+    "closeButton": "بستن دستیار",
+    "welcomeMessage": "سلام! من دستیار هوش مصنوعی Meeting Mate هستم. هر سؤالی درباره جلسات قبلی خود دارید بپرسید!",
+    "inputPlaceholder": "درباره جلسات خود بپرسید...",
+    "inputAria": "درباره جلسات خود بپرسید",
+    "sendButton": "ارسال پیام",
+    "loadingReply": "در حال جستجو در جلسات و تولید پاسخ...",
+    "errorFallback": "در حال حاضر امکان دریافت پاسخ وجود ندارد. لطفاً دوباره تلاش کنید.",
+    "emptyAnswerFallback": "این اطلاعات در جلسات ذخیره‌شده شما پیدا نشد.",
+    "suggestionsHeading": "نمونه پرسش‌ها",
+    "suggestions": {
+      "summarize": "جلسات قبلی من را خلاصه کن.",
+      "pendingActions": "همه موارد اقدام در انتظار را نشان بده.",
+      "lastDecisions": "در آخرین جلسه چه تصمیماتی گرفته شد؟"
+    },
+    "sources": {
+      "heading": "منابع",
+      "types": {
+        "summary": "خلاصه جلسه",
+        "transcript": "رونوشت",
+        "decision": "تصمیم",
+        "action_item": "مورد اقدام",
+        "follow_up": "پیگیری",
+        "translation": "ترجمه",
+        "suggestion": "پیشنهاد هوش مصنوعی"
+      }
+    },
+    "loginRequired": "لطفاً برای پرسیدن از دستیار هوشمند Meeting Mate وارد شوید."
+  },
+  "analytics": {
+    "badge": "مرکز تحلیل",
+    "title": "تحلیل جلسات",
+    "subtitle": "تحلیل جلسات — کل جلسات, مدت‌زمان کل, موارد اقدام",
+    "downloadReport": "دانلود گزارش تحلیل",
+    "downloadingReport": "دانلود گزارش تحلیل...",
+    "reportReady": "دانلود گزارش تحلیل (PDF)",
+    "reportFailed": "دانلود گزارش تحلیل - Retry",
+    "loadErrorTitle": "تحلیل جلسات",
+    "filters": {
+      "title": "تحلیل جلسات",
+      "rangeLabel": "همه زمان‌ها",
+      "presets": {
+        "7d": "۷ روز گذشته",
+        "30d": "۳۰ روز گذشته",
+        "3m": "۳ ماه گذشته",
+        "6m": "۶ ماه گذشته",
+        "all": "همه زمان‌ها"
+      },
+      "startDate": "۷ روز گذشته",
+      "endDate": "۳۰ روز گذشته",
+      "status": "تکمیل‌شده / در انتظار",
+      "statusAll": "همه زمان‌ها",
+      "search": "تحلیل جلسات",
+      "searchPlaceholder": "تحلیل جلسات...",
+      "reset": "بازنشانی فیلترها",
+      "invalidRange": "۷ روز گذشته > ۳۰ روز گذشته"
+    },
+    "cards": {
+      "totalMeetings": "کل جلسات",
+      "completedMeetings": "جلسات تکمیل‌شده",
+      "processingMeetings": "در حال انجام",
+      "failedMeetings": "عقب‌افتاده",
+      "totalDuration": "مدت‌زمان کل",
+      "totalActionItems": "موارد اقدام",
+      "completedActionItems": "تکمیل‌شده (موارد اقدام)",
+      "pendingActionItems": "در انتظار (موارد اقدام)"
+    },
+    "duration": {
+      "title": "تحلیل جلسات — مدت‌زمان کل",
+      "subtitle": "مدت‌زمان کل",
+      "totalLabel": "مدت‌زمان کل",
+      "averageLabel": "مدت‌زمان کل (Avg)",
+      "longestLabel": "مدت‌زمان کل (Max)",
+      "shortestLabel": "مدت‌زمان کل (Min)",
+      "noDurationData": "مدت‌زمان کل: 0",
+      "chartAvg": "مدت‌زمان کل (Avg)",
+      "chartTotal": "مدت‌زمان کل",
+      "chartMeetingsCount": "{{count}} کل جلسات"
+    },
+    "actions": {
+      "title": "موارد اقدام",
+      "subtitle": "تکمیل‌شده, در حال انجام, در انتظار, عقب‌افتاده",
+      "completionRate": "تکمیل‌شده %",
+      "donutTitle": "تکمیل‌شده / در انتظار",
+      "barTitle": "تکمیل‌شده vs در انتظار",
+      "completed": "تکمیل‌شده",
+      "inProgress": "در حال انجام",
+      "pending": "در انتظار",
+      "overdue": "عقب‌افتاده",
+      "noActionItems": "موارد اقدام: 0"
+    },
+    "trends": {
+      "title": "روند جلسات",
+      "subtitle": "روزانه / هفتگی / ماهانه",
+      "daily": "روزانه",
+      "weekly": "هفتگی",
+      "monthly": "ماهانه",
+      "totalSeries": "کل جلسات",
+      "completedSeries": "تکمیل‌شده",
+      "failedSeries": "عقب‌افتاده",
+      "noTrends": "روند جلسات: 0"
+    },
+    "insights": {
+      "title": "بینش جلسات",
+      "subtitle": "بینش جلسات",
+      "busiestDay": "روند جلسات (روزانه)",
+      "busiestWeekday": "روند جلسات (هفتگی)",
+      "avgDuration": "مدت‌زمان کل",
+      "mostActivePeriod": "روند جلسات (ماهانه)",
+      "totalDecisions": "بینش جلسات (1)",
+      "totalFollowUps": "بینش جلسات (2)",
+      "completionRate": "تکمیل‌شده %",
+      "topActionMeetings": "کل جلسات — موارد اقدام",
+      "meetingsCount": "{{count}} کل جلسات",
+      "tasksCount": "{{completed}} / {{total}} تکمیل‌شده",
+      "noTopMeetings": "موارد اقدام: 0"
+    },
+    "empty": {
+      "title": "تحلیل جلسات: 0",
+      "body": "کل جلسات / بازنشانی فیلترها",
+      "uploadCta": "کل جلسات"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — تحلیل جلسات",
+      "generatedOn": "تحلیل جلسات",
+      "appliedFilters": "بازنشانی فیلترها",
+      "filterAllTime": "همه زمان‌ها",
+      "sectionOverview": "کل جلسات",
+      "sectionDuration": "مدت‌زمان کل",
+      "sectionActions": "موارد اقدام",
+      "sectionTrends": "روند جلسات",
+      "sectionInsights": "بینش جلسات",
+      "colMetric": "تحلیل جلسات",
+      "colValue": "موارد اقدام",
+      "colPeriod": "ماهانه",
+      "colTotal": "کل جلسات",
+      "colCompleted": "تکمیل‌شده",
+      "colProcessing": "در حال انجام",
+      "colFailed": "عقب‌افتاده"
+    },
+    "reportLoginRequired": "لطفاً برای ایجاد و دانلود گزارش‌های تحلیل خصوصی وارد شوید."
   }
-}
+};
 
-export default fa
+export default fa;

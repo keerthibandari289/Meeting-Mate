@@ -47,7 +47,9 @@ const pa = {
     "errorTitle": "ਪੰਨਾ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ",
     "errorFallback": "ਇਹ ਪੰਨਾ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ।",
     "tryAgain": "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
-    "reloadApp": "ਐਪ ਰੀਲੋਡ ਕਰੋ"
+    "reloadApp": "ਐਪ ਰੀਲੋਡ ਕਰੋ",
+    "analytics": "ਮੀਟਿੰਗ ਵਿਸ਼ਲੇਸ਼ਣ",
+    "reminders": "ਰੀਮਾਈਂਡਰ"
   },
   "nav": {
     "primaryNavigation": "ਮੁੱਖ ਨੈਵੀਗੇਸ਼ਨ",
@@ -61,7 +63,10 @@ const pa = {
     "openMenu": "ਨੈਵੀਗੇਸ਼ਨ ਮੀਨੂ ਖੋਲ੍ਹੋ",
     "closeMenu": "ਨੈਵੀਗੇਸ਼ਨ ਮੀਨੂ ਬੰਦ ਕਰੋ",
     "authenticatedUser": "ਪ੍ਰਮਾਣਿਤ ਵਰਤੋਂਕਾਰ",
-    "account": "ਖਾਤਾ"
+    "account": "ਖਾਤਾ",
+    "analytics": "ਮੀਟਿੰਗ ਵਿਸ਼ਲੇਸ਼ਣ",
+    "reminders": "ਰੀਮਾਈਂਡਰ",
+    "loginButton": "ਲੌਗਇਨ"
   },
   "topbar": {
     "apiConnected": "API ਕਨੈਕਟ ਹੈ",
@@ -146,7 +151,10 @@ const pa = {
       "invalidOrExpiredToken": "ਇਹ ਪਾਸਵਰਡ ਰੀਸੈਟ ਲਿੰਕ ਅਵੈਧ ਹੈ ਜਾਂ ਇਸਦੀ ਮਿਆਦ ਪੁੱਗ ਗਈ ਹੈ।",
       "requestNewLink": "ਨਵੇਂ ਰੀਸੈਟ ਲਿੰਕ ਦੀ ਬੇਨਤੀ ਕਰੋ",
       "resetErrorFallback": "ਪਾਸਵਰਡ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਨਵਾਂ ਲਿੰਕ ਮੰਗੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-      "resetSuccess": "ਪਾਸਵਰਡ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋ ਗਿਆ। ਆਪਣੇ ਨਵੇਂ ਪਾਸਵਰਡ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।"
+      "resetSuccess": "ਪਾਸਵਰਡ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋ ਗਿਆ। ਆਪਣੇ ਨਵੇਂ ਪਾਸਵਰਡ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।",
+      "resendLinkSubmit": "ਰੀਸੈੱਟ ਲਿੰਕ ਦੁਬਾਰਾ ਭੇਜੋ",
+      "resendLinkIn": "{{seconds}} ਸਕਿੰਟਾਂ ਵਿੱਚ ਲਿੰਕ ਦੁਬਾਰਾ ਭੇਜੋ",
+      "resendAvailableIn": "{{seconds}} ਸਕਿੰਟਾਂ ਵਿੱਚ ਦੁਬਾਰਾ ਭੇਜਿਆ ਜਾ ਸਕਦਾ ਹੈ"
     },
     "notices": {
       "sessionExpired": "ਤੁਹਾਡਾ ਸੈਸ਼ਨ ਸਮਾਪਤ ਹੋ ਗਿਆ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਸਾਈਨ ਇਨ ਕਰੋ।",
@@ -192,15 +200,16 @@ const pa = {
     "recentMeetingsTitle": "ਹਾਲੀਆ ਮੀਟਿੰਗਾਂ",
     "recentMeetingsSubtitle": "ਤੁਹਾਡੇ ਕਾਰਜ-ਖੇਤਰ ਤੋਂ ਤਾਜ਼ਾ ਰਿਕਾਰਡਿੰਗਾਂ",
     "viewAll": "ਸਭ ਦੇਖੋ",
-    "noMeetingsTitle": "ਅਜੇ ਕੋਈ ਮੀਟਿੰਗ ਨਹੀਂ",
+    "noMeetingsTitle": "ਅਜੇ ਤੱਕ ਕੋਈ ਮੀਟਿੰਗ ਅੱਪਲੋਡ ਨਹੀਂ ਕੀਤੀ ਗਈ।",
     "noMeetingsBody": "ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ, ਸਾਰਾਂਸ਼ ਅਤੇ ਕਾਰਜ ਆਈਟਮਾਂ ਬਣਾਉਣ ਲਈ ਆਡੀਓ ਰਿਕਾਰਡਿੰਗ ਅੱਪਲੋਡ ਕਰੋ।",
     "recentActivityTitle": "ਹਾਲੀਆ ਗਤੀਵਿਧੀ",
     "recentActivitySubtitle": "ਹਾਲੀਆ ਮੀਟਿੰਗਾਂ ਅਤੇ ਕੱਢੇ ਗਏ ਕਾਰਜ ਆਈਟਮ",
-    "noActivityTitle": "ਅਜੇ ਕੋਈ ਹਾਲੀਆ ਗਤੀਵਿਧੀ ਨਹੀਂ",
+    "noActivityTitle": "ਕੋਈ ਤਾਜ਼ਾ ਗਤੀਵਿਧੀ ਨਹੀਂ।",
     "noActivityBody": "ਜਦੋਂ ਤੁਸੀਂ ਆਪਣੀ ਪਹਿਲੀ ਮੀਟਿੰਗ ਅੱਪਲੋਡ ਜਾਂ ਪ੍ਰੋਸੈੱਸ ਕਰੋਗੇ ਤਾਂ ਗਤੀਵਿਧੀ ਇੱਥੇ ਦਿਖਾਈ ਦੇਵੇਗੀ।",
     "activityMeetingSubtitle": "ਮੀਟਿੰਗ • {{date}}",
     "activityActionFrom": "{{title}} ਤੋਂ ਕਾਰਜ ਆਈਟਮ",
-    "activityActionMeeting": "ਕਾਰਜ ਆਈਟਮ • ਮੀਟਿੰਗ #{{id}}"
+    "activityActionMeeting": "ਕਾਰਜ ਆਈਟਮ • ਮੀਟਿੰਗ #{{id}}",
+    "welcomeGuest": "Meeting Mate ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ"
   },
   "meetings": {
     "heading": "ਤੁਹਾਡੀਆਂ ਮੀਟਿੰਗਾਂ",
@@ -308,7 +317,8 @@ const pa = {
       "emptyFile": "ਚੁਣੀ ਗਈ ਆਡੀਓ ਫਾਈਲ ਖਾਲੀ ਹੈ (0 ਬਾਈਟ)।",
       "exceedsLimit": "ਫਾਈਲ ਆਕਾਰ ({{size}}) 1 GB (1,000,000,000 ਬਾਈਟ) ਬੈਕਐਂਡ ਸੀਮਾ ਤੋਂ ਵੱਧ ਹੈ।",
       "invalidHeader": "ਫਾਈਲ ਹੈਡਰ ਵੈਧ {{format}} ਰਿਕਾਰਡਿੰਗ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।"
-    }
+    },
+    "loginRequired": "ਆਪਣੀਆਂ ਮੀਟਿੰਗ ਰਿਕਾਰਡਿੰਗਾਂ ਅੱਪਲੋਡ ਅਤੇ ਪ੍ਰੋਸੈਸ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਲੌਗਇਨ ਕਰੋ।"
   },
   "meetingDetails": {
     "backToMeetings": "ਮੀਟਿੰਗਾਂ ‘ਤੇ ਵਾਪਸ ਜਾਓ",
@@ -675,7 +685,8 @@ const pa = {
       "validDateError": "ਕਿਰਪਾ ਕਰਕੇ ਵੈਧ ਈਵੈਂਟ ਤਾਰੀਖ਼ (YYYY-MM-DD) ਚੁਣੋ।",
       "timesRequiredError": "ਸ਼ੁਰੂ ਅਤੇ ਖ਼ਤਮ ਹੋਣ ਦਾ ਸਮਾਂ ਲੋੜੀਂਦਾ ਹੈ।",
       "endAfterStartError": "ਖ਼ਤਮ ਹੋਣ ਦਾ ਸਮਾਂ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।"
-    }
+    },
+    "loginRequired": "ਆਪਣੇ ਕੈਲੰਡਰ ਇਵੈਂਟਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਲੌਗਇਨ ਕਰੋ।"
   },
   "notifications": {
     "title": "ਸੂਚਨਾਵਾਂ, ਰਿਮਾਈਂਡਰ ਅਤੇ ਫਾਲੋ-ਅੱਪ",
@@ -808,7 +819,8 @@ const pa = {
       "setReminder": "ਰਿਮਾਈਂਡਰ ਸੈੱਟ ਕਰੋ",
       "prefillTitle": "ਫਾਲੋ-ਅੱਪ: {{snippet}}",
       "prefillMessage": "{{meeting}} ਲਈ ਫਾਲੋ-ਅੱਪ: {{description}}"
-    }
+    },
+    "loginRequired": "ਸੂਚਨਾਵਾਂ ਅਤੇ ਰੀਮਾਈਂਡਰਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰਨ ਲਈ ਲੌਗਇਨ ਕਰੋ।"
   },
   "settings": {
     "title": "ਖਾਤਾ ਅਤੇ ਭਾਸ਼ਾ ਤਰਜੀਹਾਂ",
@@ -838,8 +850,12 @@ const pa = {
       "confirmNewPasswordPlaceholder": "ਨਵਾਂ ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਦਰਜ ਕਰੋ",
       "updatePasswordButton": "ਪਾਸਵਰਡ ਅੱਪਡੇਟ ਕਰੋ",
       "passwordSaved": "ਪਾਸਵਰਡ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋ ਗਿਆ।",
-      "passwordError": "ਪਾਸਵਰਡ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ।"
-    }
+      "passwordError": "ਪਾਸਵਰਡ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ।",
+      "loginRequired": "ਆਪਣਾ ਪਾਸਵਰਡ ਅੱਪਡੇਟ ਕਰਨ ਲਈ ਲੌਗਇਨ ਕਰੋ।"
+    },
+    "loginRequired": "ਆਪਣੀਆਂ ਖਾਤਾ ਸੈਟਿੰਗਾਂ ਸੁਰੱਖਿਅਤ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਲੌਗਇਨ ਕਰੋ।",
+    "guestProfileTitle": "ਸਾਈਨ ਇਨ ਨਹੀਂ ਹੈ",
+    "guestProfileSubtitle": "ਆਪਣੇ ਖਾਤੇ ਤੱਕ ਪਹੁੰਚ ਲਈ ਸਾਈਡਬਾਰ ਵਿੱਚ ਲੌਗਇਨ ਬਟਨ ਵਰਤੋ।"
   },
   "languageSelect": {
     "defaultLabel": "ਟੀਚਾ ਭਾਸ਼ਾ",
@@ -856,7 +872,154 @@ const pa = {
     "defaultBadge": "ਮੌਡਿਊਲ ਸ਼ੈੱਲ ਤਿਆਰ",
     "defaultAction": "ਡੈਸ਼ਬੋਰਡ ‘ਤੇ ਵਾਪਸ ਜਾਓ",
     "endpointsHeading": "ਜੁੜੇ ਬੈਕਐਂਡ ਐਂਡਪੁਆਇੰਟ (ਸਰਵਿਸ ਲੇਅਰ ਸੰਰਚਿਤ)"
+  },
+  "assistant": {
+    "windowTitle": "Meeting Mate AI ਸਹਾਇਕ",
+    "launcherAria": "Meeting Mate AI ਸਹਾਇਕ ਖੋਲ੍ਹੋ",
+    "onlineStatus": "ਆਨਲਾਈਨ",
+    "clearButton": "ਗੱਲਬਾਤ ਸਾਫ਼ ਕਰੋ",
+    "minimizeButton": "ਸਹਾਇਕ ਛੋਟਾ ਕਰੋ",
+    "closeButton": "ਸਹਾਇਕ ਬੰਦ ਕਰੋ",
+    "welcomeMessage": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ ਤੁਹਾਡਾ Meeting Mate AI ਸਹਾਇਕ ਹਾਂ। ਆਪਣੀਆਂ ਪਿਛਲੀਆਂ ਮੀਟਿੰਗਾਂ ਬਾਰੇ ਕੁਝ ਵੀ ਪੁੱਛੋ!",
+    "inputPlaceholder": "ਆਪਣੀਆਂ ਮੀਟਿੰਗਾਂ ਬਾਰੇ ਪੁੱਛੋ...",
+    "inputAria": "ਆਪਣੀਆਂ ਮੀਟਿੰਗਾਂ ਬਾਰੇ ਪੁੱਛੋ",
+    "sendButton": "ਸੁਨੇਹਾ ਭੇਜੋ",
+    "loadingReply": "ਤੁਹਾਡੀਆਂ ਮੀਟਿੰਗਾਂ ਖੋਜ ਕੇ ਜਵਾਬ ਤਿਆਰ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...",
+    "errorFallback": "ਇਸ ਵੇਲੇ ਜਵਾਬ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "emptyAnswerFallback": "ਤੁਹਾਡੀਆਂ ਸੁਰੱਖਿਅਤ ਕੀਤੀਆਂ ਮੀਟਿੰਗਾਂ ਵਿੱਚ ਇਹ ਜਾਣਕਾਰੀ ਨਹੀਂ ਮਿਲੀ।",
+    "suggestionsHeading": "ਪੁੱਛ ਕੇ ਦੇਖੋ",
+    "suggestions": {
+      "summarize": "ਮੇਰੀਆਂ ਪਿਛਲੀਆਂ ਮੀਟਿੰਗਾਂ ਦਾ ਸਾਰ ਦਿਓ।",
+      "pendingActions": "ਸਾਰੀਆਂ ਬਕਾਇਆ ਕਾਰਵਾਈਆਂ ਦਿਖਾਓ।",
+      "lastDecisions": "ਮੇਰੀ ਆਖਰੀ ਮੀਟਿੰਗ ਵਿੱਚ ਕੀ ਫੈਸਲੇ ਲਏ ਗਏ ਸਨ?"
+    },
+    "sources": {
+      "heading": "ਸਰੋਤ",
+      "types": {
+        "summary": "ਮੀਟਿੰਗ ਸਾਰ",
+        "transcript": "ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ",
+        "decision": "ਫੈਸਲਾ",
+        "action_item": "ਕਾਰਵਾਈ ਆਈਟਮ",
+        "follow_up": "ਫਾਲੋ-ਅੱਪ",
+        "translation": "ਅਨੁਵਾਦ",
+        "suggestion": "AI ਸੁਝਾਅ"
+      }
+    },
+    "loginRequired": "Meeting Mate AI ਸਹਾਇਕ ਨੂੰ ਪੁੱਛਣ ਲਈ ਲੌਗਇਨ ਕਰੋ।"
+  },
+  "analytics": {
+    "badge": "ਵਿਸ਼ਲੇਸ਼ਣ ਕੇਂਦਰ",
+    "title": "ਮੀਟਿੰਗ ਵਿਸ਼ਲੇਸ਼ਣ",
+    "subtitle": "ਮੀਟਿੰਗ ਵਿਸ਼ਲੇਸ਼ਣ — ਕੁੱਲ ਮੀਟਿੰਗਾਂ, ਕੁੱਲ ਸਮਾਂ, ਕੁੱਲ ਕਾਰਜ",
+    "downloadReport": "ਵਿਸ਼ਲੇਸ਼ਣ ਰਿਪੋਰਟ ਡਾਊਨਲੋਡ ਕਰੋ",
+    "downloadingReport": "ਵਿਸ਼ਲੇਸ਼ਣ ਰਿਪੋਰਟ ਡਾਊਨਲੋਡ ਕਰੋ...",
+    "reportReady": "ਵਿਸ਼ਲੇਸ਼ਣ ਰਿਪੋਰਟ ਡਾਊਨਲੋਡ ਕਰੋ (PDF)",
+    "reportFailed": "ਵਿਸ਼ਲੇਸ਼ਣ ਰਿਪੋਰਟ ਡਾਊਨਲੋਡ ਕਰੋ - Retry",
+    "loadErrorTitle": "ਮੀਟਿੰਗ ਵਿਸ਼ਲੇਸ਼ਣ",
+    "filters": {
+      "title": "ਮੀਟਿੰਗ ਵਿਸ਼ਲੇਸ਼ਣ",
+      "rangeLabel": "ਸਾਰਾ ਸਮਾਂ",
+      "presets": {
+        "7d": "ਪਿਛਲੇ 7 ਦਿਨ",
+        "30d": "ਪਿਛਲੇ 30 ਦਿਨ",
+        "3m": "ਪਿਛਲੇ 3 ਮਹੀਨੇ",
+        "6m": "ਪਿਛਲੇ 6 ਮਹੀਨੇ",
+        "all": "ਸਾਰਾ ਸਮਾਂ"
+      },
+      "startDate": "ਪਿਛਲੇ 7 ਦਿਨ",
+      "endDate": "ਪਿਛਲੇ 30 ਦਿਨ",
+      "status": "ਮੁਕੰਮਲ / ਬਕਾਇਆ",
+      "statusAll": "ਸਾਰਾ ਸਮਾਂ",
+      "search": "ਮੀਟਿੰਗ ਵਿਸ਼ਲੇਸ਼ਣ",
+      "searchPlaceholder": "ਮੀਟਿੰਗ ਵਿਸ਼ਲੇਸ਼ਣ...",
+      "reset": "ਫਿਲਟਰ ਰੀਸੈਟ ਕਰੋ",
+      "invalidRange": "ਪਿਛਲੇ 7 ਦਿਨ > ਪਿਛਲੇ 30 ਦਿਨ"
+    },
+    "cards": {
+      "totalMeetings": "ਕੁੱਲ ਮੀਟਿੰਗਾਂ",
+      "completedMeetings": "ਮੁਕੰਮਲ ਮੀਟਿੰਗਾਂ",
+      "processingMeetings": "ਜਾਰੀ ਹੈ",
+      "failedMeetings": "ਮਿਆਦ ਪੁੱਗੀ",
+      "totalDuration": "ਕੁੱਲ ਸਮਾਂ",
+      "totalActionItems": "ਕੁੱਲ ਕਾਰਜ",
+      "completedActionItems": "ਮੁਕੰਮਲ (ਕੁੱਲ ਕਾਰਜ)",
+      "pendingActionItems": "ਬਕਾਇਆ (ਕੁੱਲ ਕਾਰਜ)"
+    },
+    "duration": {
+      "title": "ਮੀਟਿੰਗ ਵਿਸ਼ਲੇਸ਼ਣ — ਕੁੱਲ ਸਮਾਂ",
+      "subtitle": "ਕੁੱਲ ਸਮਾਂ",
+      "totalLabel": "ਕੁੱਲ ਸਮਾਂ",
+      "averageLabel": "ਕੁੱਲ ਸਮਾਂ (Avg)",
+      "longestLabel": "ਕੁੱਲ ਸਮਾਂ (Max)",
+      "shortestLabel": "ਕੁੱਲ ਸਮਾਂ (Min)",
+      "noDurationData": "ਕੁੱਲ ਸਮਾਂ: 0",
+      "chartAvg": "ਕੁੱਲ ਸਮਾਂ (Avg)",
+      "chartTotal": "ਕੁੱਲ ਸਮਾਂ",
+      "chartMeetingsCount": "{{count}} ਕੁੱਲ ਮੀਟਿੰਗਾਂ"
+    },
+    "actions": {
+      "title": "ਕੁੱਲ ਕਾਰਜ",
+      "subtitle": "ਮੁਕੰਮਲ, ਜਾਰੀ ਹੈ, ਬਕਾਇਆ, ਮਿਆਦ ਪੁੱਗੀ",
+      "completionRate": "ਮੁਕੰਮਲ %",
+      "donutTitle": "ਮੁਕੰਮਲ / ਬਕਾਇਆ",
+      "barTitle": "ਮੁਕੰਮਲ vs ਬਕਾਇਆ",
+      "completed": "ਮੁਕੰਮਲ",
+      "inProgress": "ਜਾਰੀ ਹੈ",
+      "pending": "ਬਕਾਇਆ",
+      "overdue": "ਮਿਆਦ ਪੁੱਗੀ",
+      "noActionItems": "ਕੁੱਲ ਕਾਰਜ: 0"
+    },
+    "trends": {
+      "title": "ਮੀਟਿੰਗ ਰੁਝਾਨ",
+      "subtitle": "ਰੋਜ਼ਾਨਾ / ਹਫ਼ਤਾਵਾਰੀ / ਮਹੀਨਾਵਾਰ",
+      "daily": "ਰੋਜ਼ਾਨਾ",
+      "weekly": "ਹਫ਼ਤਾਵਾਰੀ",
+      "monthly": "ਮਹੀਨਾਵਾਰ",
+      "totalSeries": "ਕੁੱਲ ਮੀਟਿੰਗਾਂ",
+      "completedSeries": "ਮੁਕੰਮਲ",
+      "failedSeries": "ਮਿਆਦ ਪੁੱਗੀ",
+      "noTrends": "ਮੀਟਿੰਗ ਰੁਝਾਨ: 0"
+    },
+    "insights": {
+      "title": "ਮੀਟਿੰਗ ਜਾਣਕਾਰੀ",
+      "subtitle": "ਮੀਟਿੰਗ ਜਾਣਕਾਰੀ",
+      "busiestDay": "ਮੀਟਿੰਗ ਰੁਝਾਨ (ਰੋਜ਼ਾਨਾ)",
+      "busiestWeekday": "ਮੀਟਿੰਗ ਰੁਝਾਨ (ਹਫ਼ਤਾਵਾਰੀ)",
+      "avgDuration": "ਕੁੱਲ ਸਮਾਂ",
+      "mostActivePeriod": "ਮੀਟਿੰਗ ਰੁਝਾਨ (ਮਹੀਨਾਵਾਰ)",
+      "totalDecisions": "ਮੀਟਿੰਗ ਜਾਣਕਾਰੀ (1)",
+      "totalFollowUps": "ਮੀਟਿੰਗ ਜਾਣਕਾਰੀ (2)",
+      "completionRate": "ਮੁਕੰਮਲ %",
+      "topActionMeetings": "ਕੁੱਲ ਮੀਟਿੰਗਾਂ — ਕੁੱਲ ਕਾਰਜ",
+      "meetingsCount": "{{count}} ਕੁੱਲ ਮੀਟਿੰਗਾਂ",
+      "tasksCount": "{{completed}} / {{total}} ਮੁਕੰਮਲ",
+      "noTopMeetings": "ਕੁੱਲ ਕਾਰਜ: 0"
+    },
+    "empty": {
+      "title": "ਮੀਟਿੰਗ ਵਿਸ਼ਲੇਸ਼ਣ: 0",
+      "body": "ਕੁੱਲ ਮੀਟਿੰਗਾਂ / ਫਿਲਟਰ ਰੀਸੈਟ ਕਰੋ",
+      "uploadCta": "ਕੁੱਲ ਮੀਟਿੰਗਾਂ"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — ਮੀਟਿੰਗ ਵਿਸ਼ਲੇਸ਼ਣ",
+      "generatedOn": "ਮੀਟਿੰਗ ਵਿਸ਼ਲੇਸ਼ਣ",
+      "appliedFilters": "ਫਿਲਟਰ ਰੀਸੈਟ ਕਰੋ",
+      "filterAllTime": "ਸਾਰਾ ਸਮਾਂ",
+      "sectionOverview": "ਕੁੱਲ ਮੀਟਿੰਗਾਂ",
+      "sectionDuration": "ਕੁੱਲ ਸਮਾਂ",
+      "sectionActions": "ਕੁੱਲ ਕਾਰਜ",
+      "sectionTrends": "ਮੀਟਿੰਗ ਰੁਝਾਨ",
+      "sectionInsights": "ਮੀਟਿੰਗ ਜਾਣਕਾਰੀ",
+      "colMetric": "ਮੀਟਿੰਗ ਵਿਸ਼ਲੇਸ਼ਣ",
+      "colValue": "ਕੁੱਲ ਕਾਰਜ",
+      "colPeriod": "ਮਹੀਨਾਵਾਰ",
+      "colTotal": "ਕੁੱਲ ਮੀਟਿੰਗਾਂ",
+      "colCompleted": "ਮੁਕੰਮਲ",
+      "colProcessing": "ਜਾਰੀ ਹੈ",
+      "colFailed": "ਮਿਆਦ ਪੁੱਗੀ"
+    },
+    "reportLoginRequired": "ਨਿੱਜੀ ਵਿਸ਼ਲੇਸ਼ਣ ਰਿਪੋਰਟਾਂ ਬਣਾਉਣ ਅਤੇ ਡਾਊਨਲੋਡ ਕਰਨ ਲਈ ਲੌਗਇਨ ਕਰੋ।"
   }
-}
+};
 
-export default pa
+export default pa;

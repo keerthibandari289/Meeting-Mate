@@ -15,6 +15,7 @@ import { meetingService } from '../../services/meetingService'
 import { parseApiError } from '../../utils/errorUtils'
 import { Button } from '../common/Button'
 import { Card } from '../common/Card'
+import { FormattedContent } from '../common/FormattedContent'
 import { StatusBadge } from '../common/StatusBadge'
 import { SearchableLanguageSelect } from '../language/SearchableLanguageSelect'
 import { CopyButton } from './CopyButton'
@@ -524,12 +525,11 @@ export function MeetingTranslationSection({
                   <CopyButton text={originalTranscript} label={t('translation.copyOriginal')} />
                 </div>
                 <div
-                  dir="auto"
                   className={`${
                     expandedText ? '' : 'max-h-72 overflow-y-auto'
-                  } whitespace-pre-wrap text-sm leading-relaxed text-slate-300`}
+                  } text-sm leading-relaxed text-slate-300`}
                 >
-                  {originalTranscript}
+                  <FormattedContent content={originalTranscript} size="sm" />
                 </div>
               </div>
             )}
@@ -556,12 +556,11 @@ export function MeetingTranslationSection({
                   />
                 </div>
                 <div
-                  dir="auto"
                   className={`${
                     expandedText ? '' : 'max-h-72 overflow-y-auto'
-                  } whitespace-pre-wrap text-sm leading-relaxed text-slate-100`}
+                  } text-sm leading-relaxed text-slate-100`}
                 >
-                  {translatedTranscript}
+                  <FormattedContent content={translatedTranscript} size="sm" />
                 </div>
               </div>
             )}
@@ -597,11 +596,8 @@ export function MeetingTranslationSection({
                       <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                         {t('translation.translatedSummary')}
                       </p>
-                      <div
-                        dir="auto"
-                        className="mt-1.5 whitespace-pre-line rounded-xl border border-white/[0.06] bg-[#060918]/75 p-3 text-xs leading-relaxed text-slate-200"
-                      >
-                        {translatedSummary}
+                      <div className="mt-1.5 rounded-xl border border-white/[0.06] bg-[#060918]/75 p-3 text-xs leading-relaxed text-slate-200">
+                        <FormattedContent content={translatedSummary} size="sm" />
                       </div>
                     </div>
                   )}
@@ -614,7 +610,7 @@ export function MeetingTranslationSection({
                       <ul className="mt-1.5 list-disc space-y-1 ps-5 text-xs text-slate-300">
                         {translatedKeyPoints.map((pt, i) => (
                           <li key={i} dir="auto">
-                            {pt}
+                            <FormattedContent content={pt} inline size="sm" />
                           </li>
                         ))}
                       </ul>
@@ -629,7 +625,7 @@ export function MeetingTranslationSection({
                       <ul className="mt-1.5 list-disc space-y-1 ps-5 text-xs text-slate-300">
                         {translatedDecisions.map((dec, i) => (
                           <li key={dec.id || i} dir="auto">
-                            {dec.decision}
+                            <FormattedContent content={dec.decision} inline size="sm" />
                           </li>
                         ))}
                       </ul>
@@ -648,7 +644,9 @@ export function MeetingTranslationSection({
                             dir="auto"
                             className="rounded-lg border border-white/[0.06] bg-[#060918]/70 px-3 py-2 text-slate-200"
                           >
-                            <span className="font-medium text-white">{item.task}</span>
+                            <span className="font-medium text-white">
+                              <FormattedContent content={item.task} inline size="sm" />
+                            </span>
                             {item.assigned_to && ` — ${item.assigned_to}`}
                             {item.deadline && ` (${item.deadline})`}
                           </li>
@@ -665,7 +663,7 @@ export function MeetingTranslationSection({
                       <ul className="mt-1.5 list-disc space-y-1 ps-5 text-xs text-slate-300">
                         {translatedFollowUps.map((fu, i) => (
                           <li key={fu.id || i} dir="auto">
-                            {fu.description}
+                            <FormattedContent content={fu.description} inline size="sm" />
                             {fu.follow_up_date ? ` (${fu.follow_up_date})` : ''}
                           </li>
                         ))}

@@ -4,6 +4,7 @@ import { useTranslation } from '../../hooks/useTranslation'
 import { formatLocalizedNumber } from '../../i18n/formatters'
 import { formatMeetingDate } from '../../utils/meetingUtils'
 import { Card } from '../common/Card'
+import { FormattedContent } from '../common/FormattedContent'
 
 export function MeetingDecisionsSection({
   decisions = [],
@@ -53,9 +54,9 @@ export function MeetingDecisionsSection({
               key={item.id || idx}
               className="rounded-xl border border-white/[0.08] bg-[#080E23]/80 p-4 transition-colors hover:border-violet-400/30"
             >
-              <p dir="auto" className="text-sm font-medium text-white">
-                {item.decision}
-              </p>
+              <div className="text-sm font-medium text-white">
+                <FormattedContent content={item.decision} size="sm" />
+              </div>
               <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-400">
                 {meetingTitle && (
                   <Link

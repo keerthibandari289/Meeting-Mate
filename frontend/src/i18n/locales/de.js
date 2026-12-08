@@ -47,7 +47,9 @@ const de = {
     "errorTitle": "Seite konnte nicht geladen werden",
     "errorFallback": "Diese Seite konnte nicht geladen werden.",
     "tryAgain": "Erneut versuchen",
-    "reloadApp": "App neu laden"
+    "reloadApp": "App neu laden",
+    "analytics": "Meeting-Analytik",
+    "reminders": "Erinnerungen"
   },
   "nav": {
     "primaryNavigation": "Hauptnavigation",
@@ -61,7 +63,10 @@ const de = {
     "openMenu": "Navigationsmenü öffnen",
     "closeMenu": "Navigationsmenü schließen",
     "authenticatedUser": "Angemeldeter Benutzer",
-    "account": "Konto"
+    "account": "Konto",
+    "analytics": "Meeting-Analytik",
+    "reminders": "Erinnerungen",
+    "loginButton": "Anmelden"
   },
   "topbar": {
     "apiConnected": "API verbunden",
@@ -146,7 +151,10 @@ const de = {
       "invalidOrExpiredToken": "Dieser Link zum Zurücksetzen ist ungültig oder abgelaufen.",
       "requestNewLink": "Neuen Link anfordern",
       "resetErrorFallback": "Passwort konnte nicht aktualisiert werden. Fordern Sie einen neuen Link an.",
-      "resetSuccess": "Passwort erfolgreich aktualisiert. Melden Sie sich mit Ihrem neuen Passwort an."
+      "resetSuccess": "Passwort erfolgreich aktualisiert. Melden Sie sich mit Ihrem neuen Passwort an.",
+      "resendLinkSubmit": "Zurücksetzungslink erneut senden",
+      "resendLinkIn": "Erneut senden in {{seconds}}s",
+      "resendAvailableIn": "Erneutes Senden in {{seconds}} Sekunden möglich"
     },
     "notices": {
       "sessionExpired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
@@ -192,15 +200,16 @@ const de = {
     "recentMeetingsTitle": "Aktuelle Meetings",
     "recentMeetingsSubtitle": "Neueste Aufnahmen aus Ihrem Arbeitsbereich",
     "viewAll": "Alle ansehen",
-    "noMeetingsTitle": "Noch keine Meetings",
+    "noMeetingsTitle": "Noch keine Meetings hochgeladen.",
     "noMeetingsBody": "Laden Sie eine Audioaufnahme hoch, um Transkripte, Zusammenfassungen und Aufgaben zu erzeugen.",
     "recentActivityTitle": "Letzte Aktivitäten",
     "recentActivitySubtitle": "Aktuelle Meetings und extrahierte Aufgaben",
-    "noActivityTitle": "Noch keine aktuellen Aktivitäten",
+    "noActivityTitle": "Keine aktuellen Aktivitäten.",
     "noActivityBody": "Aktivitäten erscheinen hier nach dem Hochladen Ihres ersten Meetings.",
     "activityMeetingSubtitle": "Meeting • {{date}}",
     "activityActionFrom": "Aufgabe aus {{title}}",
-    "activityActionMeeting": "Aufgabe • Meeting #{{id}}"
+    "activityActionMeeting": "Aufgabe • Meeting #{{id}}",
+    "welcomeGuest": "Willkommen bei Meeting Mate"
   },
   "meetings": {
     "heading": "Ihre Meetings",
@@ -308,7 +317,8 @@ const de = {
       "emptyFile": "Die ausgewählte Audiodatei ist leer (0 Bytes).",
       "exceedsLimit": "Dateigröße ({{size}}) überschreitet das Limit von 1 GB (1,000,000,000 Bytes).",
       "invalidHeader": "Der Datei-Header stimmt nicht mit einer gültigen {{format}}-Aufnahme überein."
-    }
+    },
+    "loginRequired": "Bitte melden Sie sich an, um Meeting-Aufnahmen hochzuladen und zu verarbeiten."
   },
   "meetingDetails": {
     "backToMeetings": "Zurück zu Meetings",
@@ -675,7 +685,8 @@ const de = {
       "validDateError": "Bitte gültiges Datum (YYYY-MM-DD) wählen.",
       "timesRequiredError": "Start- und Endzeit sind erforderlich.",
       "endAfterStartError": "Endzeit muss nach der Startzeit liegen."
-    }
+    },
+    "loginRequired": "Bitte melden Sie sich an, um Ihre Kalenderereignisse zu verwalten."
   },
   "notifications": {
     "title": "Benachrichtigungen, Erinnerungen & Follow-ups",
@@ -808,7 +819,8 @@ const de = {
       "setReminder": "Erinnerung setzen",
       "prefillTitle": "Follow-up: {{snippet}}",
       "prefillMessage": "Follow-up für {{meeting}}: {{description}}"
-    }
+    },
+    "loginRequired": "Bitte melden Sie sich an, um Benachrichtigungen und Erinnerungen zu verwalten."
   },
   "settings": {
     "title": "Konto- & Spracheinstellungen",
@@ -838,8 +850,12 @@ const de = {
       "confirmNewPasswordPlaceholder": "Neues Passwort erneut eingeben",
       "updatePasswordButton": "Passwort aktualisieren",
       "passwordSaved": "Passwort erfolgreich aktualisiert.",
-      "passwordError": "Passwort konnte nicht aktualisiert werden."
-    }
+      "passwordError": "Passwort konnte nicht aktualisiert werden.",
+      "loginRequired": "Bitte melden Sie sich an, um Ihr Passwort zu aktualisieren."
+    },
+    "loginRequired": "Bitte melden Sie sich an, um Ihre Kontoeinstellungen zu speichern.",
+    "guestProfileTitle": "Nicht angemeldet",
+    "guestProfileSubtitle": "Verwenden Sie die Schaltfläche „Anmelden“ in der Seitenleiste."
   },
   "languageSelect": {
     "defaultLabel": "Zielsprache",
@@ -856,7 +872,154 @@ const de = {
     "defaultBadge": "Modul bereit",
     "defaultAction": "Zurück zum Dashboard",
     "endpointsHeading": "Verbundene Backend-Endpunkte"
+  },
+  "assistant": {
+    "windowTitle": "Meeting Mate KI-Assistent",
+    "launcherAria": "Meeting Mate KI-Assistent öffnen",
+    "onlineStatus": "Online",
+    "clearButton": "Unterhaltung löschen",
+    "minimizeButton": "Assistent minimieren",
+    "closeButton": "Assistent schließen",
+    "welcomeMessage": "Hallo! Ich bin Ihr Meeting Mate KI-Assistent. Fragen Sie mich alles zu Ihren bisherigen Meetings!",
+    "inputPlaceholder": "Fragen Sie zu Ihren Meetings...",
+    "inputAria": "Fragen Sie zu Ihren Meetings",
+    "sendButton": "Nachricht senden",
+    "loadingReply": "Meetings werden durchsucht und Antwort erstellt...",
+    "errorFallback": "Derzeit konnte keine Antwort abgerufen werden. Bitte versuchen Sie es erneut.",
+    "emptyAnswerFallback": "Ich konnte diese Information in Ihren gespeicherten Meetings nicht finden.",
+    "suggestionsHeading": "Beispielfragen",
+    "suggestions": {
+      "summarize": "Fasse meine vorherigen Meetings zusammen.",
+      "pendingActions": "Zeige alle offenen Aufgaben.",
+      "lastDecisions": "Welche Entscheidungen wurden im letzten Meeting getroffen?"
+    },
+    "sources": {
+      "heading": "Quellen",
+      "types": {
+        "summary": "Meeting-Zusammenfassung",
+        "transcript": "Transkript",
+        "decision": "Entscheidung",
+        "action_item": "Aufgabe",
+        "follow_up": "Nachverfolgung",
+        "translation": "Übersetzung",
+        "suggestion": "KI-Vorschlag"
+      }
+    },
+    "loginRequired": "Bitte melden Sie sich an, um den Meeting Mate KI-Assistenten zu fragen."
+  },
+  "analytics": {
+    "badge": "Analysezentrale",
+    "title": "Meeting-Analytik",
+    "subtitle": "Meeting-Analytik — Meetings Gesamt, Gesamtdauer, Aufgaben",
+    "downloadReport": "Analysebericht Herunterladen",
+    "downloadingReport": "Analysebericht Herunterladen...",
+    "reportReady": "Analysebericht Herunterladen (PDF)",
+    "reportFailed": "Analysebericht Herunterladen - Retry",
+    "loadErrorTitle": "Meeting-Analytik",
+    "filters": {
+      "title": "Meeting-Analytik",
+      "rangeLabel": "Gesamter Zeitraum",
+      "presets": {
+        "7d": "Letzte 7 Tage",
+        "30d": "Letzte 30 Tage",
+        "3m": "Letzte 3 Monate",
+        "6m": "Letzte 6 Monate",
+        "all": "Gesamter Zeitraum"
+      },
+      "startDate": "Letzte 7 Tage",
+      "endDate": "Letzte 30 Tage",
+      "status": "Abgeschlossen / Ausstehend",
+      "statusAll": "Gesamter Zeitraum",
+      "search": "Meeting-Analytik",
+      "searchPlaceholder": "Meeting-Analytik...",
+      "reset": "Filter Zurücksetzen",
+      "invalidRange": "Letzte 7 Tage > Letzte 30 Tage"
+    },
+    "cards": {
+      "totalMeetings": "Meetings Gesamt",
+      "completedMeetings": "Abgeschlossene Meetings",
+      "processingMeetings": "In Bearbeitung",
+      "failedMeetings": "Überfällig",
+      "totalDuration": "Gesamtdauer",
+      "totalActionItems": "Aufgaben",
+      "completedActionItems": "Abgeschlossen (Aufgaben)",
+      "pendingActionItems": "Ausstehend (Aufgaben)"
+    },
+    "duration": {
+      "title": "Meeting-Analytik — Gesamtdauer",
+      "subtitle": "Gesamtdauer",
+      "totalLabel": "Gesamtdauer",
+      "averageLabel": "Gesamtdauer (Avg)",
+      "longestLabel": "Gesamtdauer (Max)",
+      "shortestLabel": "Gesamtdauer (Min)",
+      "noDurationData": "Gesamtdauer: 0",
+      "chartAvg": "Gesamtdauer (Avg)",
+      "chartTotal": "Gesamtdauer",
+      "chartMeetingsCount": "{{count}} Meetings Gesamt"
+    },
+    "actions": {
+      "title": "Aufgaben",
+      "subtitle": "Abgeschlossen, In Bearbeitung, Ausstehend, Überfällig",
+      "completionRate": "Abgeschlossen %",
+      "donutTitle": "Abgeschlossen / Ausstehend",
+      "barTitle": "Abgeschlossen vs Ausstehend",
+      "completed": "Abgeschlossen",
+      "inProgress": "In Bearbeitung",
+      "pending": "Ausstehend",
+      "overdue": "Überfällig",
+      "noActionItems": "Aufgaben: 0"
+    },
+    "trends": {
+      "title": "Meeting-Trends",
+      "subtitle": "Täglich / Wöchentlich / Monatlich",
+      "daily": "Täglich",
+      "weekly": "Wöchentlich",
+      "monthly": "Monatlich",
+      "totalSeries": "Meetings Gesamt",
+      "completedSeries": "Abgeschlossen",
+      "failedSeries": "Überfällig",
+      "noTrends": "Meeting-Trends: 0"
+    },
+    "insights": {
+      "title": "Meeting-Erkenntnisse",
+      "subtitle": "Meeting-Erkenntnisse",
+      "busiestDay": "Meeting-Trends (Täglich)",
+      "busiestWeekday": "Meeting-Trends (Wöchentlich)",
+      "avgDuration": "Gesamtdauer",
+      "mostActivePeriod": "Meeting-Trends (Monatlich)",
+      "totalDecisions": "Meeting-Erkenntnisse (1)",
+      "totalFollowUps": "Meeting-Erkenntnisse (2)",
+      "completionRate": "Abgeschlossen %",
+      "topActionMeetings": "Meetings Gesamt — Aufgaben",
+      "meetingsCount": "{{count}} Meetings Gesamt",
+      "tasksCount": "{{completed}} / {{total}} Abgeschlossen",
+      "noTopMeetings": "Aufgaben: 0"
+    },
+    "empty": {
+      "title": "Meeting-Analytik: 0",
+      "body": "Meetings Gesamt / Filter Zurücksetzen",
+      "uploadCta": "Meetings Gesamt"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — Meeting-Analytik",
+      "generatedOn": "Meeting-Analytik",
+      "appliedFilters": "Filter Zurücksetzen",
+      "filterAllTime": "Gesamter Zeitraum",
+      "sectionOverview": "Meetings Gesamt",
+      "sectionDuration": "Gesamtdauer",
+      "sectionActions": "Aufgaben",
+      "sectionTrends": "Meeting-Trends",
+      "sectionInsights": "Meeting-Erkenntnisse",
+      "colMetric": "Meeting-Analytik",
+      "colValue": "Aufgaben",
+      "colPeriod": "Monatlich",
+      "colTotal": "Meetings Gesamt",
+      "colCompleted": "Abgeschlossen",
+      "colProcessing": "In Bearbeitung",
+      "colFailed": "Überfällig"
+    },
+    "reportLoginRequired": "Bitte melden Sie sich an, um private Analyseberichte zu erstellen und herunterzuladen."
   }
-}
+};
 
-export default de
+export default de;

@@ -47,7 +47,9 @@ const uk = {
     "errorTitle": "Не вдалося завантажити сторінку",
     "errorFallback": "Неможливо завантажити цю сторінку.",
     "tryAgain": "Спробувати ще раз",
-    "reloadApp": "Перезавантажити застосунок"
+    "reloadApp": "Перезавантажити застосунок",
+    "analytics": "Аналітика зустрічей",
+    "reminders": "Нагадування"
   },
   "nav": {
     "primaryNavigation": "Основна навігація",
@@ -61,7 +63,10 @@ const uk = {
     "openMenu": "Відкрити меню навігації",
     "closeMenu": "Закрити меню навігації",
     "authenticatedUser": "Автентифікований користувач",
-    "account": "Обліковий запис"
+    "account": "Обліковий запис",
+    "analytics": "Аналітика зустрічей",
+    "reminders": "Нагадування",
+    "loginButton": "Увійти"
   },
   "topbar": {
     "apiConnected": "API підключено",
@@ -146,7 +151,10 @@ const uk = {
       "invalidOrExpiredToken": "Це посилання для скидання пароля недійсне або прострочене.",
       "requestNewLink": "Запросити нове посилання",
       "resetErrorFallback": "Не вдалося оновити пароль. Запросіть нове посилання та спробуйте ще раз.",
-      "resetSuccess": "Пароль успішно оновлено. Увійдіть за допомогою нового пароля."
+      "resetSuccess": "Пароль успішно оновлено. Увійдіть за допомогою нового пароля.",
+      "resendLinkSubmit": "Надіслати посилання повторно",
+      "resendLinkIn": "Надіслати повторно через {{seconds}}с",
+      "resendAvailableIn": "Повторне надсилання через {{seconds}} секунд"
     },
     "notices": {
       "sessionExpired": "Термін дії вашого сеансу минув. Будь ласка, увійдіть знову.",
@@ -192,15 +200,16 @@ const uk = {
     "recentMeetingsTitle": "Останні зустрічі",
     "recentMeetingsSubtitle": "Найновіші записи з вашого робочого простору",
     "viewAll": "Переглянути всі",
-    "noMeetingsTitle": "Зустрічей ще немає",
+    "noMeetingsTitle": "Зустрічі ще не завантажено.",
     "noMeetingsBody": "Завантажте аудіозапис, щоб створити транскрипти, підсумки та завдання.",
     "recentActivityTitle": "Остання активність",
     "recentActivitySubtitle": "Нещодавні зустрічі та виокремлені завдання",
-    "noActivityTitle": "Останньої активності ще немає",
+    "noActivityTitle": "Немає останніх дій.",
     "noActivityBody": "Активність з’явиться тут після завантаження або обробки вашої першої зустрічі.",
     "activityMeetingSubtitle": "Зустріч • {{date}}",
     "activityActionFrom": "Завдання із зустрічі {{title}}",
-    "activityActionMeeting": "Завдання • Зустріч #{{id}}"
+    "activityActionMeeting": "Завдання • Зустріч #{{id}}",
+    "welcomeGuest": "Ласкаво просимо до Meeting Mate"
   },
   "meetings": {
     "heading": "Ваші зустрічі",
@@ -308,7 +317,8 @@ const uk = {
       "emptyFile": "Вибраний аудіофайл порожній (0 байтів).",
       "exceedsLimit": "Розмір файлу ({{size}}) перевищує обмеження бекенда 1 ГБ (1 000 000 000 байтів).",
       "invalidHeader": "Заголовок файлу не відповідає коректному запису {{format}}."
-    }
+    },
+    "loginRequired": "Увійдіть, щоб завантажувати та обробляти записи зустрічей."
   },
   "meetingDetails": {
     "backToMeetings": "Назад до зустрічей",
@@ -675,7 +685,8 @@ const uk = {
       "validDateError": "Виберіть коректну дату події (РРРР-ММ-ДД).",
       "timesRequiredError": "Час початку та завершення є обов’язковими.",
       "endAfterStartError": "Час завершення має бути пізнішим за час початку."
-    }
+    },
+    "loginRequired": "Увійдіть, щоб керувати подіями календаря."
   },
   "notifications": {
     "title": "Сповіщення, нагадування та подальші дії",
@@ -808,7 +819,8 @@ const uk = {
       "setReminder": "Встановити нагадування",
       "prefillTitle": "Подальша дія: {{snippet}}",
       "prefillMessage": "Подальша дія для {{meeting}}: {{description}}"
-    }
+    },
+    "loginRequired": "Увійдіть, щоб керувати сповіщеннями та нагадуваннями."
   },
   "settings": {
     "title": "Налаштування облікового запису та мови",
@@ -838,8 +850,12 @@ const uk = {
       "confirmNewPasswordPlaceholder": "Введіть новий пароль ще раз",
       "updatePasswordButton": "Оновити пароль",
       "passwordSaved": "Пароль успішно оновлено.",
-      "passwordError": "Не вдалося оновити пароль."
-    }
+      "passwordError": "Не вдалося оновити пароль.",
+      "loginRequired": "Увійдіть, щоб оновити пароль."
+    },
+    "loginRequired": "Увійдіть, щоб зберегти налаштування облікового запису.",
+    "guestProfileTitle": "Вхід не виконано",
+    "guestProfileSubtitle": "Використовуйте кнопку Увійти на бічній панелі для доступу до акаунту."
   },
   "languageSelect": {
     "defaultLabel": "Цільова мова",
@@ -856,7 +872,154 @@ const uk = {
     "defaultBadge": "Оболонка модуля готова",
     "defaultAction": "Повернутися на панель керування",
     "endpointsHeading": "Підключені кінцеві точки бекенда (сервісний шар налаштовано)"
+  },
+  "assistant": {
+    "windowTitle": "ШІ-помічник Meeting Mate",
+    "launcherAria": "Відкрити ШІ-помічника Meeting Mate",
+    "onlineStatus": "У мережі",
+    "clearButton": "Очистити розмову",
+    "minimizeButton": "Згорнути помічника",
+    "closeButton": "Закрити помічника",
+    "welcomeMessage": "Вітаю! Я ваш ШІ-помічник Meeting Mate. Запитуйте будь-що про ваші попередні зустрічі!",
+    "inputPlaceholder": "Запитайте про ваші зустрічі...",
+    "inputAria": "Запитайте про ваші зустрічі",
+    "sendButton": "Надіслати повідомлення",
+    "loadingReply": "Пошук у зустрічах та формування відповіді...",
+    "errorFallback": "Наразі не вдалося отримати відповідь. Спробуйте ще раз.",
+    "emptyAnswerFallback": "Я не зміг знайти цю інформацію у ваших збережених зустрічах.",
+    "suggestionsHeading": "Спробуйте запитати",
+    "suggestions": {
+      "summarize": "Підсумуй мої попередні зустрічі.",
+      "pendingActions": "Покажи всі невиконані завдання.",
+      "lastDecisions": "Які рішення були ухвалені на моїй останній зустрічі?"
+    },
+    "sources": {
+      "heading": "Джерела",
+      "types": {
+        "summary": "Підсумок зустрічі",
+        "transcript": "Розшифровка",
+        "decision": "Рішення",
+        "action_item": "Завдання",
+        "follow_up": "Подальший крок",
+        "translation": "Переклад",
+        "suggestion": "Пропозиція ШІ"
+      }
+    },
+    "loginRequired": "Увійдіть, щоб запитати ШІ-помічника Meeting Mate."
+  },
+  "analytics": {
+    "badge": "Центр аналітики",
+    "title": "Аналітика зустрічей",
+    "subtitle": "Аналітика зустрічей — Усього зустрічей, Загальна тривалість, Усього завдань",
+    "downloadReport": "Завантажити звіт аналітики",
+    "downloadingReport": "Завантажити звіт аналітики...",
+    "reportReady": "Завантажити звіт аналітики (PDF)",
+    "reportFailed": "Завантажити звіт аналітики - Retry",
+    "loadErrorTitle": "Аналітика зустрічей",
+    "filters": {
+      "title": "Аналітика зустрічей",
+      "rangeLabel": "За весь час",
+      "presets": {
+        "7d": "Останні 7 днів",
+        "30d": "Останні 30 днів",
+        "3m": "Останні 3 місяці",
+        "6m": "Останні 6 місяців",
+        "all": "За весь час"
+      },
+      "startDate": "Останні 7 днів",
+      "endDate": "Останні 30 днів",
+      "status": "Виконано / Очікує",
+      "statusAll": "За весь час",
+      "search": "Аналітика зустрічей",
+      "searchPlaceholder": "Аналітика зустрічей...",
+      "reset": "Скинути фільтри",
+      "invalidRange": "Останні 7 днів > Останні 30 днів"
+    },
+    "cards": {
+      "totalMeetings": "Усього зустрічей",
+      "completedMeetings": "Завершені зустрічі",
+      "processingMeetings": "У процесі",
+      "failedMeetings": "Прострочено",
+      "totalDuration": "Загальна тривалість",
+      "totalActionItems": "Усього завдань",
+      "completedActionItems": "Виконано (Усього завдань)",
+      "pendingActionItems": "Очікує (Усього завдань)"
+    },
+    "duration": {
+      "title": "Аналітика зустрічей — Загальна тривалість",
+      "subtitle": "Загальна тривалість",
+      "totalLabel": "Загальна тривалість",
+      "averageLabel": "Загальна тривалість (Avg)",
+      "longestLabel": "Загальна тривалість (Max)",
+      "shortestLabel": "Загальна тривалість (Min)",
+      "noDurationData": "Загальна тривалість: 0",
+      "chartAvg": "Загальна тривалість (Avg)",
+      "chartTotal": "Загальна тривалість",
+      "chartMeetingsCount": "{{count}} Усього зустрічей"
+    },
+    "actions": {
+      "title": "Усього завдань",
+      "subtitle": "Виконано, У процесі, Очікує, Прострочено",
+      "completionRate": "Виконано %",
+      "donutTitle": "Виконано / Очікує",
+      "barTitle": "Виконано vs Очікує",
+      "completed": "Виконано",
+      "inProgress": "У процесі",
+      "pending": "Очікує",
+      "overdue": "Прострочено",
+      "noActionItems": "Усього завдань: 0"
+    },
+    "trends": {
+      "title": "Тренди зустрічей",
+      "subtitle": "Щодня / Щотижня / Щомісяця",
+      "daily": "Щодня",
+      "weekly": "Щотижня",
+      "monthly": "Щомісяця",
+      "totalSeries": "Усього зустрічей",
+      "completedSeries": "Виконано",
+      "failedSeries": "Прострочено",
+      "noTrends": "Тренди зустрічей: 0"
+    },
+    "insights": {
+      "title": "Висновки зустрічей",
+      "subtitle": "Висновки зустрічей",
+      "busiestDay": "Тренди зустрічей (Щодня)",
+      "busiestWeekday": "Тренди зустрічей (Щотижня)",
+      "avgDuration": "Загальна тривалість",
+      "mostActivePeriod": "Тренди зустрічей (Щомісяця)",
+      "totalDecisions": "Висновки зустрічей (1)",
+      "totalFollowUps": "Висновки зустрічей (2)",
+      "completionRate": "Виконано %",
+      "topActionMeetings": "Усього зустрічей — Усього завдань",
+      "meetingsCount": "{{count}} Усього зустрічей",
+      "tasksCount": "{{completed}} / {{total}} Виконано",
+      "noTopMeetings": "Усього завдань: 0"
+    },
+    "empty": {
+      "title": "Аналітика зустрічей: 0",
+      "body": "Усього зустрічей / Скинути фільтри",
+      "uploadCta": "Усього зустрічей"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — Аналітика зустрічей",
+      "generatedOn": "Аналітика зустрічей",
+      "appliedFilters": "Скинути фільтри",
+      "filterAllTime": "За весь час",
+      "sectionOverview": "Усього зустрічей",
+      "sectionDuration": "Загальна тривалість",
+      "sectionActions": "Усього завдань",
+      "sectionTrends": "Тренди зустрічей",
+      "sectionInsights": "Висновки зустрічей",
+      "colMetric": "Аналітика зустрічей",
+      "colValue": "Усього завдань",
+      "colPeriod": "Щомісяця",
+      "colTotal": "Усього зустрічей",
+      "colCompleted": "Виконано",
+      "colProcessing": "У процесі",
+      "colFailed": "Прострочено"
+    },
+    "reportLoginRequired": "Увійдіть, щоб створювати та завантажувати приватні аналітичні звіти."
   }
-}
+};
 
-export default uk
+export default uk;

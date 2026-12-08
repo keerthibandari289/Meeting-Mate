@@ -1,9 +1,12 @@
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
+  AlarmClock,
+  BarChart3,
   Bell,
   CalendarDays,
   FileAudio,
   LayoutDashboard,
+  LogIn,
   LogOut,
   Mic,
   Settings,
@@ -18,12 +21,23 @@ const NAV_ITEMS = [
   { to: '/meetings', labelKey: 'nav.meetings', icon: FileAudio },
   { to: '/upload', labelKey: 'nav.upload', icon: Mic },
   { to: '/calendar', labelKey: 'nav.calendar', icon: CalendarDays },
+  { to: '/analytics', labelKey: 'nav.analytics', icon: BarChart3 },
   { to: '/notifications', labelKey: 'nav.notifications', icon: Bell, showUnread: true },
+  { to: '/reminders', labelKey: 'nav.reminders', icon: AlarmClock },
   { to: '/settings', labelKey: 'nav.settings', icon: Settings },
 ]
 
-export function Sidebar({ isOpen, onClose, user, unreadCount = 0, onLogout }) {
+export function Sidebar({
+  isOpen,
+  onClose,
+  user,
+  isAuthenticated,
+  unreadCount = 0,
+  onLogout,
+}) {
   const { t, uiLanguage } = useTranslation()
+  const location = useLocation()
+  const authed = isAuthenticated ?? Boolean(user?.id || user?.email)
 
   return (
     <>
@@ -101,26 +115,41 @@ export function Sidebar({ isOpen, onClose, user, unreadCount = 0, onLogout }) {
         </nav>
 
         <div className="shrink-0 border-t border-white/[0.08] p-3.5">
-          <div className="mb-2.5 flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 text-xs font-bold text-white uppercase shadow-md shadow-indigo-500/25 ring-2 ring-white/15">
-              {(user?.name || 'U').slice(0, 2)}
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-white">
-                {user?.name || t('nav.authenticatedUser')}
-              </p>
-              <p className="truncate text-xs text-slate-400">{user?.email || ''}</p>
-            </div>
-          </div>
+          {authed ? (
+            <>
+              <div className="mb-2.5 flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 text-xs font-bold text-white uppercase shadow-md shadow-indigo-500/25 ring-2 ring-white/15">
+                  {(user?.name || user?.email || 'U').slice(0, 2)}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold text-white">
+                    {user?.name || user?.email}
+                  </p>
+                  <p className="truncate text-xs text-slate-400">{user?.email || ''}</p>
+                </div>
+              </div>
 
-          <button
-            type="button"
-            onClick={onLogout}
-            className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-400 transition-colors hover:bg-rose-500/15 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
-          >
-            <LogOut className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
-            <span>{t('nav.signOut')}</span>
-          </button>
+              <button
+                type="button"
+                onClick={onLogout}
+                className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-400 transition-colors hover:bg-rose-500/15 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+              >
+                <LogOut className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
+                <span>{t('nav.signOut')}</span>
+              </button>
+            </>
+          ) : (
+            <Link
+              to="/login"
+              state={{ from: location }}
+              onClick={onClose}
+              data-testid="sidebar-login-button"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/30 ring-1 ring-white/20 transition-all hover:from-indigo-400 hover:via-blue-400 hover:to-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            >
+              <LogIn className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t('nav.loginButton')}</span>
+            </Link>
+          )}
         </div>
       </aside>
     </>

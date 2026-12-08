@@ -47,7 +47,9 @@ const th = {
     "errorTitle": "โหลดหน้าไม่สำเร็จ",
     "errorFallback": "ไม่สามารถโหลดหน้านี้ได้",
     "tryAgain": "ลองอีกครั้ง",
-    "reloadApp": "โหลดแอปใหม่"
+    "reloadApp": "โหลดแอปใหม่",
+    "analytics": "วิเคราะห์การประชุม",
+    "reminders": "การแจ้งเตือนล่วงหน้า"
   },
   "nav": {
     "primaryNavigation": "เมนูนำทางหลัก",
@@ -61,7 +63,10 @@ const th = {
     "openMenu": "เปิดเมนูนำทาง",
     "closeMenu": "ปิดเมนูนำทาง",
     "authenticatedUser": "ผู้ใช้ที่ยืนยันตัวตนแล้ว",
-    "account": "บัญชี"
+    "account": "บัญชี",
+    "analytics": "วิเคราะห์การประชุม",
+    "reminders": "การแจ้งเตือนล่วงหน้า",
+    "loginButton": "เข้าสู่ระบบ"
   },
   "topbar": {
     "apiConnected": "เชื่อมต่อ API แล้ว",
@@ -146,7 +151,10 @@ const th = {
       "invalidOrExpiredToken": "ลิงก์รีเซ็ตรหัสผ่านนี้ไม่ถูกต้องหรือหมดอายุแล้ว",
       "requestNewLink": "ขอลิงก์รีเซ็ตใหม่",
       "resetErrorFallback": "ไม่สามารถอัปเดตรหัสผ่านได้ โปรดขอลิงก์ใหม่และลองอีกครั้ง",
-      "resetSuccess": "อัปเดตรหัสผ่านเรียบร้อยแล้ว เข้าสู่ระบบด้วยรหัสผ่านใหม่ของคุณ"
+      "resetSuccess": "อัปเดตรหัสผ่านเรียบร้อยแล้ว เข้าสู่ระบบด้วยรหัสผ่านใหม่ของคุณ",
+      "resendLinkSubmit": "ส่งลิงก์รีเซ็ตอีกครั้ง",
+      "resendLinkIn": "ส่งลิงก์อีกครั้งใน {{seconds}} วิ",
+      "resendAvailableIn": "ส่งอีกครั้งได้ใน {{seconds}} วินาที"
     },
     "notices": {
       "sessionExpired": "เซสชันของคุณหมดอายุแล้ว กรุณาลงชื่อเข้าใช้อีกครั้ง",
@@ -192,15 +200,16 @@ const th = {
     "recentMeetingsTitle": "การประชุมล่าสุด",
     "recentMeetingsSubtitle": "ไฟล์บันทึกล่าสุดจากพื้นที่ทำงานของคุณ",
     "viewAll": "ดูทั้งหมด",
-    "noMeetingsTitle": "ยังไม่มีการประชุม",
+    "noMeetingsTitle": "ยังไม่มีการอัปโหลดการประชุม",
     "noMeetingsBody": "อัปโหลดไฟล์บันทึกเสียงเพื่อสร้างบทถอดเสียง สรุป และรายการดำเนินการ",
     "recentActivityTitle": "กิจกรรมล่าสุด",
     "recentActivitySubtitle": "การประชุมล่าสุดและรายการดำเนินการที่ดึงออกมา",
-    "noActivityTitle": "ยังไม่มีกิจกรรมล่าสุด",
+    "noActivityTitle": "ไม่มีกิจกรรมล่าสุด",
     "noActivityBody": "กิจกรรมจะปรากฏที่นี่เมื่อคุณอัปโหลดหรือประมวลผลการประชุมแรกของคุณ",
     "activityMeetingSubtitle": "การประชุม • {{date}}",
     "activityActionFrom": "รายการดำเนินการจาก {{title}}",
-    "activityActionMeeting": "รายการดำเนินการ • การประชุม #{{id}}"
+    "activityActionMeeting": "รายการดำเนินการ • การประชุม #{{id}}",
+    "welcomeGuest": "ยินดีต้อนรับสู่ Meeting Mate"
   },
   "meetings": {
     "heading": "การประชุมของคุณ",
@@ -308,7 +317,8 @@ const th = {
       "emptyFile": "ไฟล์เสียงที่เลือกว่างเปล่า (0 ไบต์)",
       "exceedsLimit": "ขนาดไฟล์ ({{size}}) เกินขีดจำกัดแบ็กเอนด์ 1 GB (1,000,000,000 ไบต์)",
       "invalidHeader": "ส่วนหัวของไฟล์ไม่ตรงกับไฟล์บันทึก {{format}} ที่ถูกต้อง"
-    }
+    },
+    "loginRequired": "กรุณาเข้าสู่ระบบเพื่ออัปโหลดและประมวลผลบันทึกการประชุมของคุณ"
   },
   "meetingDetails": {
     "backToMeetings": "กลับไปยังการประชุม",
@@ -675,7 +685,8 @@ const th = {
       "validDateError": "กรุณาเลือกวันที่กิจกรรมที่ถูกต้อง (YYYY-MM-DD)",
       "timesRequiredError": "จำเป็นต้องระบุเวลาเริ่มต้นและเวลาสิ้นสุด",
       "endAfterStartError": "เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่มต้น"
-    }
+    },
+    "loginRequired": "กรุณาเข้าสู่ระบบเพื่อจัดการกิจกรรมในปฏิทินของคุณ"
   },
   "notifications": {
     "title": "การแจ้งเตือน การเตือน และการติดตามผล",
@@ -808,7 +819,8 @@ const th = {
       "setReminder": "ตั้งการเตือน",
       "prefillTitle": "การติดตามผล: {{snippet}}",
       "prefillMessage": "การติดตามผลสำหรับ {{meeting}}: {{description}}"
-    }
+    },
+    "loginRequired": "กรุณาเข้าสู่ระบบเพื่อจัดการการแจ้งเตือนและการเตือนความจำ"
   },
   "settings": {
     "title": "การตั้งค่าบัญชีและภาษา",
@@ -838,8 +850,12 @@ const th = {
       "confirmNewPasswordPlaceholder": "ป้อนรหัสผ่านใหม่อีกครั้ง",
       "updatePasswordButton": "อัปเดตรหัสผ่าน",
       "passwordSaved": "อัปเดตรหัสผ่านเรียบร้อยแล้ว",
-      "passwordError": "ไม่สามารถอัปเดตรหัสผ่านได้"
-    }
+      "passwordError": "ไม่สามารถอัปเดตรหัสผ่านได้",
+      "loginRequired": "กรุณาเข้าสู่ระบบเพื่ออัปเดตรหัสผ่านของคุณ"
+    },
+    "loginRequired": "กรุณาเข้าสู่ระบบเพื่อบันทึกการตั้งค่าบัญชีของคุณ",
+    "guestProfileTitle": "ยังไม่ได้เข้าสู่ระบบ",
+    "guestProfileSubtitle": "ใช้ปุ่มเข้าสู่ระบบที่แถบด้านข้างเพื่อเข้าถึงบัญชีของคุณ"
   },
   "languageSelect": {
     "defaultLabel": "ภาษาเป้าหมาย",
@@ -856,7 +872,154 @@ const th = {
     "defaultBadge": "โครงสร้างโมดูลพร้อมแล้ว",
     "defaultAction": "กลับไปยังแดชบอร์ด",
     "endpointsHeading": "ปลายทางแบ็กเอนด์ที่เชื่อมต่อแล้ว (กำหนดค่าชั้นบริการแล้ว)"
+  },
+  "assistant": {
+    "windowTitle": "ผู้ช่วย AI Meeting Mate",
+    "launcherAria": "เปิดผู้ช่วย AI Meeting Mate",
+    "onlineStatus": "ออนไลน์",
+    "clearButton": "ล้างบทสนทนา",
+    "minimizeButton": "ย่อผู้ช่วย",
+    "closeButton": "ปิดผู้ช่วย",
+    "welcomeMessage": "สวัสดี! ฉันคือผู้ช่วย AI ของ Meeting Mate ถามอะไรก็ได้เกี่ยวกับการประชุมที่ผ่านมาของคุณ!",
+    "inputPlaceholder": "ถามเกี่ยวกับการประชุมของคุณ...",
+    "inputAria": "ถามเกี่ยวกับการประชุมของคุณ",
+    "sendButton": "ส่งข้อความ",
+    "loadingReply": "กำลังค้นหาการประชุมและสร้างคำตอบ...",
+    "errorFallback": "ไม่สามารถรับคำตอบได้ในขณะนี้ โปรดลองอีกครั้ง",
+    "emptyAnswerFallback": "ไม่พบข้อมูลนี้ในการประชุมที่บันทึกไว้ของคุณ",
+    "suggestionsHeading": "ลองถามดู",
+    "suggestions": {
+      "summarize": "สรุปการประชุมที่ผ่านมาของฉัน",
+      "pendingActions": "แสดงรายการงานที่ค้างอยู่ทั้งหมด",
+      "lastDecisions": "มีการตัดสินใจอะไรบ้างในการประชุมครั้งล่าสุดของฉัน?"
+    },
+    "sources": {
+      "heading": "แหล่งอ้างอิง",
+      "types": {
+        "summary": "สรุปการประชุม",
+        "transcript": "บันทึกการสนทนา",
+        "decision": "การตัดสินใจ",
+        "action_item": "รายการงาน",
+        "follow_up": "การติดตามผล",
+        "translation": "คำแปล",
+        "suggestion": "คำแนะนำจาก AI"
+      }
+    },
+    "loginRequired": "กรุณาเข้าสู่ระบบเพื่อถามผู้ช่วย AI ของ Meeting Mate"
+  },
+  "analytics": {
+    "badge": "ศูนย์วิเคราะห์",
+    "title": "วิเคราะห์การประชุม",
+    "subtitle": "วิเคราะห์การประชุม — การประชุมทั้งหมด, ระยะเวลารวม, รายการดำเนินการทั้งหมด",
+    "downloadReport": "ดาวน์โหลดรายงานวิเคราะห์",
+    "downloadingReport": "ดาวน์โหลดรายงานวิเคราะห์...",
+    "reportReady": "ดาวน์โหลดรายงานวิเคราะห์ (PDF)",
+    "reportFailed": "ดาวน์โหลดรายงานวิเคราะห์ - Retry",
+    "loadErrorTitle": "วิเคราะห์การประชุม",
+    "filters": {
+      "title": "วิเคราะห์การประชุม",
+      "rangeLabel": "ทั้งหมด",
+      "presets": {
+        "7d": "7 วันที่ผ่านมา",
+        "30d": "30 วันที่ผ่านมา",
+        "3m": "3 เดือนที่ผ่านมา",
+        "6m": "6 เดือนที่ผ่านมา",
+        "all": "ทั้งหมด"
+      },
+      "startDate": "7 วันที่ผ่านมา",
+      "endDate": "30 วันที่ผ่านมา",
+      "status": "เสร็จสิ้น / รอดำเนินการ",
+      "statusAll": "ทั้งหมด",
+      "search": "วิเคราะห์การประชุม",
+      "searchPlaceholder": "วิเคราะห์การประชุม...",
+      "reset": "รีเซ็ตตัวกรอง",
+      "invalidRange": "7 วันที่ผ่านมา > 30 วันที่ผ่านมา"
+    },
+    "cards": {
+      "totalMeetings": "การประชุมทั้งหมด",
+      "completedMeetings": "การประชุมที่เสร็จสิ้น",
+      "processingMeetings": "กำลังดำเนินการ",
+      "failedMeetings": "เกินกำหนด",
+      "totalDuration": "ระยะเวลารวม",
+      "totalActionItems": "รายการดำเนินการทั้งหมด",
+      "completedActionItems": "เสร็จสิ้น (รายการดำเนินการทั้งหมด)",
+      "pendingActionItems": "รอดำเนินการ (รายการดำเนินการทั้งหมด)"
+    },
+    "duration": {
+      "title": "วิเคราะห์การประชุม — ระยะเวลารวม",
+      "subtitle": "ระยะเวลารวม",
+      "totalLabel": "ระยะเวลารวม",
+      "averageLabel": "ระยะเวลารวม (Avg)",
+      "longestLabel": "ระยะเวลารวม (Max)",
+      "shortestLabel": "ระยะเวลารวม (Min)",
+      "noDurationData": "ระยะเวลารวม: 0",
+      "chartAvg": "ระยะเวลารวม (Avg)",
+      "chartTotal": "ระยะเวลารวม",
+      "chartMeetingsCount": "{{count}} การประชุมทั้งหมด"
+    },
+    "actions": {
+      "title": "รายการดำเนินการทั้งหมด",
+      "subtitle": "เสร็จสิ้น, กำลังดำเนินการ, รอดำเนินการ, เกินกำหนด",
+      "completionRate": "เสร็จสิ้น %",
+      "donutTitle": "เสร็จสิ้น / รอดำเนินการ",
+      "barTitle": "เสร็จสิ้น vs รอดำเนินการ",
+      "completed": "เสร็จสิ้น",
+      "inProgress": "กำลังดำเนินการ",
+      "pending": "รอดำเนินการ",
+      "overdue": "เกินกำหนด",
+      "noActionItems": "รายการดำเนินการทั้งหมด: 0"
+    },
+    "trends": {
+      "title": "แนวโน้มการประชุม",
+      "subtitle": "รายวัน / รายสัปดาห์ / รายเดือน",
+      "daily": "รายวัน",
+      "weekly": "รายสัปดาห์",
+      "monthly": "รายเดือน",
+      "totalSeries": "การประชุมทั้งหมด",
+      "completedSeries": "เสร็จสิ้น",
+      "failedSeries": "เกินกำหนด",
+      "noTrends": "แนวโน้มการประชุม: 0"
+    },
+    "insights": {
+      "title": "ข้อมูลเชิงลึกการประชุม",
+      "subtitle": "ข้อมูลเชิงลึกการประชุม",
+      "busiestDay": "แนวโน้มการประชุม (รายวัน)",
+      "busiestWeekday": "แนวโน้มการประชุม (รายสัปดาห์)",
+      "avgDuration": "ระยะเวลารวม",
+      "mostActivePeriod": "แนวโน้มการประชุม (รายเดือน)",
+      "totalDecisions": "ข้อมูลเชิงลึกการประชุม (1)",
+      "totalFollowUps": "ข้อมูลเชิงลึกการประชุม (2)",
+      "completionRate": "เสร็จสิ้น %",
+      "topActionMeetings": "การประชุมทั้งหมด — รายการดำเนินการทั้งหมด",
+      "meetingsCount": "{{count}} การประชุมทั้งหมด",
+      "tasksCount": "{{completed}} / {{total}} เสร็จสิ้น",
+      "noTopMeetings": "รายการดำเนินการทั้งหมด: 0"
+    },
+    "empty": {
+      "title": "วิเคราะห์การประชุม: 0",
+      "body": "การประชุมทั้งหมด / รีเซ็ตตัวกรอง",
+      "uploadCta": "การประชุมทั้งหมด"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — วิเคราะห์การประชุม",
+      "generatedOn": "วิเคราะห์การประชุม",
+      "appliedFilters": "รีเซ็ตตัวกรอง",
+      "filterAllTime": "ทั้งหมด",
+      "sectionOverview": "การประชุมทั้งหมด",
+      "sectionDuration": "ระยะเวลารวม",
+      "sectionActions": "รายการดำเนินการทั้งหมด",
+      "sectionTrends": "แนวโน้มการประชุม",
+      "sectionInsights": "ข้อมูลเชิงลึกการประชุม",
+      "colMetric": "วิเคราะห์การประชุม",
+      "colValue": "รายการดำเนินการทั้งหมด",
+      "colPeriod": "รายเดือน",
+      "colTotal": "การประชุมทั้งหมด",
+      "colCompleted": "เสร็จสิ้น",
+      "colProcessing": "กำลังดำเนินการ",
+      "colFailed": "เกินกำหนด"
+    },
+    "reportLoginRequired": "กรุณาเข้าสู่ระบบเพื่อสร้างและดาวน์โหลดรายงานวิเคราะห์ส่วนตัว"
   }
-}
+};
 
-export default th
+export default th;

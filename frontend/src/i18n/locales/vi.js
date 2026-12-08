@@ -47,7 +47,9 @@ const vi = {
     "errorTitle": "Không thể tải trang",
     "errorFallback": "Không thể tải trang này.",
     "tryAgain": "Thử lại",
-    "reloadApp": "Tải lại ứng dụng"
+    "reloadApp": "Tải lại ứng dụng",
+    "analytics": "Phân tích Cuộc họp",
+    "reminders": "Lời nhắc"
   },
   "nav": {
     "primaryNavigation": "Điều hướng chính",
@@ -61,7 +63,10 @@ const vi = {
     "openMenu": "Mở menu điều hướng",
     "closeMenu": "Đóng menu điều hướng",
     "authenticatedUser": "Người dùng đã xác thực",
-    "account": "Tài khoản"
+    "account": "Tài khoản",
+    "analytics": "Phân tích Cuộc họp",
+    "reminders": "Lời nhắc",
+    "loginButton": "Đăng nhập"
   },
   "topbar": {
     "apiConnected": "API đã kết nối",
@@ -146,7 +151,10 @@ const vi = {
       "invalidOrExpiredToken": "Liên kết đặt lại mật khẩu này không hợp lệ hoặc đã hết hạn.",
       "requestNewLink": "Yêu cầu liên kết mới",
       "resetErrorFallback": "Không thể cập nhật mật khẩu. Hãy yêu cầu liên kết mới và thử lại.",
-      "resetSuccess": "Cập nhật mật khẩu thành công. Hãy đăng nhập bằng mật khẩu mới của bạn."
+      "resetSuccess": "Cập nhật mật khẩu thành công. Hãy đăng nhập bằng mật khẩu mới của bạn.",
+      "resendLinkSubmit": "Gửi lại liên kết đặt lại",
+      "resendLinkIn": "Gửi lại sau {{seconds}}s",
+      "resendAvailableIn": "Có thể gửi lại sau {{seconds}} giây"
     },
     "notices": {
       "sessionExpired": "Phiên của bạn đã hết hạn. Vui lòng đăng nhập lại.",
@@ -192,15 +200,16 @@ const vi = {
     "recentMeetingsTitle": "Cuộc họp gần đây",
     "recentMeetingsSubtitle": "Các bản ghi mới nhất từ không gian làm việc của bạn",
     "viewAll": "Xem tất cả",
-    "noMeetingsTitle": "Chưa có cuộc họp nào",
+    "noMeetingsTitle": "Chưa có cuộc họp nào được tải lên.",
     "noMeetingsBody": "Tải lên bản ghi âm để tạo bản chép lời, tóm tắt và hạng mục hành động.",
     "recentActivityTitle": "Hoạt động gần đây",
     "recentActivitySubtitle": "Các cuộc họp gần đây và hạng mục hành động được trích xuất",
-    "noActivityTitle": "Chưa có hoạt động gần đây",
+    "noActivityTitle": "Không có hoạt động gần đây.",
     "noActivityBody": "Hoạt động sẽ xuất hiện tại đây sau khi bạn tải lên hoặc xử lý cuộc họp đầu tiên.",
     "activityMeetingSubtitle": "Cuộc họp • {{date}}",
     "activityActionFrom": "Hạng mục hành động từ {{title}}",
-    "activityActionMeeting": "Hạng mục hành động • Cuộc họp #{{id}}"
+    "activityActionMeeting": "Hạng mục hành động • Cuộc họp #{{id}}",
+    "welcomeGuest": "Chào mừng đến với Meeting Mate"
   },
   "meetings": {
     "heading": "Cuộc họp của bạn",
@@ -308,7 +317,8 @@ const vi = {
       "emptyFile": "Tệp âm thanh đã chọn bị trống (0 byte).",
       "exceedsLimit": "Kích thước tệp ({{size}}) vượt quá giới hạn backend 1 GB (1.000.000.000 byte).",
       "invalidHeader": "Phần đầu tệp không khớp với bản ghi {{format}} hợp lệ."
-    }
+    },
+    "loginRequired": "Vui lòng đăng nhập để tải lên và xử lý bản ghi cuộc họp của bạn."
   },
   "meetingDetails": {
     "backToMeetings": "Quay lại Cuộc họp",
@@ -675,7 +685,8 @@ const vi = {
       "validDateError": "Vui lòng chọn ngày sự kiện hợp lệ (YYYY-MM-DD).",
       "timesRequiredError": "Giờ bắt đầu và giờ kết thúc là bắt buộc.",
       "endAfterStartError": "Giờ kết thúc phải sau giờ bắt đầu."
-    }
+    },
+    "loginRequired": "Vui lòng đăng nhập để quản lý các sự kiện lịch của bạn."
   },
   "notifications": {
     "title": "Thông báo, Lời nhắc & Mục theo dõi",
@@ -808,7 +819,8 @@ const vi = {
       "setReminder": "Đặt lời nhắc",
       "prefillTitle": "Theo dõi: {{snippet}}",
       "prefillMessage": "Theo dõi cho {{meeting}}: {{description}}"
-    }
+    },
+    "loginRequired": "Vui lòng đăng nhập để quản lý thông báo và lời nhắc của bạn."
   },
   "settings": {
     "title": "Tùy chọn Tài khoản & Ngôn ngữ",
@@ -838,8 +850,12 @@ const vi = {
       "confirmNewPasswordPlaceholder": "Nhập lại mật khẩu mới",
       "updatePasswordButton": "Cập nhật mật khẩu",
       "passwordSaved": "Đã cập nhật mật khẩu thành công.",
-      "passwordError": "Không thể cập nhật mật khẩu."
-    }
+      "passwordError": "Không thể cập nhật mật khẩu.",
+      "loginRequired": "Vui lòng đăng nhập để cập nhật mật khẩu của bạn."
+    },
+    "loginRequired": "Vui lòng đăng nhập để lưu cài đặt tài khoản của bạn.",
+    "guestProfileTitle": "Chưa đăng nhập",
+    "guestProfileSubtitle": "Sử dụng nút Đăng nhập ở thanh bên để truy cập tài khoản của bạn."
   },
   "languageSelect": {
     "defaultLabel": "Ngôn ngữ đích",
@@ -856,7 +872,154 @@ const vi = {
     "defaultBadge": "Khung mô-đun sẵn sàng",
     "defaultAction": "Quay lại Bảng điều khiển",
     "endpointsHeading": "Các điểm cuối Backend đã kết nối (Đã cấu hình lớp dịch vụ)"
+  },
+  "assistant": {
+    "windowTitle": "Trợ lý AI Meeting Mate",
+    "launcherAria": "Mở Trợ lý AI Meeting Mate",
+    "onlineStatus": "Trực tuyến",
+    "clearButton": "Xóa cuộc trò chuyện",
+    "minimizeButton": "Thu nhỏ trợ lý",
+    "closeButton": "Đóng trợ lý",
+    "welcomeMessage": "Xin chào! Tôi là Trợ lý AI Meeting Mate của bạn. Hãy hỏi tôi bất cứ điều gì về các cuộc họp trước đây của bạn!",
+    "inputPlaceholder": "Hỏi về các cuộc họp của bạn...",
+    "inputAria": "Hỏi về các cuộc họp của bạn",
+    "sendButton": "Gửi tin nhắn",
+    "loadingReply": "Đang tìm kiếm cuộc họp và tạo câu trả lời...",
+    "errorFallback": "Hiện không thể nhận được câu trả lời. Vui lòng thử lại.",
+    "emptyAnswerFallback": "Tôi không thể tìm thấy thông tin này trong các cuộc họp đã lưu của bạn.",
+    "suggestionsHeading": "Thử hỏi",
+    "suggestions": {
+      "summarize": "Tóm tắt các cuộc họp trước của tôi.",
+      "pendingActions": "Hiển thị tất cả các mục hành động đang chờ xử lý.",
+      "lastDecisions": "Những quyết định nào đã được đưa ra trong cuộc họp gần nhất của tôi?"
+    },
+    "sources": {
+      "heading": "Nguồn",
+      "types": {
+        "summary": "Tóm tắt cuộc họp",
+        "transcript": "Bản chép lời",
+        "decision": "Quyết định",
+        "action_item": "Mục hành động",
+        "follow_up": "Theo dõi",
+        "translation": "Bản dịch",
+        "suggestion": "Đề xuất AI"
+      }
+    },
+    "loginRequired": "Vui lòng đăng nhập để hỏi Trợ lý AI Meeting Mate."
+  },
+  "analytics": {
+    "badge": "Trung tâm Phân tích",
+    "title": "Phân tích Cuộc họp",
+    "subtitle": "Phân tích Cuộc họp — Tổng Cuộc họp, Tổng Thời lượng, Tổng Mục hành động",
+    "downloadReport": "Tải Báo cáo Phân tích",
+    "downloadingReport": "Tải Báo cáo Phân tích...",
+    "reportReady": "Tải Báo cáo Phân tích (PDF)",
+    "reportFailed": "Tải Báo cáo Phân tích - Retry",
+    "loadErrorTitle": "Phân tích Cuộc họp",
+    "filters": {
+      "title": "Phân tích Cuộc họp",
+      "rangeLabel": "Toàn thời gian",
+      "presets": {
+        "7d": "7 ngày qua",
+        "30d": "30 ngày qua",
+        "3m": "3 tháng qua",
+        "6m": "6 tháng qua",
+        "all": "Toàn thời gian"
+      },
+      "startDate": "7 ngày qua",
+      "endDate": "30 ngày qua",
+      "status": "Hoàn thành / Chờ xử lý",
+      "statusAll": "Toàn thời gian",
+      "search": "Phân tích Cuộc họp",
+      "searchPlaceholder": "Phân tích Cuộc họp...",
+      "reset": "Đặt lại Bộ lọc",
+      "invalidRange": "7 ngày qua > 30 ngày qua"
+    },
+    "cards": {
+      "totalMeetings": "Tổng Cuộc họp",
+      "completedMeetings": "Cuộc họp Hoàn thành",
+      "processingMeetings": "Đang thực hiện",
+      "failedMeetings": "Quá hạn",
+      "totalDuration": "Tổng Thời lượng",
+      "totalActionItems": "Tổng Mục hành động",
+      "completedActionItems": "Hoàn thành (Tổng Mục hành động)",
+      "pendingActionItems": "Chờ xử lý (Tổng Mục hành động)"
+    },
+    "duration": {
+      "title": "Phân tích Cuộc họp — Tổng Thời lượng",
+      "subtitle": "Tổng Thời lượng",
+      "totalLabel": "Tổng Thời lượng",
+      "averageLabel": "Tổng Thời lượng (Avg)",
+      "longestLabel": "Tổng Thời lượng (Max)",
+      "shortestLabel": "Tổng Thời lượng (Min)",
+      "noDurationData": "Tổng Thời lượng: 0",
+      "chartAvg": "Tổng Thời lượng (Avg)",
+      "chartTotal": "Tổng Thời lượng",
+      "chartMeetingsCount": "{{count}} Tổng Cuộc họp"
+    },
+    "actions": {
+      "title": "Tổng Mục hành động",
+      "subtitle": "Hoàn thành, Đang thực hiện, Chờ xử lý, Quá hạn",
+      "completionRate": "Hoàn thành %",
+      "donutTitle": "Hoàn thành / Chờ xử lý",
+      "barTitle": "Hoàn thành vs Chờ xử lý",
+      "completed": "Hoàn thành",
+      "inProgress": "Đang thực hiện",
+      "pending": "Chờ xử lý",
+      "overdue": "Quá hạn",
+      "noActionItems": "Tổng Mục hành động: 0"
+    },
+    "trends": {
+      "title": "Xu hướng Cuộc họp",
+      "subtitle": "Hàng ngày / Hàng tuần / Hàng tháng",
+      "daily": "Hàng ngày",
+      "weekly": "Hàng tuần",
+      "monthly": "Hàng tháng",
+      "totalSeries": "Tổng Cuộc họp",
+      "completedSeries": "Hoàn thành",
+      "failedSeries": "Quá hạn",
+      "noTrends": "Xu hướng Cuộc họp: 0"
+    },
+    "insights": {
+      "title": "Thông tin Chi tiết",
+      "subtitle": "Thông tin Chi tiết",
+      "busiestDay": "Xu hướng Cuộc họp (Hàng ngày)",
+      "busiestWeekday": "Xu hướng Cuộc họp (Hàng tuần)",
+      "avgDuration": "Tổng Thời lượng",
+      "mostActivePeriod": "Xu hướng Cuộc họp (Hàng tháng)",
+      "totalDecisions": "Thông tin Chi tiết (1)",
+      "totalFollowUps": "Thông tin Chi tiết (2)",
+      "completionRate": "Hoàn thành %",
+      "topActionMeetings": "Tổng Cuộc họp — Tổng Mục hành động",
+      "meetingsCount": "{{count}} Tổng Cuộc họp",
+      "tasksCount": "{{completed}} / {{total}} Hoàn thành",
+      "noTopMeetings": "Tổng Mục hành động: 0"
+    },
+    "empty": {
+      "title": "Phân tích Cuộc họp: 0",
+      "body": "Tổng Cuộc họp / Đặt lại Bộ lọc",
+      "uploadCta": "Tổng Cuộc họp"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — Phân tích Cuộc họp",
+      "generatedOn": "Phân tích Cuộc họp",
+      "appliedFilters": "Đặt lại Bộ lọc",
+      "filterAllTime": "Toàn thời gian",
+      "sectionOverview": "Tổng Cuộc họp",
+      "sectionDuration": "Tổng Thời lượng",
+      "sectionActions": "Tổng Mục hành động",
+      "sectionTrends": "Xu hướng Cuộc họp",
+      "sectionInsights": "Thông tin Chi tiết",
+      "colMetric": "Phân tích Cuộc họp",
+      "colValue": "Tổng Mục hành động",
+      "colPeriod": "Hàng tháng",
+      "colTotal": "Tổng Cuộc họp",
+      "colCompleted": "Hoàn thành",
+      "colProcessing": "Đang thực hiện",
+      "colFailed": "Quá hạn"
+    },
+    "reportLoginRequired": "Vui lòng đăng nhập để tạo và tải xuống báo cáo phân tích riêng tư."
   }
-}
+};
 
-export default vi
+export default vi;

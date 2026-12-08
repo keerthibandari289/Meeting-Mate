@@ -20,6 +20,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Button } from '../components/common/Button'
 import { Card } from '../components/common/Card'
 import { ConfirmDialog } from '../components/common/ConfirmDialog'
+import { FormattedContent } from '../components/common/FormattedContent'
 import { StatusBadge } from '../components/common/StatusBadge'
 import { ActionItemsSection } from '../components/meetings/ActionItemsSection'
 import { CopyButton } from '../components/meetings/CopyButton'
@@ -368,11 +369,8 @@ export default function MeetingDetails() {
               )}
 
               {summaryText ? (
-                <div
-                  dir="auto"
-                  className="whitespace-pre-line rounded-xl border border-white/[0.08] bg-[#070B1E]/80 p-4 text-sm leading-relaxed text-slate-200"
-                >
-                  {showFullSummary ? parsedSummary.raw : parsedSummary.overview}
+                <div className="rounded-xl border border-white/[0.08] bg-[#070B1E]/80 p-4 text-sm leading-relaxed text-slate-200">
+                  <FormattedContent content={showFullSummary ? parsedSummary.raw : parsedSummary.overview} />
                 </div>
               ) : (
                 <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.03] px-4 py-8 text-center">
@@ -414,7 +412,7 @@ export default function MeetingDetails() {
                       className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-[#080E23]/75 px-4 py-3 text-sm text-slate-200 transition-colors hover:border-cyan-400/25"
                     >
                       <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
-                      <span dir="auto">{point}</span>
+                      <FormattedContent content={point} inline />
                     </li>
                   ))}
                 </ul>
@@ -484,7 +482,7 @@ export default function MeetingDetails() {
                       key={item.id}
                       className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#080E23]/75 px-4 py-3 text-sm text-slate-200"
                     >
-                      <span dir="auto">{item.description}</span>
+                      <FormattedContent content={item.description} inline />
                       <span className="rounded-lg border border-white/10 bg-white/[0.05] px-2.5 py-0.5 text-xs font-medium text-cyan-200">
                         {item.follow_up_date || t('meetingDetails.noDateSpecified')}
                       </span>
@@ -547,11 +545,8 @@ export default function MeetingDetails() {
 
               {transcriptText ? (
                 <div className="space-y-3">
-                  <div
-                    dir="auto"
-                    className="whitespace-pre-wrap rounded-xl border border-white/[0.08] bg-[#070B1E]/80 p-4 font-normal text-sm leading-relaxed text-slate-200"
-                  >
-                    {displayedTranscript}
+                  <div className="rounded-xl border border-white/[0.08] bg-[#070B1E]/80 p-4 font-normal text-sm leading-relaxed text-slate-200">
+                    <FormattedContent content={displayedTranscript} />
                   </div>
                   {transcriptIsLong && !transcriptExpanded && (
                     <button

@@ -13,6 +13,7 @@ import {
 import { useTranslation } from '../../hooks/useTranslation'
 import { Button } from '../common/Button'
 import { Card } from '../common/Card'
+import { FormattedContent } from '../common/FormattedContent'
 import { InputField } from '../common/InputField'
 import { StatusBadge } from '../common/StatusBadge'
 import {
@@ -266,7 +267,7 @@ export function MeetingSuggestionsSection({
                   <div className="min-w-0 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <h4 dir="auto" className="text-sm font-semibold text-white">
-                        {suggestion.title}
+                        <FormattedContent content={suggestion.title} inline size="sm" />
                       </h4>
                       <StatusBadge tone={badgeMeta.tone} dot>
                         {badgeMeta.label}
@@ -307,12 +308,12 @@ export function MeetingSuggestionsSection({
                     </div>
 
                     {suggestion.reason && (
-                      <p dir="auto" className="text-xs leading-relaxed text-slate-300">
+                      <div dir="auto" className="text-xs leading-relaxed text-slate-300">
                         <span className="font-medium text-slate-200">
                           {t('calendar.suggestions.reason')}
                         </span>{' '}
-                        {suggestion.reason}
-                      </p>
+                        <FormattedContent content={suggestion.reason} inline size="sm" />
+                      </div>
                     )}
 
                     {suggestion.approval_status === 'confirmed' && suggestion.calendar_event_id && (

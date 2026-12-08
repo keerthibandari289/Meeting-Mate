@@ -17,6 +17,7 @@ import { ConfirmDialog } from '../components/common/ConfirmDialog'
 import { IllustrationImage } from '../components/common/IllustrationImage'
 import { MeetingCard } from '../components/meetings/MeetingCard'
 import { useLanguage } from '../context/LanguageContext'
+import { useAuth } from '../hooks/useAuth'
 import { formatLocalizedNumber } from '../i18n/formatters'
 import { meetingService } from '../services/meetingService'
 import { parseApiError } from '../utils/errorUtils'
@@ -40,6 +41,7 @@ const SORT_OPTIONS = [
 ]
 
 export default function Meetings() {
+  const { isAuthenticated } = useAuth()
   const { languages, uiLanguage, t } = useLanguage()
 
   const [searchInput, setSearchInput] = useState('')
@@ -49,7 +51,7 @@ export default function Meetings() {
   const [page, setPage] = useState(1)
 
   const [meetings, setMeetings] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(() => isAuthenticated)
   const [error, setError] = useState('')
 
   const [deleteTarget, setDeleteTarget] = useState(null)
@@ -65,10 +67,17 @@ export default function Meetings() {
   }, [searchInput])
 
   const loadMeetings = useCallback(async () => {
-    setLoading(true)
     setError('')
     const sortCfg = SORT_OPTIONS.find((opt) => opt.value === sortOption) || SORT_OPTIONS[0]
 
+    if (!isAuthenticated) {
+      setMeetings([])
+      setPage(1)
+      setLoading(false)
+      return
+    }
+
+    setLoading(true)
     try {
       const params = {
         sort_by: sortCfg.sortBy,
@@ -86,7 +95,7 @@ export default function Meetings() {
     } finally {
       setLoading(false)
     }
-  }, [debouncedSearch, statusFilter, sortOption])
+  }, [debouncedSearch, isAuthenticated, statusFilter, sortOption])
 
   useEffect(() => {
     loadMeetings()

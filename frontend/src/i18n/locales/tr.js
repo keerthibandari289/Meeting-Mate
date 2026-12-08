@@ -47,7 +47,9 @@ const tr = {
     "errorTitle": "Sayfa yüklenemedi",
     "errorFallback": "Bu sayfa yüklenemiyor.",
     "tryAgain": "Tekrar Dene",
-    "reloadApp": "Uygulamayı Yeniden Yükle"
+    "reloadApp": "Uygulamayı Yeniden Yükle",
+    "analytics": "Toplantı Analitiği",
+    "reminders": "Hatırlatıcılar"
   },
   "nav": {
     "primaryNavigation": "Ana Gezinme",
@@ -61,7 +63,10 @@ const tr = {
     "openMenu": "Gezinme menüsünü aç",
     "closeMenu": "Gezinme menüsünü kapat",
     "authenticatedUser": "Kimliği Doğrulanmış Kullanıcı",
-    "account": "Hesap"
+    "account": "Hesap",
+    "analytics": "Toplantı Analitiği",
+    "reminders": "Hatırlatıcılar",
+    "loginButton": "Giriş Yap"
   },
   "topbar": {
     "apiConnected": "API Bağlı",
@@ -146,7 +151,10 @@ const tr = {
       "invalidOrExpiredToken": "Bu şifre sıfırlama bağlantısı geçersiz veya süresi dolmuş.",
       "requestNewLink": "Yeni sıfırlama bağlantısı iste",
       "resetErrorFallback": "Şifre güncellenemedi. Yeni bir bağlantı isteyip tekrar deneyin.",
-      "resetSuccess": "Şifre başarıyla güncellendi. Yeni şifrenizle oturum açın."
+      "resetSuccess": "Şifre başarıyla güncellendi. Yeni şifrenizle oturum açın.",
+      "resendLinkSubmit": "Sıfırlama bağlantısını yeniden gönder",
+      "resendLinkIn": "Bağlantıyı {{seconds}} sn içinde yeniden gönder",
+      "resendAvailableIn": "{{seconds}} saniye içinde yeniden gönderilebilir"
     },
     "notices": {
       "sessionExpired": "Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.",
@@ -192,15 +200,16 @@ const tr = {
     "recentMeetingsTitle": "Son Toplantılar",
     "recentMeetingsSubtitle": "Çalışma alanınızdaki en son kayıtlar",
     "viewAll": "Tümünü gör",
-    "noMeetingsTitle": "Henüz toplantı yok",
+    "noMeetingsTitle": "Henüz yüklenmiş toplantı yok.",
     "noMeetingsBody": "Döküm, özet ve eylem maddeleri oluşturmak için bir ses kaydı yükleyin.",
     "recentActivityTitle": "Son Etkinlikler",
     "recentActivitySubtitle": "Son toplantılar ve çıkarılan eylem maddeleri",
-    "noActivityTitle": "Henüz son etkinlik yok",
+    "noActivityTitle": "Son etkinlik yok.",
     "noActivityBody": "İlk toplantınızı yüklediğinizde veya işlediğinizde etkinlik burada görünecektir.",
     "activityMeetingSubtitle": "Toplantı • {{date}}",
     "activityActionFrom": "{{title}} toplantısından eylem maddesi",
-    "activityActionMeeting": "Eylem maddesi • Toplantı #{{id}}"
+    "activityActionMeeting": "Eylem maddesi • Toplantı #{{id}}",
+    "welcomeGuest": "Meeting Mate’e Hoş Geldiniz"
   },
   "meetings": {
     "heading": "Toplantılarınız",
@@ -308,7 +317,8 @@ const tr = {
       "emptyFile": "Seçilen ses dosyası boş (0 bayt).",
       "exceedsLimit": "Dosya boyutu ({{size}}), 1 GB (1.000.000.000 bayt) arka uç sınırını aşıyor.",
       "invalidHeader": "Dosya başlığı geçerli bir {{format}} kaydıyla eşleşmiyor."
-    }
+    },
+    "loginRequired": "Toplantı kayıtlarınızı yüklemek ve işlemek için lütfen giriş yapın."
   },
   "meetingDetails": {
     "backToMeetings": "Toplantılara Dön",
@@ -675,7 +685,8 @@ const tr = {
       "validDateError": "Lütfen geçerli bir etkinlik tarihi (YYYY-AA-GG) seçin.",
       "timesRequiredError": "Başlangıç ve bitiş saatleri gereklidir.",
       "endAfterStartError": "Bitiş saati başlangıç saatinden sonra olmalıdır."
-    }
+    },
+    "loginRequired": "Takvim etkinliklerinizi yönetmek için lütfen giriş yapın."
   },
   "notifications": {
     "title": "Bildirimler, Hatırlatıcılar ve Takipler",
@@ -808,7 +819,8 @@ const tr = {
       "setReminder": "Hatırlatıcı Kur",
       "prefillTitle": "Takip: {{snippet}}",
       "prefillMessage": "{{meeting}} için takip: {{description}}"
-    }
+    },
+    "loginRequired": "Bildirimlerinizi ve hatırlatıcılarınızı yönetmek için lütfen giriş yapın."
   },
   "settings": {
     "title": "Hesap ve Dil Tercihleri",
@@ -838,8 +850,12 @@ const tr = {
       "confirmNewPasswordPlaceholder": "Yeni şifreni yeniden gir",
       "updatePasswordButton": "Şifreyi güncelle",
       "passwordSaved": "Şifre başarıyla güncellendi.",
-      "passwordError": "Şifre güncellenemedi."
-    }
+      "passwordError": "Şifre güncellenemedi.",
+      "loginRequired": "Şifrenizi güncellemek için lütfen giriş yapın."
+    },
+    "loginRequired": "Hesap ayarlarınızı kaydetmek için lütfen giriş yapın.",
+    "guestProfileTitle": "Giriş yapılmadı",
+    "guestProfileSubtitle": "Hesabınıza erişmek için kenar çubuğundaki Giriş Yap düğmesini kullanın."
   },
   "languageSelect": {
     "defaultLabel": "Hedef dil",
@@ -856,7 +872,154 @@ const tr = {
     "defaultBadge": "Modül Kabuğu Hazır",
     "defaultAction": "Kontrol Paneline Dön",
     "endpointsHeading": "Bağlı Arka Uç Uç Noktaları (Hizmet Katmanı Yapılandırıldı)"
+  },
+  "assistant": {
+    "windowTitle": "Meeting Mate Yapay Zeka Asistanı",
+    "launcherAria": "Meeting Mate Yapay Zeka Asistanını aç",
+    "onlineStatus": "Çevrimiçi",
+    "clearButton": "Sohbeti temizle",
+    "minimizeButton": "Asistanı küçült",
+    "closeButton": "Asistanı kapat",
+    "welcomeMessage": "Merhaba! Ben Meeting Mate Yapay Zeka Asistanınızım. Önceki toplantılarınız hakkında bana her şeyi sorabilirsiniz!",
+    "inputPlaceholder": "Toplantılarınız hakkında sorun...",
+    "inputAria": "Toplantılarınız hakkında sorun",
+    "sendButton": "Mesaj gönder",
+    "loadingReply": "Toplantılarınız taranıyor ve yanıt oluşturuluyor...",
+    "errorFallback": "Şu anda yanıt alınamıyor. Lütfen tekrar deneyin.",
+    "emptyAnswerFallback": "Kayıtlı toplantılarınızda bu bilgiyi bulamadım.",
+    "suggestionsHeading": "Şunları sorabilirsiniz",
+    "suggestions": {
+      "summarize": "Önceki toplantılarımı özetle.",
+      "pendingActions": "Bekleyen tüm eylem maddelerini göster.",
+      "lastDecisions": "Son toplantımda hangi kararlar alındı?"
+    },
+    "sources": {
+      "heading": "Kaynaklar",
+      "types": {
+        "summary": "Toplantı özeti",
+        "transcript": "Deşifre",
+        "decision": "Karar",
+        "action_item": "Eylem maddesi",
+        "follow_up": "Takip",
+        "translation": "Çeviri",
+        "suggestion": "Yapay zeka önerisi"
+      }
+    },
+    "loginRequired": "Meeting Mate YZ Asistanına sormak için lütfen giriş yapın."
+  },
+  "analytics": {
+    "badge": "Analitik Merkezi",
+    "title": "Toplantı Analitiği",
+    "subtitle": "Toplantı Analitiği — Toplam Toplantı, Toplam Süre, Eylem Maddeleri",
+    "downloadReport": "Analitik Raporu İndir",
+    "downloadingReport": "Analitik Raporu İndir...",
+    "reportReady": "Analitik Raporu İndir (PDF)",
+    "reportFailed": "Analitik Raporu İndir - Retry",
+    "loadErrorTitle": "Toplantı Analitiği",
+    "filters": {
+      "title": "Toplantı Analitiği",
+      "rangeLabel": "Tüm zamanlar",
+      "presets": {
+        "7d": "Son 7 gün",
+        "30d": "Son 30 gün",
+        "3m": "Son 3 ay",
+        "6m": "Son 6 ay",
+        "all": "Tüm zamanlar"
+      },
+      "startDate": "Son 7 gün",
+      "endDate": "Son 30 gün",
+      "status": "Tamamlandı / Beklemede",
+      "statusAll": "Tüm zamanlar",
+      "search": "Toplantı Analitiği",
+      "searchPlaceholder": "Toplantı Analitiği...",
+      "reset": "Filtreleri Sıfırla",
+      "invalidRange": "Son 7 gün > Son 30 gün"
+    },
+    "cards": {
+      "totalMeetings": "Toplam Toplantı",
+      "completedMeetings": "Tamamlanan Toplantı",
+      "processingMeetings": "Devam Ediyor",
+      "failedMeetings": "Gecikmiş",
+      "totalDuration": "Toplam Süre",
+      "totalActionItems": "Eylem Maddeleri",
+      "completedActionItems": "Tamamlandı (Eylem Maddeleri)",
+      "pendingActionItems": "Beklemede (Eylem Maddeleri)"
+    },
+    "duration": {
+      "title": "Toplantı Analitiği — Toplam Süre",
+      "subtitle": "Toplam Süre",
+      "totalLabel": "Toplam Süre",
+      "averageLabel": "Toplam Süre (Avg)",
+      "longestLabel": "Toplam Süre (Max)",
+      "shortestLabel": "Toplam Süre (Min)",
+      "noDurationData": "Toplam Süre: 0",
+      "chartAvg": "Toplam Süre (Avg)",
+      "chartTotal": "Toplam Süre",
+      "chartMeetingsCount": "{{count}} Toplam Toplantı"
+    },
+    "actions": {
+      "title": "Eylem Maddeleri",
+      "subtitle": "Tamamlandı, Devam Ediyor, Beklemede, Gecikmiş",
+      "completionRate": "Tamamlandı %",
+      "donutTitle": "Tamamlandı / Beklemede",
+      "barTitle": "Tamamlandı vs Beklemede",
+      "completed": "Tamamlandı",
+      "inProgress": "Devam Ediyor",
+      "pending": "Beklemede",
+      "overdue": "Gecikmiş",
+      "noActionItems": "Eylem Maddeleri: 0"
+    },
+    "trends": {
+      "title": "Toplantı Eğilimleri",
+      "subtitle": "Günlük / Haftalık / Aylık",
+      "daily": "Günlük",
+      "weekly": "Haftalık",
+      "monthly": "Aylık",
+      "totalSeries": "Toplam Toplantı",
+      "completedSeries": "Tamamlandı",
+      "failedSeries": "Gecikmiş",
+      "noTrends": "Toplantı Eğilimleri: 0"
+    },
+    "insights": {
+      "title": "Toplantı İçgörüleri",
+      "subtitle": "Toplantı İçgörüleri",
+      "busiestDay": "Toplantı Eğilimleri (Günlük)",
+      "busiestWeekday": "Toplantı Eğilimleri (Haftalık)",
+      "avgDuration": "Toplam Süre",
+      "mostActivePeriod": "Toplantı Eğilimleri (Aylık)",
+      "totalDecisions": "Toplantı İçgörüleri (1)",
+      "totalFollowUps": "Toplantı İçgörüleri (2)",
+      "completionRate": "Tamamlandı %",
+      "topActionMeetings": "Toplam Toplantı — Eylem Maddeleri",
+      "meetingsCount": "{{count}} Toplam Toplantı",
+      "tasksCount": "{{completed}} / {{total}} Tamamlandı",
+      "noTopMeetings": "Eylem Maddeleri: 0"
+    },
+    "empty": {
+      "title": "Toplantı Analitiği: 0",
+      "body": "Toplam Toplantı / Filtreleri Sıfırla",
+      "uploadCta": "Toplam Toplantı"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — Toplantı Analitiği",
+      "generatedOn": "Toplantı Analitiği",
+      "appliedFilters": "Filtreleri Sıfırla",
+      "filterAllTime": "Tüm zamanlar",
+      "sectionOverview": "Toplam Toplantı",
+      "sectionDuration": "Toplam Süre",
+      "sectionActions": "Eylem Maddeleri",
+      "sectionTrends": "Toplantı Eğilimleri",
+      "sectionInsights": "Toplantı İçgörüleri",
+      "colMetric": "Toplantı Analitiği",
+      "colValue": "Eylem Maddeleri",
+      "colPeriod": "Aylık",
+      "colTotal": "Toplam Toplantı",
+      "colCompleted": "Tamamlandı",
+      "colProcessing": "Devam Ediyor",
+      "colFailed": "Gecikmiş"
+    },
+    "reportLoginRequired": "Özel analiz raporları oluşturmak ve indirmek için lütfen giriş yapın."
   }
-}
+};
 
-export default tr
+export default tr;

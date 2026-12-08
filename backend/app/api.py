@@ -18,7 +18,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 
 from app import tts_service, uploads
+from app.analytics_repository import get_user_analytics_overview
 from app.action_extractor import ActionExtractionError, extract_meeting_actions
+from app.assistant_service import (
+    AssistantError,
+    answer_meeting_question,
+    clear_conversation_history,
+)
 from app.audio_duration import wav_duration_minutes
 from app.audio_formats import UnsupportedAudioFormat
 from app.audio_preprocessing import AudioProcessingError, probe_audio
@@ -87,6 +93,7 @@ from app.multilingual_service import (
     start_background_meeting_translation,
 )
 from app.password_reset_service import (
+    PasswordResetCooldownError,
     complete_password_reset,
     request_password_reset,
     validate_reset_token,
@@ -113,6 +120,9 @@ from app.schemas import (
     ActionItemListResponse,
     ActionItemRecord,
     ActionItemUpdateRequest,
+    AnalyticsOverviewResponse,
+    AssistantChatRequest,
+    AssistantChatResponse,
     AudioUploadResponse,
     AuthLoginRequest,
     AuthRegisterRequest,
@@ -126,6 +136,7 @@ from app.schemas import (
     FollowUpListResponse,
     FollowUpRecord,
     ForgotPasswordRequest,
+    ForgotPasswordResponse,
     GenericMessageResponse,
     HealthResponse,
     LanguageItem,
@@ -315,6 +326,10 @@ def create_app(
         max_requests=_env_int("RESET_RATE_LIMIT_REQUESTS", 5),
         window_seconds=_env_int("RESET_RATE_LIMIT_WINDOW_SECONDS", 60),
     )
+    assistant_limiter = SlidingWindowRateLimiter(
+        max_requests=_env_int("ASSISTANT_RATE_LIMIT_REQUESTS", 30),
+        window_seconds=_env_int("ASSISTANT_RATE_LIMIT_WINDOW_SECONDS", 60),
+    )
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
@@ -366,6 +381,7 @@ def create_app(
             client_ip = request.client.host if request.client else "unknown"
             path = request.url.path
             is_reset_route = path == "/auth/forgot-password"
+            is_assistant_route = path.startswith("/assistant/")
             is_auth_route = path.startswith("/auth/")
             limiter = auth_limiter if is_auth_route else general_limiter
             allowed, retry_after, _remaining = limiter.check(
@@ -373,6 +389,8 @@ def create_app(
             )
             if allowed and is_reset_route:
                 allowed, retry_after, _remaining = reset_limiter.check(f"{client_ip}:reset")
+            if allowed and is_assistant_route:
+                allowed, retry_after, _remaining = assistant_limiter.check(f"{client_ip}:assistant")
             if not allowed:
                 return JSONResponse(
                     status_code=status.HTTP_429_TOO_MANY_REQUESTS,
@@ -383,6 +401,22 @@ def create_app(
                     ).model_dump(),
                 )
         return await call_next(request)
+
+    @api.exception_handler(PasswordResetCooldownError)
+    async def password_reset_cooldown_error_handler(
+        _request: Request,
+        exc: PasswordResetCooldownError,
+    ):
+        return JSONResponse(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            headers={"Retry-After": str(exc.remaining_seconds)},
+            content={
+                "detail": str(exc),
+                "error_type": "CooldownActive",
+                "retry_after_seconds": exc.remaining_seconds,
+                "cooldown_until": exc.cooldown_until,
+            },
+        )
 
     @api.exception_handler(AuthenticationError)
     async def authentication_error_handler(_request: Request, exc: AuthenticationError):
@@ -487,6 +521,23 @@ def create_app(
             content=ErrorResponse(
                 detail=_sanitize_error_message(exc),
                 error_type=type(exc).__name__,
+            ).model_dump(),
+        )
+
+    @api.exception_handler(AssistantError)
+    async def assistant_error_handler(_request: Request, exc: AssistantError):
+        status_code = (
+            status.HTTP_429_TOO_MANY_REQUESTS
+            if exc.is_rate_limit
+            else status.HTTP_502_BAD_GATEWAY
+        )
+        headers = {"Retry-After": "60"} if exc.is_rate_limit else None
+        return JSONResponse(
+            status_code=status_code,
+            headers=headers,
+            content=ErrorResponse(
+                detail=_sanitize_error_message(exc),
+                error_type="AssistantError",
             ).model_dump(),
         )
 
@@ -629,12 +680,12 @@ def create_app(
 
     @api.post(
         "/auth/forgot-password",
-        response_model=GenericMessageResponse,
+        response_model=ForgotPasswordResponse,
         tags=["Auth"],
     )
     def forgot_password_endpoint(payload: ForgotPasswordRequest):
         result = request_password_reset(payload.email)
-        return GenericMessageResponse(**result)
+        return ForgotPasswordResponse(**result)
 
     @api.get(
         "/auth/reset-password/validate",
@@ -2096,6 +2147,68 @@ def create_app(
             message="TTS audio deleted successfully.",
             deleted_id=audio_id,
         )
+
+    # ------------------------------------------------------------------
+    # AI Meeting Assistant (Protected RAG Endpoint)
+    # ------------------------------------------------------------------
+
+    @api.post(
+        "/assistant/chat",
+        response_model=AssistantChatResponse,
+        tags=["Assistant"],
+    )
+    def assistant_chat_endpoint(
+        payload: AssistantChatRequest,
+        current_user: dict = Depends(get_current_user),
+    ):
+        resolved_lang = payload.language or current_user.get("preferred_language") or "en"
+        result = answer_meeting_question(
+            user_id=current_user["id"],
+            message=payload.message,
+            conversation_id=payload.conversation_id,
+            target_language=resolved_lang,
+        )
+        return AssistantChatResponse(**result)
+
+    @api.delete(
+        "/assistant/conversations/{conversation_id}",
+        response_model=GenericMessageResponse,
+        tags=["Assistant"],
+    )
+    def clear_assistant_conversation_endpoint(
+        conversation_id: str,
+        current_user: dict = Depends(get_current_user),
+    ):
+        clear_conversation_history(current_user["id"], conversation_id)
+        return GenericMessageResponse(message="Conversation history cleared.")
+
+    # ------------------------------------------------------------------
+    # Meeting Analytics (Protected Dashboard Endpoint)
+    # ------------------------------------------------------------------
+
+    @api.get(
+        "/analytics/overview",
+        response_model=AnalyticsOverviewResponse,
+        tags=["Analytics"],
+    )
+    def get_analytics_overview_endpoint(
+        start_date: str | None = Query(default=None),
+        end_date: str | None = Query(default=None),
+        status: str | None = Query(default=None),
+        search: str | None = Query(default=None),
+        granularity: str = Query(default="daily"),
+        current_user: dict = Depends(get_current_user),
+    ):
+        overview = get_user_analytics_overview(
+            user_id=current_user["id"],
+            start_date=start_date,
+            end_date=end_date,
+            status=status,
+            search=search,
+            granularity=granularity,
+            user_timezone=current_user.get("timezone") or "UTC",
+        )
+        return AnalyticsOverviewResponse(**overview)
 
     return api
 

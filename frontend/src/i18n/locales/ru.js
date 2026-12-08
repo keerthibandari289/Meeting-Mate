@@ -47,7 +47,9 @@ const ru = {
     "errorTitle": "Не удалось загрузить страницу",
     "errorFallback": "Не удалось загрузить эту страницу.",
     "tryAgain": "Повторить",
-    "reloadApp": "Перезагрузить приложение"
+    "reloadApp": "Перезагрузить приложение",
+    "analytics": "Аналитика встреч",
+    "reminders": "Напоминания"
   },
   "nav": {
     "primaryNavigation": "Основная навигация",
@@ -61,7 +63,10 @@ const ru = {
     "openMenu": "Открыть меню навигации",
     "closeMenu": "Закрыть меню навигации",
     "authenticatedUser": "Авторизованный пользователь",
-    "account": "Аккаунт"
+    "account": "Аккаунт",
+    "analytics": "Аналитика встреч",
+    "reminders": "Напоминания",
+    "loginButton": "Войти"
   },
   "topbar": {
     "apiConnected": "API подключён",
@@ -146,7 +151,10 @@ const ru = {
       "invalidOrExpiredToken": "Эта ссылка для сброса пароля недействительна или истекла.",
       "requestNewLink": "Запросить новую ссылку",
       "resetErrorFallback": "Не удалось обновить пароль. Запросите новую ссылку и повторите попытку.",
-      "resetSuccess": "Пароль успешно обновлён. Войдите с новым паролем."
+      "resetSuccess": "Пароль успешно обновлён. Войдите с новым паролем.",
+      "resendLinkSubmit": "Отправить ссылку ещё раз",
+      "resendLinkIn": "Отправить повторно через {{seconds}}с",
+      "resendAvailableIn": "Повторная отправка доступна через {{seconds}} секунд"
     },
     "notices": {
       "sessionExpired": "Срок действия сеанса истёк. Пожалуйста, войдите снова.",
@@ -192,15 +200,16 @@ const ru = {
     "recentMeetingsTitle": "Недавние встречи",
     "recentMeetingsSubtitle": "Последние записи в вашем пространстве",
     "viewAll": "Показать все",
-    "noMeetingsTitle": "Встреч пока нет",
+    "noMeetingsTitle": "Встречи ещё не загружены.",
     "noMeetingsBody": "Загрузите аудиозапись для создания стенограмм, сводок и задач.",
     "recentActivityTitle": "Недавняя активность",
     "recentActivitySubtitle": "Недавние встречи и извлечённые задачи",
-    "noActivityTitle": "Недавней активности пока нет",
+    "noActivityTitle": "Нет недавней активности.",
     "noActivityBody": "Активность появится после загрузки или обработки первой встречи.",
     "activityMeetingSubtitle": "Встреча • {{date}}",
     "activityActionFrom": "Задача из {{title}}",
-    "activityActionMeeting": "Задача • Встреча #{{id}}"
+    "activityActionMeeting": "Задача • Встреча #{{id}}",
+    "welcomeGuest": "Добро пожаловать в Meeting Mate"
   },
   "meetings": {
     "heading": "Ваши встречи",
@@ -308,7 +317,8 @@ const ru = {
       "emptyFile": "Выбранный аудиофайл пуст (0 байт).",
       "exceedsLimit": "Размер файла ({{size}}) превышает лимит сервера 1 ГБ (1,000,000,000 байт).",
       "invalidHeader": "Заголовок файла не соответствует корректной записи {{format}}."
-    }
+    },
+    "loginRequired": "Войдите в систему, чтобы загружать и обрабатывать записи встреч."
   },
   "meetingDetails": {
     "backToMeetings": "Назад к встречам",
@@ -675,7 +685,8 @@ const ru = {
       "validDateError": "Выберите корректную дату (YYYY-MM-DD).",
       "timesRequiredError": "Время начала и окончания обязательны.",
       "endAfterStartError": "Время окончания должно быть позже начала."
-    }
+    },
+    "loginRequired": "Войдите в систему, чтобы управлять событиями календаря."
   },
   "notifications": {
     "title": "Уведомления, напоминания и дальнейшие шаги",
@@ -808,7 +819,8 @@ const ru = {
       "setReminder": "Создать напоминание",
       "prefillTitle": "Контроль: {{snippet}}",
       "prefillMessage": "Контроль по {{meeting}}: {{description}}"
-    }
+    },
+    "loginRequired": "Войдите в систему, чтобы управлять уведомлениями и напоминаниями."
   },
   "settings": {
     "title": "Настройки аккаунта и языка",
@@ -838,8 +850,12 @@ const ru = {
       "confirmNewPasswordPlaceholder": "Введите новый пароль ещё раз",
       "updatePasswordButton": "Обновить пароль",
       "passwordSaved": "Пароль успешно обновлен.",
-      "passwordError": "Не удалось обновить пароль."
-    }
+      "passwordError": "Не удалось обновить пароль.",
+      "loginRequired": "Войдите в систему, чтобы обновить пароль."
+    },
+    "loginRequired": "Войдите в систему, чтобы сохранить настройки аккаунта.",
+    "guestProfileTitle": "Вход не выполнен",
+    "guestProfileSubtitle": "Используйте кнопку входа на боковой панели для доступа к аккаунту."
   },
   "languageSelect": {
     "defaultLabel": "Целевой язык",
@@ -856,7 +872,154 @@ const ru = {
     "defaultBadge": "Модуль готов",
     "defaultAction": "На панель управления",
     "endpointsHeading": "Подключённые эндпоинты бэкенда"
+  },
+  "assistant": {
+    "windowTitle": "ИИ-ассистент Meeting Mate",
+    "launcherAria": "Открыть ИИ-ассистента Meeting Mate",
+    "onlineStatus": "В сети",
+    "clearButton": "Очистить чат",
+    "minimizeButton": "Свернуть ассистента",
+    "closeButton": "Закрыть ассистента",
+    "welcomeMessage": "Здравствуйте! Я ваш ИИ-ассистент Meeting Mate. Спрашивайте о любых прошлых встречах!",
+    "inputPlaceholder": "Спросите о ваших встречах...",
+    "inputAria": "Спросите о ваших встречах",
+    "sendButton": "Отправить сообщение",
+    "loadingReply": "Поиск по встречам и подготовка ответа...",
+    "errorFallback": "Не удалось получить ответ сейчас. Пожалуйста, повторите попытку.",
+    "emptyAnswerFallback": "Я не смог найти эту информацию в ваших сохранённых встречах.",
+    "suggestionsHeading": "Попробуйте спросить",
+    "suggestions": {
+      "summarize": "Подведи итог моих предыдущих встреч.",
+      "pendingActions": "Покажи все незавершённые задачи.",
+      "lastDecisions": "Какие решения были приняты на моей последней встрече?"
+    },
+    "sources": {
+      "heading": "Источники",
+      "types": {
+        "summary": "Итоги встречи",
+        "transcript": "Расшифровка",
+        "decision": "Решение",
+        "action_item": "Задача",
+        "follow_up": "Следующий шаг",
+        "translation": "Перевод",
+        "suggestion": "Предложение ИИ"
+      }
+    },
+    "loginRequired": "Войдите в систему, чтобы задать вопрос ИИ-ассистенту Meeting Mate."
+  },
+  "analytics": {
+    "badge": "Центр аналитики",
+    "title": "Аналитика встреч",
+    "subtitle": "Аналитика встреч — Всего встреч, Общая длительность, Всего задач",
+    "downloadReport": "Скачать отчёт аналитики",
+    "downloadingReport": "Скачать отчёт аналитики...",
+    "reportReady": "Скачать отчёт аналитики (PDF)",
+    "reportFailed": "Скачать отчёт аналитики - Retry",
+    "loadErrorTitle": "Аналитика встреч",
+    "filters": {
+      "title": "Аналитика встреч",
+      "rangeLabel": "За всё время",
+      "presets": {
+        "7d": "Последние 7 дней",
+        "30d": "Последние 30 дней",
+        "3m": "Последние 3 месяца",
+        "6m": "Последние 6 месяцев",
+        "all": "За всё время"
+      },
+      "startDate": "Последние 7 дней",
+      "endDate": "Последние 30 дней",
+      "status": "Выполнено / В ожидании",
+      "statusAll": "За всё время",
+      "search": "Аналитика встреч",
+      "searchPlaceholder": "Аналитика встреч...",
+      "reset": "Сбросить фильтры",
+      "invalidRange": "Последние 7 дней > Последние 30 дней"
+    },
+    "cards": {
+      "totalMeetings": "Всего встреч",
+      "completedMeetings": "Завершённые встречи",
+      "processingMeetings": "В работе",
+      "failedMeetings": "Просрочено",
+      "totalDuration": "Общая длительность",
+      "totalActionItems": "Всего задач",
+      "completedActionItems": "Выполнено (Всего задач)",
+      "pendingActionItems": "В ожидании (Всего задач)"
+    },
+    "duration": {
+      "title": "Аналитика встреч — Общая длительность",
+      "subtitle": "Общая длительность",
+      "totalLabel": "Общая длительность",
+      "averageLabel": "Общая длительность (Avg)",
+      "longestLabel": "Общая длительность (Max)",
+      "shortestLabel": "Общая длительность (Min)",
+      "noDurationData": "Общая длительность: 0",
+      "chartAvg": "Общая длительность (Avg)",
+      "chartTotal": "Общая длительность",
+      "chartMeetingsCount": "{{count}} Всего встреч"
+    },
+    "actions": {
+      "title": "Всего задач",
+      "subtitle": "Выполнено, В работе, В ожидании, Просрочено",
+      "completionRate": "Выполнено %",
+      "donutTitle": "Выполнено / В ожидании",
+      "barTitle": "Выполнено vs В ожидании",
+      "completed": "Выполнено",
+      "inProgress": "В работе",
+      "pending": "В ожидании",
+      "overdue": "Просрочено",
+      "noActionItems": "Всего задач: 0"
+    },
+    "trends": {
+      "title": "Тренды встреч",
+      "subtitle": "По дням / По неделям / По месяцам",
+      "daily": "По дням",
+      "weekly": "По неделям",
+      "monthly": "По месяцам",
+      "totalSeries": "Всего встреч",
+      "completedSeries": "Выполнено",
+      "failedSeries": "Просрочено",
+      "noTrends": "Тренды встреч: 0"
+    },
+    "insights": {
+      "title": "Ключевые выводы",
+      "subtitle": "Ключевые выводы",
+      "busiestDay": "Тренды встреч (По дням)",
+      "busiestWeekday": "Тренды встреч (По неделям)",
+      "avgDuration": "Общая длительность",
+      "mostActivePeriod": "Тренды встреч (По месяцам)",
+      "totalDecisions": "Ключевые выводы (1)",
+      "totalFollowUps": "Ключевые выводы (2)",
+      "completionRate": "Выполнено %",
+      "topActionMeetings": "Всего встреч — Всего задач",
+      "meetingsCount": "{{count}} Всего встреч",
+      "tasksCount": "{{completed}} / {{total}} Выполнено",
+      "noTopMeetings": "Всего задач: 0"
+    },
+    "empty": {
+      "title": "Аналитика встреч: 0",
+      "body": "Всего встреч / Сбросить фильтры",
+      "uploadCta": "Всего встреч"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — Аналитика встреч",
+      "generatedOn": "Аналитика встреч",
+      "appliedFilters": "Сбросить фильтры",
+      "filterAllTime": "За всё время",
+      "sectionOverview": "Всего встреч",
+      "sectionDuration": "Общая длительность",
+      "sectionActions": "Всего задач",
+      "sectionTrends": "Тренды встреч",
+      "sectionInsights": "Ключевые выводы",
+      "colMetric": "Аналитика встреч",
+      "colValue": "Всего задач",
+      "colPeriod": "По месяцам",
+      "colTotal": "Всего встреч",
+      "colCompleted": "Выполнено",
+      "colProcessing": "В работе",
+      "colFailed": "Просрочено"
+    },
+    "reportLoginRequired": "Войдите в систему, чтобы создавать и скачивать личные аналитические отчёты."
   }
-}
+};
 
-export default ru
+export default ru;

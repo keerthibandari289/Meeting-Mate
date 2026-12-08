@@ -47,7 +47,9 @@ const mr = {
     "errorTitle": "पृष्ठ लोड करण्यात अयशस्वी",
     "errorFallback": "हे पृष्ठ लोड करता आले नाही.",
     "tryAgain": "पुन्हा प्रयत्न करा",
-    "reloadApp": "अॅप रीलोड करा"
+    "reloadApp": "अॅप रीलोड करा",
+    "analytics": "मीटिंग विश्लेषण",
+    "reminders": "रिमाइंडर्स"
   },
   "nav": {
     "primaryNavigation": "मुख्य नेव्हिगेशन",
@@ -61,7 +63,10 @@ const mr = {
     "openMenu": "नेव्हिगेशन मेनू उघडा",
     "closeMenu": "नेव्हिगेशन मेनू बंद करा",
     "authenticatedUser": "प्रमाणित वापरकर्ता",
-    "account": "खाते"
+    "account": "खाते",
+    "analytics": "मीटिंग विश्लेषण",
+    "reminders": "रिमाइंडर्स",
+    "loginButton": "लॉगिन"
   },
   "topbar": {
     "apiConnected": "API जोडलेले",
@@ -146,7 +151,10 @@ const mr = {
       "invalidOrExpiredToken": "ही पासवर्ड रीसेट लिंक अवैध आहे किंवा कालबाह्य झाली आहे.",
       "requestNewLink": "नवीन रीसेट लिंकची विनंती करा",
       "resetErrorFallback": "पासवर्ड अपडेट करता आला नाही. कृपया नवीन लिंकची विनंती करून पुन्हा प्रयत्न करा.",
-      "resetSuccess": "पासवर्ड यशस्वीरित्या अपडेट केला. तुमच्या नवीन पासवर्डसह साइन इन करा."
+      "resetSuccess": "पासवर्ड यशस्वीरित्या अपडेट केला. तुमच्या नवीन पासवर्डसह साइन इन करा.",
+      "resendLinkSubmit": "रीसेट लिंक पुन्हा पाठवा",
+      "resendLinkIn": "{{seconds}} सेकंदांत लिंक पुन्हा पाठवा",
+      "resendAvailableIn": "{{seconds}} सेकंदांत पुन्हा पाठवणे उपलब्ध होईल"
     },
     "notices": {
       "sessionExpired": "तुमचे सत्र संपले आहे. कृपया पुन्हा साइन इन करा.",
@@ -192,15 +200,16 @@ const mr = {
     "recentMeetingsTitle": "अलीकडील मीटिंग्ज",
     "recentMeetingsSubtitle": "तुमच्या कार्यक्षेत्रातील नवीनतम रेकॉर्डिंग",
     "viewAll": "सर्व पहा",
-    "noMeetingsTitle": "अद्याप कोणतीही मीटिंग नाही",
+    "noMeetingsTitle": "अद्याप कोणतीही मीटिंग अपलोड केलेली नाही.",
     "noMeetingsBody": "ट्रान्सक्रिप्ट, सारांश आणि कृती मुद्दे तयार करण्यासाठी ऑडिओ रेकॉर्डिंग अपलोड करा.",
     "recentActivityTitle": "अलीकडील क्रियाकलाप",
     "recentActivitySubtitle": "अलीकडील मीटिंग्ज आणि काढलेले कृती मुद्दे",
-    "noActivityTitle": "अद्याप अलीकडील क्रियाकलाप नाही",
+    "noActivityTitle": "अलीकडील कोणतीही क्रिया नाही.",
     "noActivityBody": "तुम्ही तुमची पहिली मीटिंग अपलोड किंवा प्रक्रिया केल्यावर क्रियाकलाप येथे दिसेल.",
     "activityMeetingSubtitle": "मीटिंग • {{date}}",
     "activityActionFrom": "{{title}} मधील कृती मुद्दा",
-    "activityActionMeeting": "कृती मुद्दा • मीटिंग #{{id}}"
+    "activityActionMeeting": "कृती मुद्दा • मीटिंग #{{id}}",
+    "welcomeGuest": "Meeting Mate मध्ये स्वागत आहे"
   },
   "meetings": {
     "heading": "तुमच्या मीटिंग्ज",
@@ -308,7 +317,8 @@ const mr = {
       "emptyFile": "निवडलेली ऑडिओ फाइल रिकामी आहे (० बाइट्स).",
       "exceedsLimit": "फाइल आकार ({{size}}) १ GB (१,०००,०००,००० बाइट्स) बॅकएंड मर्यादेपेक्षा जास्त आहे.",
       "invalidHeader": "फाइल हेडर वैध {{format}} रेकॉर्डिंगशी जुळत नाही."
-    }
+    },
+    "loginRequired": "तुमच्या मीटिंग रेकॉर्डिंग अपलोड आणि प्रक्रिया करण्यासाठी कृपया लॉगिन करा."
   },
   "meetingDetails": {
     "backToMeetings": "मीटिंग्जवर परत जा",
@@ -675,7 +685,8 @@ const mr = {
       "validDateError": "कृपया वैध इव्हेंट तारीख (YYYY-MM-DD) निवडा.",
       "timesRequiredError": "सुरुवातीची आणि समाप्ती वेळ आवश्यक आहे.",
       "endAfterStartError": "समाप्ती वेळ सुरुवातीच्या वेळेनंतर असावी."
-    }
+    },
+    "loginRequired": "तुमचे कॅलेंडर इव्हेंट्स व्यवस्थापित करण्यासाठी कृपया लॉगिन करा."
   },
   "notifications": {
     "title": "सूचना, स्मरणपत्रे व फॉलो-अप",
@@ -808,7 +819,8 @@ const mr = {
       "setReminder": "स्मरणपत्र सेट करा",
       "prefillTitle": "फॉलो-अप: {{snippet}}",
       "prefillMessage": "{{meeting}} साठी फॉलो-अप: {{description}}"
-    }
+    },
+    "loginRequired": "सूचना आणि रिमाइंडर्स व्यवस्थापित करण्यासाठी लॉगिन करा."
   },
   "settings": {
     "title": "खाते व भाषा प्राधान्ये",
@@ -838,8 +850,12 @@ const mr = {
       "confirmNewPasswordPlaceholder": "नवीन पासवर्ड पुन्हा प्रविष्ट करा",
       "updatePasswordButton": "पासवर्ड अपडेट करा",
       "passwordSaved": "पासवर्ड यशस्वीरित्या अपडेट झाला.",
-      "passwordError": "पासवर्ड अपडेट करता आला नाही."
-    }
+      "passwordError": "पासवर्ड अपडेट करता आला नाही.",
+      "loginRequired": "तुमचा पासवर्ड अपडेट करण्यासाठी कृपया लॉगिन करा."
+    },
+    "loginRequired": "तुमच्या खाते सेटिंग्ज जतन करण्यासाठी कृपया लॉगिन करा.",
+    "guestProfileTitle": "साइन इन केलेले नाही",
+    "guestProfileSubtitle": "तुमच्या खात्यात प्रवेश करण्यासाठी साइडबारमधील लॉगिन बटण वापरा."
   },
   "languageSelect": {
     "defaultLabel": "लक्ष्य भाषा",
@@ -856,7 +872,154 @@ const mr = {
     "defaultBadge": "मॉड्यूल शेल तयार",
     "defaultAction": "डॅशबोर्डवर परत जा",
     "endpointsHeading": "जोडलेले बॅकएंड एंडपॉइंट्स (सेवा स्तर कॉन्फिगर केला)"
+  },
+  "assistant": {
+    "windowTitle": "Meeting Mate AI सहाय्यक",
+    "launcherAria": "Meeting Mate AI सहाय्यक उघडा",
+    "onlineStatus": "ऑनलाइन",
+    "clearButton": "संभाषण साफ करा",
+    "minimizeButton": "सहाय्यक लहान करा",
+    "closeButton": "सहाय्यक बंद करा",
+    "welcomeMessage": "नमस्कार! मी तुमचा Meeting Mate AI सहाय्यक आहे. तुमच्या मागील मीटिंग्जबद्दल काहीही विचारा!",
+    "inputPlaceholder": "तुमच्या मीटिंग्जबद्दल विचारा...",
+    "inputAria": "तुमच्या मीटिंग्जबद्दल विचारा",
+    "sendButton": "संदेश पाठवा",
+    "loadingReply": "तुमच्या मीटिंग्ज शोधून उत्तर तयार केले जात आहे...",
+    "errorFallback": "सध्या उत्तर मिळवता आले नाही. कृपया पुन्हा प्रयत्न करा.",
+    "emptyAnswerFallback": "तुमच्या जतन केलेल्या मीटिंग्जमध्ये ही माहिती सापडली नाही.",
+    "suggestionsHeading": "हे विचारून पहा",
+    "suggestions": {
+      "summarize": "माझ्या मागील मीटिंग्जचा सारांश द्या.",
+      "pendingActions": "प्रलंबित असलेले सर्व कृती मुद्दे दाखवा.",
+      "lastDecisions": "माझ्या शेवटच्या मीटिंगमध्ये कोणते निर्णय घेतले गेले?"
+    },
+    "sources": {
+      "heading": "स्रोत",
+      "types": {
+        "summary": "मीटिंग सारांश",
+        "transcript": "प्रतिलेख",
+        "decision": "निर्णय",
+        "action_item": "कृती मुद्दा",
+        "follow_up": "पाठपुरावा",
+        "translation": "भाषांतर",
+        "suggestion": "AI सूचना"
+      }
+    },
+    "loginRequired": "Meeting Mate AI सहाय्यकाला विचारण्यासाठी लॉगिन करा."
+  },
+  "analytics": {
+    "badge": "विश्लेषण केंद्र",
+    "title": "मीटिंग विश्लेषण",
+    "subtitle": "मीटिंग विश्लेषण — एकूण मीटिंग्ज, एकूण कालावधी, एकूण कृती आयटम",
+    "downloadReport": "विश्लेषण अहवाल डाउनलोड करा",
+    "downloadingReport": "विश्लेषण अहवाल डाउनलोड करा...",
+    "reportReady": "विश्लेषण अहवाल डाउनलोड करा (PDF)",
+    "reportFailed": "विश्लेषण अहवाल डाउनलोड करा - Retry",
+    "loadErrorTitle": "मीटिंग विश्लेषण",
+    "filters": {
+      "title": "मीटिंग विश्लेषण",
+      "rangeLabel": "सर्व काळ",
+      "presets": {
+        "7d": "मागील 7 दिवस",
+        "30d": "मागील 30 दिवस",
+        "3m": "मागील 3 महिने",
+        "6m": "मागील 6 महिने",
+        "all": "सर्व काळ"
+      },
+      "startDate": "मागील 7 दिवस",
+      "endDate": "मागील 30 दिवस",
+      "status": "पूर्ण / प्रलंबित",
+      "statusAll": "सर्व काळ",
+      "search": "मीटिंग विश्लेषण",
+      "searchPlaceholder": "मीटिंग विश्लेषण...",
+      "reset": "फिल्टर्स रीसेट करा",
+      "invalidRange": "मागील 7 दिवस > मागील 30 दिवस"
+    },
+    "cards": {
+      "totalMeetings": "एकूण मीटिंग्ज",
+      "completedMeetings": "पूर्ण झालेल्या मीटिंग्ज",
+      "processingMeetings": "सुरू आहे",
+      "failedMeetings": "मुदत उलटलेली",
+      "totalDuration": "एकूण कालावधी",
+      "totalActionItems": "एकूण कृती आयटम",
+      "completedActionItems": "पूर्ण (एकूण कृती आयटम)",
+      "pendingActionItems": "प्रलंबित (एकूण कृती आयटम)"
+    },
+    "duration": {
+      "title": "मीटिंग विश्लेषण — एकूण कालावधी",
+      "subtitle": "एकूण कालावधी",
+      "totalLabel": "एकूण कालावधी",
+      "averageLabel": "एकूण कालावधी (Avg)",
+      "longestLabel": "एकूण कालावधी (Max)",
+      "shortestLabel": "एकूण कालावधी (Min)",
+      "noDurationData": "एकूण कालावधी: 0",
+      "chartAvg": "एकूण कालावधी (Avg)",
+      "chartTotal": "एकूण कालावधी",
+      "chartMeetingsCount": "{{count}} एकूण मीटिंग्ज"
+    },
+    "actions": {
+      "title": "एकूण कृती आयटम",
+      "subtitle": "पूर्ण, सुरू आहे, प्रलंबित, मुदत उलटलेली",
+      "completionRate": "पूर्ण %",
+      "donutTitle": "पूर्ण / प्रलंबित",
+      "barTitle": "पूर्ण vs प्रलंबित",
+      "completed": "पूर्ण",
+      "inProgress": "सुरू आहे",
+      "pending": "प्रलंबित",
+      "overdue": "मुदत उलटलेली",
+      "noActionItems": "एकूण कृती आयटम: 0"
+    },
+    "trends": {
+      "title": "मीटिंग कल",
+      "subtitle": "दैनिक / साप्ताहिक / मासिक",
+      "daily": "दैनिक",
+      "weekly": "साप्ताहिक",
+      "monthly": "मासिक",
+      "totalSeries": "एकूण मीटिंग्ज",
+      "completedSeries": "पूर्ण",
+      "failedSeries": "मुदत उलटलेली",
+      "noTrends": "मीटिंग कल: 0"
+    },
+    "insights": {
+      "title": "मीटिंग अंतर्दृष्टी",
+      "subtitle": "मीटिंग अंतर्दृष्टी",
+      "busiestDay": "मीटिंग कल (दैनिक)",
+      "busiestWeekday": "मीटिंग कल (साप्ताहिक)",
+      "avgDuration": "एकूण कालावधी",
+      "mostActivePeriod": "मीटिंग कल (मासिक)",
+      "totalDecisions": "मीटिंग अंतर्दृष्टी (1)",
+      "totalFollowUps": "मीटिंग अंतर्दृष्टी (2)",
+      "completionRate": "पूर्ण %",
+      "topActionMeetings": "एकूण मीटिंग्ज — एकूण कृती आयटम",
+      "meetingsCount": "{{count}} एकूण मीटिंग्ज",
+      "tasksCount": "{{completed}} / {{total}} पूर्ण",
+      "noTopMeetings": "एकूण कृती आयटम: 0"
+    },
+    "empty": {
+      "title": "मीटिंग विश्लेषण: 0",
+      "body": "एकूण मीटिंग्ज / फिल्टर्स रीसेट करा",
+      "uploadCta": "एकूण मीटिंग्ज"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — मीटिंग विश्लेषण",
+      "generatedOn": "मीटिंग विश्लेषण",
+      "appliedFilters": "फिल्टर्स रीसेट करा",
+      "filterAllTime": "सर्व काळ",
+      "sectionOverview": "एकूण मीटिंग्ज",
+      "sectionDuration": "एकूण कालावधी",
+      "sectionActions": "एकूण कृती आयटम",
+      "sectionTrends": "मीटिंग कल",
+      "sectionInsights": "मीटिंग अंतर्दृष्टी",
+      "colMetric": "मीटिंग विश्लेषण",
+      "colValue": "एकूण कृती आयटम",
+      "colPeriod": "मासिक",
+      "colTotal": "एकूण मीटिंग्ज",
+      "colCompleted": "पूर्ण",
+      "colProcessing": "सुरू आहे",
+      "colFailed": "मुदत उलटलेली"
+    },
+    "reportLoginRequired": "खाजगी विश्लेषण अहवाल तयार आणि डाउनलोड करण्यासाठी लॉगिन करा."
   }
-}
+};
 
-export default mr
+export default mr;

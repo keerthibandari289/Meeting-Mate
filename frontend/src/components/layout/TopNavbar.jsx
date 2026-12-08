@@ -11,10 +11,12 @@ export function TopNavbar({
   unreadCount = 0,
   backendStatus = 'checking',
   user,
+  isAuthenticated,
 }) {
   const { languages, preferredLanguage, uiLanguage, isUpdatingLanguage, updatePreferredLanguage, t } =
     useLanguage()
   const [langError, setLangError] = useState(null)
+  const authed = isAuthenticated ?? Boolean(user?.id || user?.email)
 
   const handleLanguageChange = async (event) => {
     const nextCode = event.target.value
@@ -117,15 +119,17 @@ export function TopNavbar({
           )}
         </Link>
 
-        <Link
-          to="/settings"
-          className="hidden items-center gap-2 rounded-xl border border-white/12 bg-white/[0.05] px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-all hover:border-indigo-400/40 hover:bg-white/[0.09] sm:flex"
-        >
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-400 text-[11px] font-bold text-white uppercase">
-            {(user?.name || 'U').slice(0, 1)}
-          </span>
-          <span className="max-w-28 truncate">{user?.name || t('nav.account')}</span>
-        </Link>
+        {authed && (
+          <Link
+            to="/settings"
+            className="hidden items-center gap-2 rounded-xl border border-white/12 bg-white/[0.05] px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-all hover:border-indigo-400/40 hover:bg-white/[0.09] sm:flex"
+          >
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-400 text-[11px] font-bold text-white uppercase">
+              {(user?.name || user?.email || 'U').slice(0, 1)}
+            </span>
+            <span className="max-w-28 truncate">{user?.name || user?.email}</span>
+          </Link>
+        )}
       </div>
     </header>
   )

@@ -1,6 +1,8 @@
 from datetime import datetime, timedelta, timezone as dt_timezone
 import hashlib
 import logging
+import math
+import os
 import secrets
 import sqlite3
 
@@ -22,10 +24,31 @@ logger = logging.getLogger(__name__)
 
 RESET_TOKEN_BYTES = 32
 RESET_TOKEN_TTL_SECONDS = 15 * 60
+RESET_RESEND_COOLDOWN_SECONDS = 60
 _DATETIME_FMT = "%Y-%m-%d %H:%M:%S"
 GENERIC_RESET_REQUEST_MESSAGE = (
     "If an account with that email address exists, a password reset link has been sent."
 )
+
+
+class PasswordResetCooldownError(Exception):
+    """Raised when a password reset request repeats before its cooldown expires."""
+
+    def __init__(self, remaining_seconds: int, cooldown_until: str):
+        self.remaining_seconds = max(1, int(remaining_seconds))
+        self.cooldown_until = cooldown_until
+        super().__init__(
+            f"Please wait {self.remaining_seconds} seconds before requesting another password reset link."
+        )
+
+
+def get_reset_cooldown_seconds() -> int:
+    raw = os.getenv("PASSWORD_RESET_COOLDOWN_SECONDS", str(RESET_RESEND_COOLDOWN_SECONDS))
+    try:
+        parsed = int(str(raw).strip())
+        return parsed if parsed >= 1 else RESET_RESEND_COOLDOWN_SECONDS
+    except ValueError:
+        return RESET_RESEND_COOLDOWN_SECONDS
 
 
 def _utc_now() -> datetime:
@@ -70,16 +93,95 @@ def _invalidate_token_by_id(token_id: int | None) -> None:
         connection.close()
 
 
+def _ensure_cooldown_table(cursor) -> None:
+    cursor.execute(
+        """
+        CREATE TABLE IF NOT EXISTS password_reset_cooldowns (
+            email_hash TEXT PRIMARY KEY,
+            last_requested_at DATETIME NOT NULL,
+            cooldown_until DATETIME NOT NULL
+        )
+        """
+    )
+
+
+def _acquire_reset_cooldown(cleaned_email: str, cooldown_seconds: int) -> None:
+    """
+    Atomically enforce and record per-normalized-email cooldown in SQLite.
+    Applies identically to registered and unregistered emails to prevent enumeration.
+    """
+
+    email_hash = hash_reset_token(cleaned_email)
+    now = _utc_now()
+    cooldown_until = now + timedelta(seconds=cooldown_seconds)
+    now_str = _format_utc(now)
+    until_str = _format_utc(cooldown_until)
+
+    connection = get_connection()
+    try:
+        cursor = connection.cursor()
+        _ensure_cooldown_table(cursor)
+        connection.commit()
+
+        cursor.execute("BEGIN IMMEDIATE")
+        cursor.execute(
+            """
+            SELECT cooldown_until
+            FROM password_reset_cooldowns
+            WHERE email_hash = ?
+            LIMIT 1
+            """,
+            (email_hash,),
+        )
+        row = cursor.fetchone()
+        if row is not None:
+            existing_until = _parse_utc(row["cooldown_until"])
+            if existing_until is not None and existing_until > now:
+                remaining = max(1, math.ceil((existing_until - now).total_seconds()))
+                connection.rollback()
+                raise PasswordResetCooldownError(
+                    remaining_seconds=remaining,
+                    cooldown_until=_format_utc(existing_until),
+                )
+
+        cursor.execute(
+            """
+            INSERT INTO password_reset_cooldowns (email_hash, last_requested_at, cooldown_until)
+            VALUES (?, ?, ?)
+            ON CONFLICT(email_hash) DO UPDATE SET
+                last_requested_at = excluded.last_requested_at,
+                cooldown_until = excluded.cooldown_until
+            """,
+            (email_hash, now_str, until_str),
+        )
+        connection.commit()
+    except PasswordResetCooldownError:
+        raise
+    except sqlite3.Error as error:
+        connection.rollback()
+        raise DatabaseError(f"Failed to enforce password reset cooldown: {error}") from error
+    finally:
+        connection.close()
+
+
 def request_password_reset(email: str) -> dict:
     """
-    Create a single-use password reset token hash (15-min expiry) for a registered email
-    and dispatch an HTML reset link via Gmail SMTP. Always returns a generic non-enumerating message.
+    Enforce persistent per-email resend cooldown, create a single-use password reset token hash
+    (15-min expiry) for a registered email, and dispatch an HTML reset link via Gmail SMTP.
+    Always returns a generic non-enumerating message without exposing registered status.
     """
 
     cleaned_email = _validate_email(email)
+    cooldown_seconds = get_reset_cooldown_seconds()
+    _acquire_reset_cooldown(cleaned_email, cooldown_seconds)
+
     user = get_user_auth_record_by_email(cleaned_email)
     if user is None:
-        return {"message": GENERIC_RESET_REQUEST_MESSAGE}
+        return {
+            "message": GENERIC_RESET_REQUEST_MESSAGE,
+            "cooldown_seconds": cooldown_seconds,
+            "retry_after_seconds": cooldown_seconds,
+        }
 
     raw_token = secrets.token_urlsafe(RESET_TOKEN_BYTES)
     token_hash = hash_reset_token(raw_token)
@@ -138,7 +240,11 @@ def request_password_reset(email: str) -> dict:
             safe_detail,
         )
 
-    return {"message": GENERIC_RESET_REQUEST_MESSAGE}
+    return {
+        "message": GENERIC_RESET_REQUEST_MESSAGE,
+        "cooldown_seconds": cooldown_seconds,
+        "retry_after_seconds": cooldown_seconds,
+    }
 
 
 def _fetch_active_reset_token(raw_token: str) -> dict:

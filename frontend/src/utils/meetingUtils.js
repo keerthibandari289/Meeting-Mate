@@ -1,9 +1,10 @@
 import { translateRuntime } from '../i18n/index.js'
 import { formatLocalizedDateTime, formatLocalizedDuration } from '../i18n/formatters.js'
+import { stripMarkdownToPlainText } from './markdownParser.js'
 
 const SECTION_HEADER_RE =
   /^\s*(?:#+\s*)?(?:\*\*)?\d*\.?\s*([A-Z][A-Z\s\-/&]+?)(?:\*\*)?\s*:?\s*$/
-const BULLET_PREFIX_RE = /^\s*(?:[-*•]+|\d+[.)])\s*/
+const BULLET_PREFIX_RE = /^\s*(?:[-*•]+|\\-|\d+[.)])\s*/
 const EMPTY_POINT_VALUES = new Set([
   'none',
   'none identified',
@@ -95,10 +96,11 @@ export function extractKeyDiscussionPoints(summaryText) {
 
 export function getSummaryPreview(summaryText, maxLength = 140) {
   if (typeof summaryText !== 'string' || !summaryText.trim()) return ''
-  const singleLine = summaryText
-    .replace(/^\s*(?:#+\s*)?(?:\*\*)?\d*\.?\s*MEETING SUMMARY(?:\*\*)?\s*:?\s*/i, '')
-    .replace(/\s+/g, ' ')
-    .trim()
+  const withoutHeader = summaryText.replace(
+    /^\s*(?:#+\s*)?(?:\*\*)?\d*\.?\s*MEETING SUMMARY(?:\*\*)?\s*:?\s*/i,
+    '',
+  )
+  const singleLine = stripMarkdownToPlainText(withoutHeader).replace(/\s+/g, ' ').trim()
   if (singleLine.length <= maxLength) return singleLine
   return `${singleLine.slice(0, maxLength).trimEnd()}...`
 }

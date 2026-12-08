@@ -47,7 +47,9 @@ const or = {
     "errorTitle": "ପୃଷ୍ଠା ଲୋଡ୍ କରିବାରେ ବିଫଳ",
     "errorFallback": "ଏହି ପୃଷ୍ଠା ଲୋଡ୍ କରାଯାଇପାରିଲା ନାହିଁ।",
     "tryAgain": "ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ",
-    "reloadApp": "ଆପ୍ ପୁନଃଲୋଡ୍ କରନ୍ତୁ"
+    "reloadApp": "ଆପ୍ ପୁନଃଲୋଡ୍ କରନ୍ତୁ",
+    "analytics": "ବୈଠକ ବିଶ୍ଳେଷଣ",
+    "reminders": "ରିମାଇଣ୍ଡର୍"
   },
   "nav": {
     "primaryNavigation": "ମୁଖ୍ୟ ନାଭିଗେସନ୍",
@@ -61,7 +63,10 @@ const or = {
     "openMenu": "ନାଭିଗେସନ୍ ମେନୁ ଖୋଲନ୍ତୁ",
     "closeMenu": "ନାଭିଗେସନ୍ ମେନୁ ବନ୍ଦ କରନ୍ତୁ",
     "authenticatedUser": "ପ୍ରମାଣିତ ବ୍ୟବହାରକାରୀ",
-    "account": "ଆକାଉଣ୍ଟ"
+    "account": "ଆକାଉଣ୍ଟ",
+    "analytics": "ବୈଠକ ବିଶ୍ଳେଷଣ",
+    "reminders": "ରିମାଇଣ୍ଡର୍",
+    "loginButton": "ଲଗଇନ୍"
   },
   "topbar": {
     "apiConnected": "API ସଂଯୁକ୍ତ",
@@ -146,7 +151,10 @@ const or = {
       "invalidOrExpiredToken": "ଏହି ପାସୱାର୍ଡ ରିସେଟ୍ ଲିଙ୍କ୍ ଅବୈଧ କିମ୍ବା ଅବଧି ଶେଷ ହୋଇଯାଇଛି।",
       "requestNewLink": "ନୂତନ ରିସେଟ୍ ଲିଙ୍କ୍ ଅନୁରୋଧ କରନ୍ତୁ",
       "resetErrorFallback": "ପାସୱାର୍ଡ ଅପଡେଟ୍ ହୋଇପାରିଲା ନାହିଁ। ନୂତନ ଲିଙ୍କ୍ ଅନୁରୋଧ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
-      "resetSuccess": "ପାସୱାର୍ଡ ସଫଳତାର ସହ ଅପଡେଟ୍ ହେଲା। ଆପଣଙ୍କ ନୂତନ ପାସୱାର୍ଡ ସହିତ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।"
+      "resetSuccess": "ପାସୱାର୍ଡ ସଫଳତାର ସହ ଅପଡେଟ୍ ହେଲା। ଆପଣଙ୍କ ନୂତନ ପାସୱାର୍ଡ ସହିତ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।",
+      "resendLinkSubmit": "ରିସେଟ୍ ଲିଙ୍କ୍ ପୁନଃ ପଠାନ୍ତୁ",
+      "resendLinkIn": "{{seconds}} ସେକେଣ୍ଡରେ ଲିଙ୍କ୍ ପୁନଃ ପଠାନ୍ତୁ",
+      "resendAvailableIn": "{{seconds}} ସେକେଣ୍ଡରେ ପୁନଃ ପଠାଇବା ଉପଲବ୍ଧ"
     },
     "notices": {
       "sessionExpired": "ଆପଣଙ୍କ ସେସନ୍ ସମାପ୍ତ ହୋଇଛି। ଦୟାକରି ପୁନଃ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।",
@@ -192,15 +200,16 @@ const or = {
     "recentMeetingsTitle": "ସାମ୍ପ୍ରତିକ ବୈଠକଗୁଡ଼ିକ",
     "recentMeetingsSubtitle": "ଆପଣଙ୍କ କାର୍ଯ୍ୟକ୍ଷେତ୍ରର ନୂତନତମ ରେକର୍ଡିଂ",
     "viewAll": "ସବୁ ଦେଖନ୍ତୁ",
-    "noMeetingsTitle": "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ବୈଠକ ନାହିଁ",
+    "noMeetingsTitle": "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ବୈଠକ ଅପଲୋଡ୍ ହୋଇନାହିଁ।",
     "noMeetingsBody": "ଟ୍ରାନ୍ସକ୍ରିପ୍ଟ, ସାରାଂଶ ଏବଂ କାର୍ଯ୍ୟ ବିନ୍ଦୁ ସୃଷ୍ଟି କରିବାକୁ ଏକ ଅଡିଓ ରେକର୍ଡିଂ ଅପଲୋଡ୍ କରନ୍ତୁ।",
     "recentActivityTitle": "ସାମ୍ପ୍ରତିକ କାର୍ଯ୍ୟକଳାପ",
     "recentActivitySubtitle": "ସାମ୍ପ୍ରତିକ ବୈଠକ ଏବଂ ନିଷ୍କାସିତ କାର୍ଯ୍ୟ ବିନ୍ଦୁ",
-    "noActivityTitle": "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ସାମ୍ପ୍ରତିକ କାର୍ଯ୍ୟକଳାପ ନାହିଁ",
+    "noActivityTitle": "କୌଣସି ସାମ୍ପ୍ରତିକ କାର୍ଯ୍ୟକଳାପ ନାହିଁ।",
     "noActivityBody": "ଆପଣଙ୍କ ପ୍ରଥମ ବୈଠକ ଅପଲୋଡ୍ କିମ୍ବା ପ୍ରକ୍ରିୟାକରଣ କଲେ କାର୍ଯ୍ୟକଳାପ ଏଠାରେ ଦେଖାଯିବ।",
     "activityMeetingSubtitle": "ବୈଠକ • {{date}}",
     "activityActionFrom": "{{title}} ରୁ କାର୍ଯ୍ୟ ବିନ୍ଦୁ",
-    "activityActionMeeting": "କାର୍ଯ୍ୟ ବିନ୍ଦୁ • ବୈଠକ #{{id}}"
+    "activityActionMeeting": "କାର୍ଯ୍ୟ ବିନ୍ଦୁ • ବୈଠକ #{{id}}",
+    "welcomeGuest": "Meeting Mate କୁ ସ୍ୱାଗତ"
   },
   "meetings": {
     "heading": "ଆପଣଙ୍କ ବୈଠକଗୁଡ଼ିକ",
@@ -308,7 +317,8 @@ const or = {
       "emptyFile": "ବଛାଯାଇଥିବା ଅଡିଓ ଫାଇଲ୍ ଖାଲି ଅଛି (୦ ବାଇଟ୍)।",
       "exceedsLimit": "ଫାଇଲ୍ ଆକାର ({{size}}) ୧ GB (୧,୦୦୦,୦୦୦,୦୦୦ ବାଇଟ୍) ବ୍ୟାକଏଣ୍ଡ ସୀମା ଅତିକ୍ରମ କରୁଛି।",
       "invalidHeader": "ଫାଇଲ୍ ହେଡର୍ ବୈଧ {{format}} ରେକର୍ଡିଂ ସହିତ ମେଳ ଖାଉନାହିଁ।"
-    }
+    },
+    "loginRequired": "ଆପଣଙ୍କର ବୈଠକ ରେକର୍ଡିଂ ଅପଲୋଡ୍ ଏବଂ ପ୍ରକ୍ରିୟାକରଣ କରିବାକୁ ଦୟାକରି ଲଗଇନ୍ କରନ୍ତୁ।"
   },
   "meetingDetails": {
     "backToMeetings": "ବୈଠକଗୁଡ଼ିକୁ ଫେରନ୍ତୁ",
@@ -675,7 +685,8 @@ const or = {
       "validDateError": "ଦୟାକରି ଏକ ବୈଧ ଇଭେଣ୍ଟ ତାରିଖ (YYYY-MM-DD) ବାଛନ୍ତୁ।",
       "timesRequiredError": "ଆରମ୍ଭ ଏବଂ ଶେଷ ସମୟ ଆବଶ୍ୟକ।",
       "endAfterStartError": "ଶେଷ ସମୟ ଆରମ୍ଭ ସମୟ ପରେ ହେବା ଆବଶ୍ୟକ।"
-    }
+    },
+    "loginRequired": "ଆପଣଙ୍କର କ୍ୟାଲେଣ୍ଡର ଇଭେଣ୍ଟ ପରିଚାଳନା କରିବାକୁ ଲଗଇନ୍ କରନ୍ତୁ।"
   },
   "notifications": {
     "title": "ବିଜ୍ଞପ୍ତି, ରିମାଇଣ୍ଡର ଓ ଫଲୋ-ଅପ୍",
@@ -808,7 +819,8 @@ const or = {
       "setReminder": "ରିମାଇଣ୍ଡର ସେଟ୍ କରନ୍ତୁ",
       "prefillTitle": "ଫଲୋ-ଅପ୍: {{snippet}}",
       "prefillMessage": "{{meeting}} ପାଇଁ ଫଲୋ-ଅପ୍: {{description}}"
-    }
+    },
+    "loginRequired": "ବିଜ୍ଞପ୍ତି ଏବଂ ରିମାଇଣ୍ଡର୍ ପରିଚାଳନା କରିବାକୁ ଲଗଇନ୍ କରନ୍ତୁ।"
   },
   "settings": {
     "title": "ଆକାଉଣ୍ଟ ଓ ଭାଷା ପସନ୍ଦ",
@@ -838,8 +850,12 @@ const or = {
       "confirmNewPasswordPlaceholder": "ନୂଆ ପାସୱାର୍ଡ ପୁନଃ ଦିଅନ୍ତୁ",
       "updatePasswordButton": "ପାସୱାର୍ଡ ଅପଡେଟ୍ କରନ୍ତୁ",
       "passwordSaved": "ପାସୱାର୍ଡ ସଫଳତାର ସହ ଅପଡେଟ୍ ହୋଇଛି।",
-      "passwordError": "ପାସୱାର୍ଡ ଅପଡେଟ୍ ହୋଇପାରିଲା ନାହିଁ।"
-    }
+      "passwordError": "ପାସୱାର୍ଡ ଅପଡେଟ୍ ହୋଇପାରିଲା ନାହିଁ।",
+      "loginRequired": "ଆପଣଙ୍କର ପାସୱାର୍ଡ୍ ଅପଡେଟ୍ କରିବାକୁ ଲଗଇନ୍ କରନ୍ତୁ।"
+    },
+    "loginRequired": "ଆପଣଙ୍କର ଆକାଉଣ୍ଟ୍ ସେଟିଂସ୍ ସଂରକ୍ଷଣ କରିବାକୁ ଲଗଇନ୍ କରନ୍ତୁ।",
+    "guestProfileTitle": "ସାଇନ୍ ଇନ୍ ହୋଇନାହିଁ",
+    "guestProfileSubtitle": "ଆପଣଙ୍କ ଆକାଉଣ୍ଟ୍ ପାଇଁ ସାଇଡବାରରେ ଥିବା ଲଗଇନ୍ ବଟନ୍ ବ୍ୟବହାର କରନ୍ତୁ।"
   },
   "languageSelect": {
     "defaultLabel": "ଲକ୍ଷ୍ୟ ଭାଷା",
@@ -856,7 +872,154 @@ const or = {
     "defaultBadge": "ମଡ୍ୟୁଲ୍ ସେଲ୍ ପ୍ରସ୍ତୁତ",
     "defaultAction": "ଡ୍ୟାସବୋର୍ଡକୁ ଫେରନ୍ତୁ",
     "endpointsHeading": "ସଂଯୁକ୍ତ ବ୍ୟାକଏଣ୍ଡ ଏଣ୍ଡପଏଣ୍ଟ (ସର୍ଭିସ୍ ଲେୟାର୍ ବିନ୍ୟାସିତ)"
+  },
+  "assistant": {
+    "windowTitle": "Meeting Mate AI ସହାୟକ",
+    "launcherAria": "Meeting Mate AI ସହାୟକ ଖୋଲନ୍ତୁ",
+    "onlineStatus": "ଅନଲାଇନ୍",
+    "clearButton": "କଥାବାର୍ତ୍ତା ସଫା କରନ୍ତୁ",
+    "minimizeButton": "ସହାୟକ ଛୋଟ କରନ୍ତୁ",
+    "closeButton": "ସହାୟକ ବନ୍ଦ କରନ୍ତୁ",
+    "welcomeMessage": "ନମସ୍କାର! ମୁଁ ଆପଣଙ୍କ Meeting Mate AI ସହାୟକ। ଆପଣଙ୍କ ପୂର୍ବ ମିଟିଂ ବିଷୟରେ ଯାହା ଇଚ୍ଛା ପଚାରନ୍ତୁ!",
+    "inputPlaceholder": "ଆପଣଙ୍କ ମିଟିଂ ବିଷୟରେ ପଚାରନ୍ତୁ...",
+    "inputAria": "ଆପଣଙ୍କ ମିଟିଂ ବିଷୟରେ ପଚାରନ୍ତୁ",
+    "sendButton": "ବାର୍ତ୍ତା ପଠାନ୍ତୁ",
+    "loadingReply": "ଆପଣଙ୍କ ମିଟିଂ ଖୋଜି ଉତ୍ତର ପ୍ରସ୍ତୁତ କରାଯାଉଛି...",
+    "errorFallback": "ଏବେ ଉତ୍ତର ମିଳିପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+    "emptyAnswerFallback": "ଆପଣଙ୍କ ସଂରକ୍ଷିତ ମିଟିଂଗୁଡ଼ିକରେ ଏହି ସୂଚନା ମିଳିଲା ନାହିଁ।",
+    "suggestionsHeading": "ପଚାରି ଦେଖନ୍ତୁ",
+    "suggestions": {
+      "summarize": "ମୋର ପୂର୍ବ ମିଟିଂଗୁଡ଼ିକର ସାରାଂଶ ଦିଅନ୍ତୁ।",
+      "pendingActions": "ବାକି ଥିବା ସମସ୍ତ କାର୍ଯ୍ୟ ଆଇଟମ୍ ଦେଖାନ୍ତୁ।",
+      "lastDecisions": "ମୋର ଶେଷ ମିଟିଂରେ କଣ ନିଷ୍ପତ୍ତି ନିଆଯାଇଥିଲା?"
+    },
+    "sources": {
+      "heading": "ଉତ୍ସ",
+      "types": {
+        "summary": "ମିଟିଂ ସାରାଂଶ",
+        "transcript": "ଟ୍ରାନ୍ସକ୍ରିପ୍ଟ",
+        "decision": "ନିଷ୍ପତ୍ତି",
+        "action_item": "କାର୍ଯ୍ୟ ଆଇଟମ୍",
+        "follow_up": "ଫଲୋ-ଅପ୍",
+        "translation": "ଅନୁବାଦ",
+        "suggestion": "AI ପରାମର୍ଶ"
+      }
+    },
+    "loginRequired": "AI ସହାୟକଙ୍କୁ ପଚାରିବାକୁ ଲଗଇନ୍ କରନ୍ତୁ।"
+  },
+  "analytics": {
+    "badge": "ବିଶ୍ଳେଷଣ କେନ୍ଦ୍ର",
+    "title": "ବୈଠକ ବିଶ୍ଳେଷଣ",
+    "subtitle": "ବୈଠକ ବିଶ୍ଳେଷଣ — ମୋଟ ବୈଠକ, ମୋଟ ଅବଧି, ମୋଟ କାର୍ଯ୍ୟ",
+    "downloadReport": "ବିଶ୍ଳେଷଣ ରିପୋର୍ଟ ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+    "downloadingReport": "ବିଶ୍ଳେଷଣ ରିପୋର୍ଟ ଡାଉନଲୋଡ୍ କରନ୍ତୁ...",
+    "reportReady": "ବିଶ୍ଳେଷଣ ରିପୋର୍ଟ ଡାଉନଲୋଡ୍ କରନ୍ତୁ (PDF)",
+    "reportFailed": "ବିଶ୍ଳେଷଣ ରିପୋର୍ଟ ଡାଉନଲୋଡ୍ କରନ୍ତୁ - Retry",
+    "loadErrorTitle": "ବୈଠକ ବିଶ୍ଳେଷଣ",
+    "filters": {
+      "title": "ବୈଠକ ବିଶ୍ଳେଷଣ",
+      "rangeLabel": "ସବୁ ସମୟ",
+      "presets": {
+        "7d": "ଗତ ୭ ଦିନ",
+        "30d": "ଗତ ୩୦ ଦିନ",
+        "3m": "ଗତ ୩ ମାସ",
+        "6m": "ଗତ ୬ ମାସ",
+        "all": "ସବୁ ସମୟ"
+      },
+      "startDate": "ଗତ ୭ ଦିନ",
+      "endDate": "ଗତ ୩୦ ଦିନ",
+      "status": "ସମ୍ପୂର୍ଣ୍ଣ / ବାକି ଅଛି",
+      "statusAll": "ସବୁ ସମୟ",
+      "search": "ବୈଠକ ବିଶ୍ଳେଷଣ",
+      "searchPlaceholder": "ବୈଠକ ବିଶ୍ଳେଷଣ...",
+      "reset": "ଫିଲ୍ଟର୍ ରିସେଟ୍ କରନ୍ତୁ",
+      "invalidRange": "ଗତ ୭ ଦିନ > ଗତ ୩୦ ଦିନ"
+    },
+    "cards": {
+      "totalMeetings": "ମୋଟ ବୈଠକ",
+      "completedMeetings": "ସମ୍ପୂର୍ଣ୍ଣ ବୈଠକ",
+      "processingMeetings": "ଚାଲିଛି",
+      "failedMeetings": "ସମୟ ଅତିକ୍ରାନ୍ତ",
+      "totalDuration": "ମୋଟ ଅବଧି",
+      "totalActionItems": "ମୋଟ କାର୍ଯ୍ୟ",
+      "completedActionItems": "ସମ୍ପୂର୍ଣ୍ଣ (ମୋଟ କାର୍ଯ୍ୟ)",
+      "pendingActionItems": "ବାକି ଅଛି (ମୋଟ କାର୍ଯ୍ୟ)"
+    },
+    "duration": {
+      "title": "ବୈଠକ ବିଶ୍ଳେଷଣ — ମୋଟ ଅବଧି",
+      "subtitle": "ମୋଟ ଅବଧି",
+      "totalLabel": "ମୋଟ ଅବଧି",
+      "averageLabel": "ମୋଟ ଅବଧି (Avg)",
+      "longestLabel": "ମୋଟ ଅବଧି (Max)",
+      "shortestLabel": "ମୋଟ ଅବଧି (Min)",
+      "noDurationData": "ମୋଟ ଅବଧି: 0",
+      "chartAvg": "ମୋଟ ଅବଧି (Avg)",
+      "chartTotal": "ମୋଟ ଅବଧି",
+      "chartMeetingsCount": "{{count}} ମୋଟ ବୈଠକ"
+    },
+    "actions": {
+      "title": "ମୋଟ କାର୍ଯ୍ୟ",
+      "subtitle": "ସମ୍ପୂର୍ଣ୍ଣ, ଚାଲିଛି, ବାକି ଅଛି, ସମୟ ଅତିକ୍ରାନ୍ତ",
+      "completionRate": "ସମ୍ପୂର୍ଣ୍ଣ %",
+      "donutTitle": "ସମ୍ପୂର୍ଣ୍ଣ / ବାକି ଅଛି",
+      "barTitle": "ସମ୍ପୂର୍ଣ୍ଣ vs ବାକି ଅଛି",
+      "completed": "ସମ୍ପୂର୍ଣ୍ଣ",
+      "inProgress": "ଚାଲିଛି",
+      "pending": "ବାକି ଅଛି",
+      "overdue": "ସମୟ ଅତିକ୍ରାନ୍ତ",
+      "noActionItems": "ମୋଟ କାର୍ଯ୍ୟ: 0"
+    },
+    "trends": {
+      "title": "ବୈଠକ ଧାରା",
+      "subtitle": "ଦୈନିକ / ସାପ୍ତାହିକ / ମାସିକ",
+      "daily": "ଦୈନିକ",
+      "weekly": "ସାପ୍ତାହିକ",
+      "monthly": "ମାସିକ",
+      "totalSeries": "ମୋଟ ବୈଠକ",
+      "completedSeries": "ସମ୍ପୂର୍ଣ୍ଣ",
+      "failedSeries": "ସମୟ ଅତିକ୍ରାନ୍ତ",
+      "noTrends": "ବୈଠକ ଧାରା: 0"
+    },
+    "insights": {
+      "title": "ବୈଠକ ଅନ୍ତର୍ଦୃଷ୍ଟି",
+      "subtitle": "ବୈଠକ ଅନ୍ତର୍ଦୃଷ୍ଟି",
+      "busiestDay": "ବୈଠକ ଧାରା (ଦୈନିକ)",
+      "busiestWeekday": "ବୈଠକ ଧାରା (ସାପ୍ତାହିକ)",
+      "avgDuration": "ମୋଟ ଅବଧି",
+      "mostActivePeriod": "ବୈଠକ ଧାରା (ମାସିକ)",
+      "totalDecisions": "ବୈଠକ ଅନ୍ତର୍ଦୃଷ୍ଟି (1)",
+      "totalFollowUps": "ବୈଠକ ଅନ୍ତର୍ଦୃଷ୍ଟି (2)",
+      "completionRate": "ସମ୍ପୂର୍ଣ୍ଣ %",
+      "topActionMeetings": "ମୋଟ ବୈଠକ — ମୋଟ କାର୍ଯ୍ୟ",
+      "meetingsCount": "{{count}} ମୋଟ ବୈଠକ",
+      "tasksCount": "{{completed}} / {{total}} ସମ୍ପୂର୍ଣ୍ଣ",
+      "noTopMeetings": "ମୋଟ କାର୍ଯ୍ୟ: 0"
+    },
+    "empty": {
+      "title": "ବୈଠକ ବିଶ୍ଳେଷଣ: 0",
+      "body": "ମୋଟ ବୈଠକ / ଫିଲ୍ଟର୍ ରିସେଟ୍ କରନ୍ତୁ",
+      "uploadCta": "ମୋଟ ବୈଠକ"
+    },
+    "pdf": {
+      "reportTitle": "Meeting Mate — ବୈଠକ ବିଶ୍ଳେଷଣ",
+      "generatedOn": "ବୈଠକ ବିଶ୍ଳେଷଣ",
+      "appliedFilters": "ଫିଲ୍ଟର୍ ରିସେଟ୍ କରନ୍ତୁ",
+      "filterAllTime": "ସବୁ ସମୟ",
+      "sectionOverview": "ମୋଟ ବୈଠକ",
+      "sectionDuration": "ମୋଟ ଅବଧି",
+      "sectionActions": "ମୋଟ କାର୍ଯ୍ୟ",
+      "sectionTrends": "ବୈଠକ ଧାରା",
+      "sectionInsights": "ବୈଠକ ଅନ୍ତର୍ଦୃଷ୍ଟି",
+      "colMetric": "ବୈଠକ ବିଶ୍ଳେଷଣ",
+      "colValue": "ମୋଟ କାର୍ଯ୍ୟ",
+      "colPeriod": "ମାସିକ",
+      "colTotal": "ମୋଟ ବୈଠକ",
+      "colCompleted": "ସମ୍ପୂର୍ଣ୍ଣ",
+      "colProcessing": "ଚାଲିଛି",
+      "colFailed": "ସମୟ ଅତିକ୍ରାନ୍ତ"
+    },
+    "reportLoginRequired": "ବ୍ୟକ୍ତିଗତ ବିଶ୍ଳେଷଣ ରିପୋର୍ଟ ଡାଉନଲୋଡ୍ କରିବାକୁ ଲଗଇନ୍ କରନ୍ତୁ।"
   }
-}
+};
 
-export default or
+export default or;

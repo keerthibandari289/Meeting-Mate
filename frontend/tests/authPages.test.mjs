@@ -235,3 +235,43 @@ test('authService sends email-only registration and reset-link payloads with zer
     api.defaults.adapter = originalAdapter
   }
 })
+
+test('ForgotPassword enforces resend cooldown countdown, disabled button state, and Resend reset link transition', () => {
+  const forgotSrc = fs.readFileSync('D:/meeting/frontend/src/pages/ForgotPassword.jsx', 'utf8')
+  assert.match(forgotSrc, /DEFAULT_RESET_COOLDOWN_SECONDS\s*=\s*60/)
+  assert.match(forgotSrc, /setInterval/)
+  assert.match(forgotSrc, /disabled=\{submitting \|\| isCoolingDown\}/)
+  assert.match(forgotSrc, /status === 429/)
+  assert.match(forgotSrc, /auth\.forgotPassword\.resendLinkIn/)
+  assert.match(forgotSrc, /auth\.forgotPassword\.resendAvailableIn/)
+  assert.match(forgotSrc, /auth\.forgotPassword\.resendLinkSubmit/)
+
+  // Simulate active cooldown persisted across page refresh
+  globalThis.sessionStorage.setItem(
+    'mm_forgot_password_cooldown',
+    JSON.stringify({
+      email: 'keerthi@example.com',
+      cooldownUntilMs: Date.now() + 45 * 1000,
+    }),
+  )
+  const activeHtml = renderPage(bundleMod.ForgotPassword, '/forgot-password')
+  assert.match(activeHtml, /value="keerthi@example\.com"/)
+  assert.match(activeHtml, /Resend available in 4[45] seconds/)
+  assert.match(activeHtml, /Resend link in 4[45]s/)
+  assert.match(activeHtml, /disabled=""/)
+
+  // Simulate finished cooldown -> button enabled and reads "Resend reset link"
+  globalThis.sessionStorage.setItem(
+    'mm_forgot_password_cooldown',
+    JSON.stringify({
+      email: 'keerthi@example.com',
+      cooldownUntilMs: Date.now() - 2000,
+    }),
+  )
+  const expiredHtml = renderPage(bundleMod.ForgotPassword, '/forgot-password')
+  assert.match(expiredHtml, /Resend reset link/)
+  assert.doesNotMatch(expiredHtml, /Resend available in/)
+  assert.doesNotMatch(expiredHtml, /disabled=""/)
+
+  globalThis.sessionStorage.removeItem('mm_forgot_password_cooldown')
+})

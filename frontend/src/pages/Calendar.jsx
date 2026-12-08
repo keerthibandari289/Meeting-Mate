@@ -21,6 +21,7 @@ import {
 import { Button } from '../components/common/Button'
 import { Card } from '../components/common/Card'
 import { ConfirmDialog } from '../components/common/ConfirmDialog'
+import { FormattedContent } from '../components/common/FormattedContent'
 import { IllustrationImage } from '../components/common/IllustrationImage'
 import { StatusBadge } from '../components/common/StatusBadge'
 import { useAuth } from '../hooks/useAuth'
@@ -48,7 +49,7 @@ const MONTH_STATUS_FILTERS = [
 ]
 
 export default function Calendar() {
-  const { user, syncUser } = useAuth()
+  const { user, isAuthenticated, syncUser } = useAuth()
   const { t, uiLanguage } = useTranslation()
   const userTimezone = user?.timezone || 'UTC'
 
@@ -64,15 +65,15 @@ export default function Calendar() {
   const [monthStatusFilter, setMonthStatusFilter] = useState('all')
 
   const [monthEvents, setMonthEvents] = useState([])
-  const [monthLoading, setMonthLoading] = useState(true)
+  const [monthLoading, setMonthLoading] = useState(() => isAuthenticated)
   const [monthError, setMonthError] = useState('')
 
   const [upcomingEvents, setUpcomingEvents] = useState([])
-  const [upcomingLoading, setUpcomingLoading] = useState(true)
+  const [upcomingLoading, setUpcomingLoading] = useState(() => isAuthenticated)
   const [upcomingError, setUpcomingError] = useState('')
 
   const [suggestions, setSuggestions] = useState([])
-  const [suggestionsLoading, setSuggestionsLoading] = useState(true)
+  const [suggestionsLoading, setSuggestionsLoading] = useState(() => isAuthenticated)
   const [suggestionsError, setSuggestionsError] = useState('')
   const [suggestionFilter, setSuggestionFilter] = useState('all')
   const [extractingSuggestions, setExtractingSuggestions] = useState(false)
@@ -82,6 +83,7 @@ export default function Calendar() {
   const [timezoneSaving, setTimezoneSaving] = useState(false)
   const [timezoneNotice, setTimezoneNotice] = useState('')
   const [timezoneError, setTimezoneError] = useState('')
+  const [authWarning, setAuthWarning] = useState('')
 
   const [modalOpen, setModalOpen] = useState(false)
   const [modalMode, setModalMode] = useState('create')
@@ -106,6 +108,10 @@ export default function Calendar() {
   )
 
   useEffect(() => {
+    if (!isAuthenticated) {
+      setMeetings([])
+      return undefined
+    }
     let active = true
     async function loadMeetings() {
       try {
@@ -121,9 +127,15 @@ export default function Calendar() {
     return () => {
       active = false
     }
-  }, [])
+  }, [isAuthenticated])
 
   useEffect(() => {
+    if (!isAuthenticated) {
+      setMonthEvents([])
+      setMonthError('')
+      setMonthLoading(false)
+      return undefined
+    }
     let active = true
     async function loadMonthEvents() {
       setMonthLoading(true)
@@ -155,9 +167,15 @@ export default function Calendar() {
     return () => {
       active = false
     }
-  }, [monthRange.startDate, monthRange.endDate, monthStatusFilter, refreshTick])
+  }, [isAuthenticated, monthRange.startDate, monthRange.endDate, monthStatusFilter, refreshTick])
 
   const loadUpcomingEvents = useCallback(async () => {
+    if (!isAuthenticated) {
+      setUpcomingEvents([])
+      setUpcomingError('')
+      setUpcomingLoading(false)
+      return
+    }
     setUpcomingLoading(true)
     setUpcomingError('')
     try {
@@ -168,13 +186,19 @@ export default function Calendar() {
     } finally {
       setUpcomingLoading(false)
     }
-  }, [])
+  }, [isAuthenticated])
 
   useEffect(() => {
     loadUpcomingEvents()
   }, [loadUpcomingEvents, refreshTick])
 
   const loadSuggestions = useCallback(async () => {
+    if (!isAuthenticated) {
+      setSuggestions([])
+      setSuggestionsError('')
+      setSuggestionsLoading(false)
+      return
+    }
     setSuggestionsLoading(true)
     setSuggestionsError('')
     try {
@@ -187,7 +211,7 @@ export default function Calendar() {
     } finally {
       setSuggestionsLoading(false)
     }
-  }, [suggestionFilter])
+  }, [isAuthenticated, suggestionFilter])
 
   useEffect(() => {
     loadSuggestions()
@@ -244,7 +268,15 @@ export default function Calendar() {
     navigateToDate(currentToday)
   }
 
+  const requireLogin = useCallback(() => {
+    setAuthWarning(t('calendar.loginRequired'))
+  }, [t])
+
   const handleTimezoneChange = async (event) => {
+    if (!isAuthenticated) {
+      requireLogin()
+      return
+    }
     const nextTimezone = event.target.value
     if (!user?.id || !nextTimezone || nextTimezone === userTimezone) return
 
@@ -266,6 +298,10 @@ export default function Calendar() {
   }
 
   const openCreateModal = (dateOverride) => {
+    if (!isAuthenticated) {
+      requireLogin()
+      return
+    }
     setModalMode('create')
     setEditingEvent(null)
     setModalError('')
@@ -276,6 +312,10 @@ export default function Calendar() {
   }
 
   const openEditModal = (evt) => {
+    if (!isAuthenticated) {
+      requireLogin()
+      return
+    }
     setModalMode('edit')
     setEditingEvent(evt)
     setModalError('')
@@ -321,6 +361,10 @@ export default function Calendar() {
   }
 
   const handleExtractFromMeeting = async (meetingId) => {
+    if (!isAuthenticated) {
+      requireLogin()
+      return null
+    }
     setExtractingSuggestions(true)
     try {
       const result = await calendarService.extractMeetingSuggestions(meetingId)
@@ -334,6 +378,10 @@ export default function Calendar() {
   }
 
   const handleConfirmSuggestion = async (suggestionId, payload) => {
+    if (!isAuthenticated) {
+      requireLogin()
+      return null
+    }
     try {
       const result = await calendarService.confirmSuggestion(suggestionId, payload)
       if (result?.calendar_event?.event_date) {
@@ -347,6 +395,10 @@ export default function Calendar() {
   }
 
   const handleRejectSuggestion = async (suggestionId) => {
+    if (!isAuthenticated) {
+      requireLogin()
+      return null
+    }
     try {
       const result = await calendarService.rejectSuggestion(suggestionId)
       triggerCalendarRefresh()
@@ -410,11 +462,11 @@ export default function Calendar() {
         </div>
       )}
 
-      {(timezoneError || monthError) && (
-        <div className="flex items-start gap-2 rounded-xl border border-rose-400/35 bg-rose-500/12 px-4 py-3 text-sm text-rose-200">
+      {(authWarning || timezoneError || monthError) && (
+        <div role="alert" className="flex items-start gap-2 rounded-xl border border-rose-400/35 bg-rose-500/12 px-4 py-3 text-sm text-rose-200">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
           <div className="flex-1">
-            <p>{timezoneError || monthError}</p>
+            <p>{authWarning || timezoneError || monthError}</p>
           </div>
           {monthError && (
             <Button type="button" variant="secondary" size="sm" onClick={triggerCalendarRefresh}>
@@ -548,9 +600,9 @@ export default function Calendar() {
                       </div>
 
                       {evt.description && (
-                        <p dir="auto" className="mt-2 text-xs leading-relaxed text-slate-300">
-                          {evt.description}
-                        </p>
+                        <div className="mt-2 text-xs leading-relaxed text-slate-300">
+                          <FormattedContent content={evt.description} size="sm" />
+                        </div>
                       )}
 
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] pt-2.5">
@@ -581,6 +633,10 @@ export default function Calendar() {
                           <button
                             type="button"
                             onClick={() => {
+                              if (!isAuthenticated) {
+                                requireLogin()
+                                return
+                              }
                               setDeleteError('')
                               setDeleteTarget(evt)
                             }}
