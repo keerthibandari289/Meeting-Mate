@@ -466,6 +466,137 @@ class EmailResetAuthTests(unittest.TestCase):
         self.assertIn("/auth/reset-password/validate", paths)
         self.assertIn("/auth/reset-password", paths)
 
+    def test_both_existing_accounts_and_legacy_passwordless_account_receive_resets(self):
+        first = user_repository.create_user(
+            name="Account One",
+            email="first.user@gmail.com",
+            preferred_language="en",
+            password_hash=auth.hash_password("FirstPass123!"),
+        )
+        # Second account mimics legacy migrated user created without a local password hash
+        second = user_repository.create_user(
+            name="Account Two",
+            email="second.user@gmail.com",
+            preferred_language="te",
+            password_hash=None,
+        )
+
+        sent_messages = []
+        with patch("app.email_service.smtplib.SMTP", new=self._mock_smtp_factory(sent_messages)):
+            r1 = self.client.post(
+                "/auth/forgot-password",
+                json={"email": "first.user@gmail.com"},
+            )
+            r2 = self.client.post(
+                "/auth/forgot-password",
+                json={"email": "  SECOND.USER@GMAIL.COM  "},
+            )
+
+        self.assertEqual(r1.status_code, 200)
+        self.assertEqual(r2.status_code, 200)
+        self.assertEqual(r1.json()["message"], r2.json()["message"])
+        self.assertEqual(len(sent_messages), 2)
+        self.assertEqual(sent_messages[0]["msg"]["To"], "first.user@gmail.com")
+        self.assertEqual(sent_messages[1]["msg"]["To"], "second.user@gmail.com")
+
+        # Complete reset for second (formerly passwordless) account and verify sign-in works
+        plain2 = sent_messages[1]["msg"].get_body(preferencelist=("plain",)).get_content()
+        match2 = re.search(r"http://localhost:5173/reset-password\?token=([^\s\"'<]+)", plain2)
+        self.assertIsNotNone(match2)
+        tok2 = parse_qs(urlparse(match2.group(0)).query)["token"][0]
+
+        val2 = self.client.get("/auth/reset-password/validate", params={"token": tok2})
+        self.assertEqual(val2.status_code, 200, val2.text)
+
+        reset2 = self.client.post(
+            "/auth/reset-password",
+            json={
+                "token": tok2,
+                "new_password": "SecondNewPassword123!",
+                "confirm_password": "SecondNewPassword123!",
+            },
+        )
+        self.assertEqual(reset2.status_code, 200, reset2.text)
+        login2 = self.client.post(
+            "/auth/login",
+            json={"email": "second.user@gmail.com", "password": "SecondNewPassword123!"},
+        )
+        self.assertEqual(login2.status_code, 200)
+        self.assertEqual(login2.json()["user"]["id"], second["id"])
+        # First account remains untouched
+        self.assertIsNotNone(user_repository.get_user_by_id(first["id"]))
+
+    def test_smtp_delivery_failure_preserves_enumeration_protection_and_redacts_logs(self):
+        user = user_repository.create_user(
+            name="Delivery Fail",
+            email="failing.account@gmail.com",
+            preferred_language="en",
+            password_hash=auth.hash_password("KeepOriginal123!"),
+        )
+
+        class _BrokenSMTP:
+            def __init__(self, host, port, timeout=15):
+                pass
+
+            def __enter__(self):
+                raise RuntimeError(
+                    "Connection unexpectedly closed for failing.account@gmail.com super-secret-google-app-password"
+                )
+
+            def __exit__(self, exc_type, exc, tb):
+                return False
+
+        with (
+            patch("app.email_service.smtplib.SMTP", new=_BrokenSMTP),
+            self.assertLogs("app.password_reset_service", level="WARNING") as captured_logs,
+        ):
+            unknown_res = self.client.post(
+                "/auth/forgot-password",
+                json={"email": "not.registered@gmail.com"},
+            )
+            failed_res = self.client.post(
+                "/auth/forgot-password",
+                json={"email": "failing.account@gmail.com"},
+            )
+
+        # Must preserve identical 200 response for both unknown and registered+SMTP-failed emails
+        self.assertEqual(unknown_res.status_code, 200)
+        self.assertEqual(failed_res.status_code, 200)
+        self.assertEqual(failed_res.json(), unknown_res.json())
+
+        # Logs must NEVER expose the recipient email or SMTP password
+        joined_logs = "\n".join(captured_logs.output)
+        self.assertIn(f"user_id={user['id']}", joined_logs)
+        self.assertNotIn("failing.account@gmail.com", joined_logs)
+        self.assertNotIn("super-secret-google-app-password", joined_logs)
+
+        # Failed-delivery token must be invalidated immediately in SQLite
+        conn = database.get_connection()
+        try:
+            row = conn.execute(
+                "SELECT * FROM password_reset_tokens WHERE user_id = ? ORDER BY id DESC LIMIT 1",
+                (user["id"],),
+            ).fetchone()
+        finally:
+            conn.close()
+        self.assertIsNotNone(row)
+        self.assertIsNotNone(row["invalidated_at"])
+        self.assertIsNone(row["used_at"])
+
+        # Port 465 SSL path uses SMTP_SSL cleanly
+        ssl_sent = []
+        with (
+            patch.dict(os.environ, {"SMTP_PORT": "465"}),
+            patch("app.email_service.smtplib.SMTP_SSL", new=self._mock_smtp_factory(ssl_sent)),
+        ):
+            res_ssl = self.client.post(
+                "/auth/forgot-password",
+                json={"email": "failing.account@gmail.com"},
+            )
+        self.assertEqual(res_ssl.status_code, 200)
+        self.assertEqual(len(ssl_sent), 1)
+        self.assertEqual(ssl_sent[0]["port"], 465)
+
 
 if __name__ == "__main__":
     unittest.main()

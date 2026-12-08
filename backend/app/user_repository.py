@@ -134,7 +134,7 @@ def get_user_auth_record_by_email(email):
     try:
         cursor = connection.cursor()
         cursor.execute(
-            "SELECT * FROM users WHERE LOWER(email) = ?",
+            "SELECT * FROM users WHERE LOWER(TRIM(email)) = ?",
             (cleaned_email,),
         )
         row = cursor.fetchone()
@@ -234,7 +234,7 @@ def get_user_by_email(email):
     try:
         cursor = connection.cursor()
         cursor.execute(
-            "SELECT * FROM users WHERE LOWER(email) = ?",
+            "SELECT * FROM users WHERE LOWER(TRIM(email)) = ?",
             (cleaned_email,),
         )
         row = cursor.fetchone()

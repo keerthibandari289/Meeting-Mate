@@ -1,8 +1,11 @@
 import html
 import os
+from pathlib import Path
 import smtplib
 from email.message import EmailMessage
 from urllib.parse import quote
+
+from dotenv import load_dotenv
 
 from app.groq_client import redact_secrets
 
@@ -10,9 +13,28 @@ DEFAULT_SMTP_HOST = "smtp.gmail.com"
 DEFAULT_SMTP_PORT = 587
 DEFAULT_FRONTEND_PUBLIC_URL = "http://localhost:5173"
 
+_BACKEND_DIR = Path(__file__).resolve().parents[1]
+_ENV_PATH = _BACKEND_DIR / ".env"
+try:
+    _LAST_ENV_MTIME_NS: int | None = _ENV_PATH.stat().st_mtime_ns if _ENV_PATH.is_file() else None
+except OSError:
+    _LAST_ENV_MTIME_NS = None
+
 
 class EmailDeliveryError(RuntimeError):
     """Raised when transactional email configuration or SMTP delivery fails."""
+
+
+def _refresh_dotenv_if_modified() -> None:
+    """Reload backend/.env when modified on disk so live SMTP config changes take effect immediately."""
+    global _LAST_ENV_MTIME_NS
+    try:
+        current_mtime = _ENV_PATH.stat().st_mtime_ns if _ENV_PATH.is_file() else None
+    except OSError:
+        return
+    if current_mtime is not None and current_mtime != _LAST_ENV_MTIME_NS:
+        load_dotenv(_ENV_PATH, override=True)
+        _LAST_ENV_MTIME_NS = current_mtime
 
 
 def _env_value(name: str, default: str = "") -> str:
@@ -20,6 +42,7 @@ def _env_value(name: str, default: str = "") -> str:
 
 
 def get_frontend_public_url() -> str:
+    _refresh_dotenv_if_modified()
     raw = _env_value("FRONTEND_PUBLIC_URL", DEFAULT_FRONTEND_PUBLIC_URL)
     return (raw or DEFAULT_FRONTEND_PUBLIC_URL).rstrip("/")
 
@@ -31,6 +54,7 @@ def build_password_reset_url(reset_token: str) -> str:
 
 
 def _get_smtp_settings() -> dict:
+    _refresh_dotenv_if_modified()
     host = _env_value("SMTP_HOST", DEFAULT_SMTP_HOST) or DEFAULT_SMTP_HOST
     raw_port = _env_value("SMTP_PORT", str(DEFAULT_SMTP_PORT))
     try:
@@ -156,12 +180,21 @@ def build_password_reset_email(
     return msg
 
 
-def _sanitize_smtp_error(error: Exception, settings: dict) -> str:
+def _sanitize_smtp_error(
+    error: Exception,
+    settings: dict,
+    recipient_email: str | None = None,
+    reset_url: str | None = None,
+) -> str:
     text = redact_secrets(str(error) or type(error).__name__)
-    for secret_key in ("password", "username"):
-        secret_val = settings.get(secret_key)
-        if secret_val and secret_key == "password":
-            text = text.replace(secret_val, "[REDACTED]")
+    for sensitive in (
+        settings.get("password"),
+        settings.get("username"),
+        recipient_email,
+        reset_url,
+    ):
+        if sensitive:
+            text = text.replace(sensitive, "[REDACTED]")
     return text
 
 
@@ -171,7 +204,7 @@ def send_password_reset_email(
     recipient_name: str | None = None,
     expiry_minutes: int = 15,
 ) -> None:
-    """Deliver a password reset link email over Gmail SMTP (STARTTLS on port 587)."""
+    """Deliver a password reset link email over Gmail SMTP (STARTTLS on 587 or SSL on 465)."""
 
     settings = _get_smtp_settings()
     msg = build_password_reset_email(
@@ -183,12 +216,23 @@ def send_password_reset_email(
     )
 
     try:
-        with smtplib.SMTP(settings["host"], settings["port"], timeout=15) as server:
-            server.ehlo()
-            server.starttls()
-            server.ehlo()
-            server.login(settings["username"], settings["password"])
-            server.send_message(msg)
+        if settings["port"] == 465:
+            with smtplib.SMTP_SSL(settings["host"], settings["port"], timeout=15) as server:
+                server.ehlo()
+                server.login(settings["username"], settings["password"])
+                server.send_message(msg)
+        else:
+            with smtplib.SMTP(settings["host"], settings["port"], timeout=15) as server:
+                server.ehlo()
+                server.starttls()
+                server.ehlo()
+                server.login(settings["username"], settings["password"])
+                server.send_message(msg)
     except Exception as error:
-        safe_detail = _sanitize_smtp_error(error, settings)
+        safe_detail = _sanitize_smtp_error(
+            error,
+            settings,
+            recipient_email=recipient_email,
+            reset_url=reset_url,
+        )
         raise EmailDeliveryError(f"Failed to send password reset email: {safe_detail}") from error

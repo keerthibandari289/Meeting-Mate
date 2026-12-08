@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta, timezone as dt_timezone
 import hashlib
+import logging
 import secrets
 import sqlite3
 
@@ -10,11 +11,14 @@ from app.email_service import (
     build_password_reset_url,
     send_password_reset_email,
 )
+from app.groq_client import redact_secrets
 from app.user_repository import (
     _validate_email,
     get_user_auth_record_by_email,
     update_user_password_and_revoke_sessions,
 )
+
+logger = logging.getLogger(__name__)
 
 RESET_TOKEN_BYTES = 32
 RESET_TOKEN_TTL_SECONDS = 15 * 60
@@ -120,14 +124,19 @@ def request_password_reset(email: str) -> dict:
     reset_url = build_password_reset_url(raw_token)
     try:
         send_password_reset_email(
-            recipient_email=user["email"],
+            recipient_email=user["email"].strip(),
             reset_url=reset_url,
             recipient_name=user.get("name"),
             expiry_minutes=RESET_TOKEN_TTL_SECONDS // 60,
         )
-    except EmailDeliveryError:
+    except EmailDeliveryError as error:
         _invalidate_token_by_id(token_row_id)
-        raise
+        safe_detail = redact_secrets(str(error)).replace(raw_token, "[REDACTED]")
+        logger.warning(
+            "Password reset email delivery failed for user_id=%s: %s",
+            user["id"],
+            safe_detail,
+        )
 
     return {"message": GENERIC_RESET_REQUEST_MESSAGE}
 
