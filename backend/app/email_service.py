@@ -53,33 +53,24 @@ def build_password_reset_url(reset_token: str) -> str:
     return f"{base_url}/reset-password?token={encoded_token}"
 
 
-def _get_smtp_settings() -> dict:
+def _get_resend_settings() -> dict:
     _refresh_dotenv_if_modified()
-    host = _env_value("SMTP_HOST", DEFAULT_SMTP_HOST) or DEFAULT_SMTP_HOST
-    raw_port = _env_value("SMTP_PORT", str(DEFAULT_SMTP_PORT))
-    try:
-        port = int(raw_port)
-    except ValueError as error:
-        raise EmailDeliveryError("SMTP_PORT must be a valid integer port number.") from error
 
-    username = _env_value("SMTP_USERNAME") or _env_value("SMTP_EMAIL")
-    password = _env_value("SMTP_PASSWORD") or _env_value("SMTP_APP_PASSWORD")
-    email_from = _env_value("EMAIL_FROM") or (f"Meeting Mate <{username}>" if username else "")
+    api_key = _env_value("RESEND_API_KEY")
+    email_from = _env_value(
+        "EMAIL_FROM",
+        "Meeting Mate <onboarding@resend.dev>"
+    )
 
-    if not username or not password:
+    if not api_key:
         raise EmailDeliveryError(
-            "Email service is not configured. Set SMTP_USERNAME and SMTP_PASSWORD in backend/.env."
+            "Email service is not configured. Set RESEND_API_KEY in Render."
         )
 
     return {
-        "host": host,
-        "port": port,
-        "username": username,
-        "password": password,
-        "email_from": email_from or username,
+        "api_key": api_key,
+        "email_from": email_from,
     }
-
-
 def build_password_reset_email(
     recipient_email: str,
     reset_url: str,
@@ -180,23 +171,23 @@ def build_password_reset_email(
     return msg
 
 
-def _sanitize_smtp_error(
+def _sanitize_resend_error(
     error: Exception,
     settings: dict,
     recipient_email: str | None = None,
     reset_url: str | None = None,
 ) -> str:
     text = redact_secrets(str(error) or type(error).__name__)
+
     for sensitive in (
-        settings.get("password"),
-        settings.get("username"),
+        settings.get("api_key"),
         recipient_email,
         reset_url,
     ):
         if sensitive:
             text = text.replace(sensitive, "[REDACTED]")
-    return text
 
+    return text
 
 def send_password_reset_email(
     recipient_email: str,
@@ -204,9 +195,10 @@ def send_password_reset_email(
     recipient_name: str | None = None,
     expiry_minutes: int = 15,
 ) -> None:
-    """Deliver a password reset link email over Gmail SMTP (STARTTLS on 587 or SSL on 465)."""
+    """Send a Meeting Mate password-reset email using Resend."""
 
-    settings = _get_smtp_settings()
+    settings = _get_resend_settings()
+
     msg = build_password_reset_email(
         recipient_email=recipient_email,
         reset_url=reset_url,
@@ -215,24 +207,41 @@ def send_password_reset_email(
         email_from=settings["email_from"],
     )
 
+    plain_part = msg.get_body(preferencelist=("plain",))
+    html_part = msg.get_body(preferencelist=("html",))
+
+    payload = {
+        "from": settings["email_from"],
+        "to": [recipient_email],
+        "subject": msg["Subject"],
+        "text": plain_part.get_content() if plain_part else "",
+        "html": html_part.get_content() if html_part else "",
+    }
+
+    request = Request(
+        "https://api.resend.com/emails",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {settings['api_key']}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+
     try:
-        if settings["port"] == 465:
-            with smtplib.SMTP_SSL(settings["host"], settings["port"], timeout=15) as server:
-                server.ehlo()
-                server.login(settings["username"], settings["password"])
-                server.send_message(msg)
-        else:
-            with smtplib.SMTP(settings["host"], settings["port"], timeout=15) as server:
-                server.ehlo()
-                server.starttls()
-                server.ehlo()
-                server.login(settings["username"], settings["password"])
-                server.send_message(msg)
-    except Exception as error:
-        safe_detail = _sanitize_smtp_error(
+        with urlopen(request, timeout=20) as response:
+            if response.status not in (200, 201):
+                raise EmailDeliveryError(
+                    f"Resend returned unexpected HTTP status: {response.status}"
+                )
+
+    except (HTTPError, URLError, TimeoutError, OSError) as error:
+        safe_detail = _sanitize_resend_error(
             error,
             settings,
             recipient_email=recipient_email,
             reset_url=reset_url,
         )
-        raise EmailDeliveryError(f"Failed to send password reset email: {safe_detail}") from error
+        raise EmailDeliveryError(
+            f"Failed to send password reset email through Resend: {safe_detail}"
+        ) from error
