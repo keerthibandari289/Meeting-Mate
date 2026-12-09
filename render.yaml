@@ -10,11 +10,7 @@ services:
     # require persistent storage on Render; ephemeral filesystems wipe data on restart/redeploy.
     # Also note: audio normalization/duration probing requires ffmpeg and ffprobe on PATH
     # (use a Docker runtime with ffmpeg installed or install a static ffmpeg build in buildCommand if needed).
-    disk:
-      name: meeting-mate-data
-      mountPath: /opt/render/project/src/backend/data
-      sizeGB: 5
-    envVars:
+        envVars:
       - key: APP_ENV
         value: production
       - key: PYTHON_VERSION
