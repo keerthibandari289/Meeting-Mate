@@ -1,3 +1,6 @@
+import json
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 import html
 import os
 from pathlib import Path
