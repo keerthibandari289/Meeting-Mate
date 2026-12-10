@@ -9,14 +9,13 @@ import { RouteErrorBoundary } from './RouteErrorBoundary'
 const Analytics = lazy(() => import('../pages/Analytics'))
 const Calendar = lazy(() => import('../pages/Calendar'))
 const Dashboard = lazy(() => import('../pages/Dashboard'))
-const ForgotPassword = lazy(() => import('../pages/ForgotPassword'))
 const Login = lazy(() => import('../pages/Login'))
 const MeetingDetails = lazy(() => import('../pages/MeetingDetails'))
 const Meetings = lazy(() => import('../pages/Meetings'))
 const Notifications = lazy(() => import('../pages/Notifications'))
 const Register = lazy(() => import('../pages/Register'))
-const ResetPassword = lazy(() => import('../pages/ResetPassword'))
 const Settings = lazy(() => import('../pages/Settings'))
+const UpdatePassword = lazy(() => import('../pages/UpdatePassword'))
 const UploadMeeting = lazy(() => import('../pages/UploadMeeting'))
 
 export function AppRoutes() {
@@ -27,9 +26,8 @@ export function AppRoutes() {
           <Route element={<PublicOnlyRoute />}>
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            <Route path="/forgot-password" element={<ForgotPassword />} />
-            <Route path="/reset-password" element={<ResetPassword />} />
           </Route>
+          <Route path="/update-password" element={<UpdatePassword />} />
 
           {/* Publicly viewable workspace routes (zero private data when unauthenticated; real user data when signed in) */}
           <Route element={<AppLayout />}>

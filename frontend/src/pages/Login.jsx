@@ -19,7 +19,11 @@ export default function Login() {
     fromLocation?.pathname && fromLocation.pathname !== '/login'
       ? `${fromLocation.pathname}${fromLocation.search || ''}`
       : '/dashboard'
-  const statusBannerKey = location.state?.resetMessage || location.state?.verifiedMessage || ''
+  const statusBannerKey =
+    location.state?.statusMessage ||
+    location.state?.resetMessage ||
+    location.state?.verifiedMessage ||
+    ''
 
   const [email, setEmail] = useState(() => location.state?.prefillEmail || '')
   const [password, setPassword] = useState('')
@@ -80,7 +84,7 @@ export default function Login() {
           className="mb-4 flex items-start gap-2.5 rounded-xl border border-emerald-400/35 bg-emerald-500/12 px-3.5 py-3 text-xs font-medium text-emerald-200"
         >
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
-          <span>{t(statusBannerKey)}</span>
+          <span>{t(statusBannerKey, { defaultValue: statusBannerKey })}</span>
         </div>
       )}
 
@@ -147,10 +151,10 @@ export default function Login() {
           </label>
 
           <Link
-            to="/forgot-password"
+            to="/update-password"
             className="text-xs font-semibold text-cyan-300 transition-colors hover:text-cyan-200 hover:underline"
           >
-            {t('auth.login.forgotPasswordLink')}
+            {t('settings.security.updatePasswordButton', { defaultValue: 'Update Password' })}
           </Link>
         </div>
 

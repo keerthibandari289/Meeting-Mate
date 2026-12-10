@@ -36,8 +36,7 @@ before(async () => {
         export { authService } from './src/services/authService.js'
         export { default as Register } from './src/pages/Register.jsx'
         export { default as Login } from './src/pages/Login.jsx'
-        export { default as ForgotPassword } from './src/pages/ForgotPassword.jsx'
-        export { default as ResetPassword } from './src/pages/ResetPassword.jsx'
+        export { default as UpdatePassword } from './src/pages/UpdatePassword.jsx'
         export { AccountSecurityCard } from './src/components/settings/AccountSecurityCard.jsx'
       `,
       resolveDir: 'D:/meeting/frontend',
@@ -78,87 +77,83 @@ function renderPage(Component, initialEntry = '/') {
   )
 }
 
-test('Register page renders Name, Work Email, Preferred Language, Password & Confirm Password with zero phone or OTP fields', () => {
+test('Register page renders Name, Work Email, optional Mobile Number, Preferred Language, Password & Confirm Password', () => {
   const html = renderPage(bundleMod.Register, '/register')
 
   assert.match(html, /id="register-name"/)
   assert.match(html, /id="register-email"/)
+  assert.match(html, /id="register-mobile"/)
   assert.match(html, /id="register-language"/)
   assert.match(html, /id="register-password"/)
   assert.match(html, /id="register-confirm-password"/)
   assert.match(html, /Create account/)
 
-  assert.doesNotMatch(html, /register-mobile/i)
   assert.doesNotMatch(html, /register-otp/i)
-  assert.doesNotMatch(html, /type="tel"/)
+  assert.doesNotMatch(html, /Forgot Password/i)
   assert.doesNotMatch(html, /SMS/i)
 })
 
-test('Login page renders Email, Password, Remember Me, Forgot Password link, Create Account link & reset banner', () => {
+test('Login page renders Email, Password, Remember Me, Update Password link & Create Account link with zero Forgot Password link', () => {
   const html = renderPage(bundleMod.Login, {
     pathname: '/login',
-    state: { resetMessage: 'auth.forgotPassword.resetSuccess' },
+    state: { statusMessage: 'auth.forgotPassword.resetSuccess' },
   })
 
   assert.match(html, /id="login-email"/)
   assert.match(html, /id="login-password"/)
   assert.match(html, /id="login-remember-me"/)
-  assert.match(html, /href="\/forgot-password"/)
-  assert.match(html, /Forgot password\?/)
+  assert.match(html, /href="\/update-password"/)
+  assert.match(html, /Update password|Update Password/)
   assert.match(html, /href="\/register"/)
   assert.match(html, /Password updated successfully\. Sign in with your new password\./)
+  assert.doesNotMatch(html, /href="\/forgot-password"/)
+  assert.doesNotMatch(html, /Forgot password\?/i)
 })
 
-test('ForgotPassword page renders email reset link request form and sign-in return link', () => {
-  const html = renderPage(bundleMod.ForgotPassword, '/forgot-password')
+test('UpdatePassword page renders Registered Email, Current Password, New Password, Confirm New Password and redirects to /login', () => {
+  const html = renderPage(bundleMod.UpdatePassword, '/update-password')
 
-  assert.match(html, /Reset your password/)
-  assert.match(html, /id="forgot-email"/)
-  assert.match(html, /Send reset link/)
+  assert.match(html, /id="update-email"/)
+  assert.match(html, /id="update-current-password"/)
+  assert.match(html, /id="update-new-password"/)
+  assert.match(html, /id="update-confirm-password"/)
+  assert.match(html, /Update password|Update Password/)
   assert.match(html, /href="\/login"/)
-  assert.match(html, /Back to sign in/)
-})
 
-test('ResetPassword page handles missing/invalid token CTA and token validation state cleanly', () => {
-  const missingTokenHtml = renderPage(bundleMod.ResetPassword, '/reset-password')
-  assert.match(missingTokenHtml, /This password reset link is invalid or has expired\./)
-  assert.match(missingTokenHtml, /href="\/forgot-password"/)
-  assert.match(missingTokenHtml, /Request a new reset link/)
-  assert.match(missingTokenHtml, /href="\/login"/)
-
-  const validatingHtml = renderPage(bundleMod.ResetPassword, '/reset-password?token=secure-token-123')
-  assert.match(validatingHtml, /Validating password reset link\.\.\./)
-})
-
-test('ResetPassword source validates token on mount and redirects to /login on success without auto-login', () => {
-  const source = fs.readFileSync('D:/meeting/frontend/src/pages/ResetPassword.jsx', 'utf8')
-  assert.match(source, /authService\.validateResetToken/)
-  assert.match(source, /authService\.resetPassword/)
+  const source = fs.readFileSync('D:/meeting/frontend/src/pages/UpdatePassword.jsx', 'utf8')
+  assert.match(source, /authService\.updatePassword/)
   assert.match(source, /navigate\('\/login'/)
-  assert.match(source, /resetMessage:\s*'auth\.forgotPassword\.resetSuccess'/)
-  assert.doesNotMatch(source, /applySessionFromAuthResponse/)
+  assert.match(source, /logout\(\)/)
 })
 
-test('AccountSecurityCard preserves Update Password UI and removes mobile OTP controls', () => {
+test('AccountSecurityCard renders Update Password form cleanly with zero Recovery Mobile Number UI', () => {
   const html = renderPage(bundleMod.AccountSecurityCard, '/settings')
 
   assert.match(html, /Update Password/)
+  assert.match(html, /id="settings-current-password"/)
   assert.match(html, /id="settings-new-password"/)
   assert.match(html, /id="settings-confirm-password"/)
   assert.match(html, /Update password/)
 
-  assert.doesNotMatch(html, /settings-mobile/i)
-  assert.doesNotMatch(html, /Send SMS Code/i)
+  assert.doesNotMatch(html, /Recovery Mobile/i)
+  assert.doesNotMatch(html, /settings-recovery-mobile/i)
+  assert.doesNotMatch(html, /Save mobile number/i)
+  assert.doesNotMatch(html, /Forgot Password/i)
+  assert.doesNotMatch(html, /OTP/i)
 })
 
-test('AppRoutes exposes /forgot-password & /reset-password and omits /verify-otp', () => {
+test('AppRoutes exposes /login, /register, /update-password, /settings and omits /forgot-password, /reset-password, and /verify-otp', () => {
   const routesSource = fs.readFileSync('D:/meeting/frontend/src/routes/AppRoutes.jsx', 'utf8')
-  assert.match(routesSource, /path="\/forgot-password"/)
-  assert.match(routesSource, /path="\/reset-password"/)
+  assert.match(routesSource, /path="\/login"/)
+  assert.match(routesSource, /path="\/register"/)
+  assert.match(routesSource, /path="\/update-password"/)
+  assert.match(routesSource, /path="\/settings"/)
+  assert.doesNotMatch(routesSource, /\/forgot-password/)
+  assert.doesNotMatch(routesSource, /\/reset-password/)
   assert.doesNotMatch(routesSource, /\/verify-otp/)
 })
 
-test('authService sends email-only registration and reset-link payloads with zero mobile OTP methods', async () => {
+test('authService supports register, updatePassword, setAccountPassword cleanly without recovery-mobile or OTP helpers', async () => {
   const { api, authService } = bundleMod
   const calls = []
   const originalAdapter = api.defaults.adapter
@@ -179,10 +174,15 @@ test('authService sends email-only registration and reset-link payloads with zer
   }
 
   try {
-    assert.equal('verifyRegistrationOtp' in authService, false)
-    assert.equal('resendRegistrationOtp' in authService, false)
-    assert.equal('sendAccountMobileOtp' in authService, false)
-    assert.equal('verifyAccountMobileOtp' in authService, false)
+    assert.equal('getMobileStatus' in authService, false)
+    assert.equal('updateMobileNumber' in authService, false)
+    assert.equal('forgotPassword' in authService, false)
+    assert.equal('validateResetToken' in authService, false)
+    assert.equal('resetPassword' in authService, false)
+    assert.equal('sendForgotPasswordOtp' in authService, false)
+    assert.equal('verifyForgotPasswordOtp' in authService, false)
+    assert.equal('validateOtpResetToken' in authService, false)
+    assert.equal('resetPasswordWithOtp' in authService, false)
 
     await authService.register({
       name: 'Keerthi',
@@ -192,86 +192,54 @@ test('authService sends email-only registration and reset-link payloads with zer
       preferred_language: 'te',
       timezone: 'Asia/Kolkata',
     })
-    await authService.forgotPassword({ email: 'keerthi@example.com' })
-    await authService.validateResetToken({ token: 'tok-abc' })
-    await authService.resetPassword({
-      token: 'tok-abc',
-      new_password: 'NewPassword456!',
-      confirm_password: 'NewPassword456!',
+    await authService.register({
+      name: 'Keerthi Mobile',
+      email: 'keerthi.m@example.com',
+      password: 'StrongPassword123!',
+      confirm_password: 'StrongPassword123!',
+      preferred_language: 'en',
+      timezone: 'UTC',
+      mobile_number: '+919876543210',
     })
-    await authService.setAccountPassword({
-      current_password: 'NewPassword456!',
+    await authService.updatePassword({
+      email: 'keerthi@example.com',
+      current_password: 'StrongPassword123!',
       new_password: 'UpdatedPassword789!',
       confirm_password: 'UpdatedPassword789!',
     })
+    await authService.setAccountPassword({
+      current_password: 'UpdatedPassword789!',
+      new_password: 'EvenNewerPassword999!',
+      confirm_password: 'EvenNewerPassword999!',
+    })
 
-    assert.equal(calls.length, 5)
+    assert.equal(calls.length, 4)
     assert.equal(calls[0].url, '/auth/register')
     assert.equal('mobile_number' in calls[0].data, false)
-    assert.deepEqual(calls[1], {
-      method: 'POST',
-      url: '/auth/forgot-password',
-      params: undefined,
-      data: { email: 'keerthi@example.com' },
-    })
+    assert.equal(calls[1].url, '/auth/register')
+    assert.equal(calls[1].data.mobile_number, '+919876543210')
     assert.deepEqual(calls[2], {
-      method: 'GET',
-      url: '/auth/reset-password/validate',
-      params: { token: 'tok-abc' },
-      data: null,
+      method: 'POST',
+      url: '/auth/password/update',
+      params: undefined,
+      data: {
+        email: 'keerthi@example.com',
+        current_password: 'StrongPassword123!',
+        new_password: 'UpdatedPassword789!',
+        confirm_password: 'UpdatedPassword789!',
+      },
     })
     assert.deepEqual(calls[3], {
       method: 'POST',
-      url: '/auth/reset-password',
+      url: '/auth/password/set',
       params: undefined,
       data: {
-        token: 'tok-abc',
-        new_password: 'NewPassword456!',
-        confirm_password: 'NewPassword456!',
+        new_password: 'EvenNewerPassword999!',
+        confirm_password: 'EvenNewerPassword999!',
+        current_password: 'UpdatedPassword789!',
       },
     })
-    assert.equal(calls[4].url, '/auth/password/set')
   } finally {
     api.defaults.adapter = originalAdapter
   }
-})
-
-test('ForgotPassword enforces resend cooldown countdown, disabled button state, and Resend reset link transition', () => {
-  const forgotSrc = fs.readFileSync('D:/meeting/frontend/src/pages/ForgotPassword.jsx', 'utf8')
-  assert.match(forgotSrc, /DEFAULT_RESET_COOLDOWN_SECONDS\s*=\s*60/)
-  assert.match(forgotSrc, /setInterval/)
-  assert.match(forgotSrc, /disabled=\{submitting \|\| isCoolingDown\}/)
-  assert.match(forgotSrc, /status === 429/)
-  assert.match(forgotSrc, /auth\.forgotPassword\.resendLinkIn/)
-  assert.match(forgotSrc, /auth\.forgotPassword\.resendAvailableIn/)
-  assert.match(forgotSrc, /auth\.forgotPassword\.resendLinkSubmit/)
-
-  // Simulate active cooldown persisted across page refresh
-  globalThis.sessionStorage.setItem(
-    'mm_forgot_password_cooldown',
-    JSON.stringify({
-      email: 'keerthi@example.com',
-      cooldownUntilMs: Date.now() + 45 * 1000,
-    }),
-  )
-  const activeHtml = renderPage(bundleMod.ForgotPassword, '/forgot-password')
-  assert.match(activeHtml, /value="keerthi@example\.com"/)
-  assert.match(activeHtml, /Resend available in 4[45] seconds/)
-  assert.match(activeHtml, /Resend link in 4[45]s/)
-  assert.match(activeHtml, /disabled=""/)
-
-  // Simulate finished cooldown -> button enabled and reads "Resend reset link"
-  globalThis.sessionStorage.setItem(
-    'mm_forgot_password_cooldown',
-    JSON.stringify({
-      email: 'keerthi@example.com',
-      cooldownUntilMs: Date.now() - 2000,
-    }),
-  )
-  const expiredHtml = renderPage(bundleMod.ForgotPassword, '/forgot-password')
-  assert.match(expiredHtml, /Resend reset link/)
-  assert.doesNotMatch(expiredHtml, /Resend available in/)
-  assert.doesNotMatch(expiredHtml, /disabled=""/)
-
-  globalThis.sessionStorage.removeItem('mm_forgot_password_cooldown')
 })

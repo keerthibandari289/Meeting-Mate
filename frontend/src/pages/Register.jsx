@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { AlertCircle, ArrowRight, Globe, Lock, Mail, User } from 'lucide-react'
+import { AlertCircle, ArrowRight, Globe, Lock, Mail, Phone, User } from 'lucide-react'
 import { Button } from '../components/common/Button'
 import { InputField } from '../components/common/InputField'
 import { AuthLayout } from '../components/layout/AuthLayout'
 import { useLanguage } from '../context/LanguageContext'
 import { useAuth } from '../hooks/useAuth'
-import { isValidEmail, validatePasswordStrength } from '../utils/authValidation'
+import { isValidEmail, isValidMobileNumber, validatePasswordStrength } from '../utils/authValidation'
 import { parseApiError } from '../utils/errorUtils'
 
 function detectBrowserTimezone() {
@@ -24,6 +24,7 @@ export default function Register() {
 
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+  const [mobileNumber, setMobileNumber] = useState('')
   const [preferredLanguage, setPreferredLanguage] = useState(() => uiLanguage || 'en')
   const [timezone] = useState(() => detectBrowserTimezone())
   const [password, setPassword] = useState('')
@@ -40,6 +41,9 @@ export default function Register() {
     }
     if (!isValidEmail(email)) {
       errors.email = 'auth.register.invalidEmail'
+    }
+    if (mobileNumber.trim() && !isValidMobileNumber(mobileNumber)) {
+      errors.mobileNumber = 'Enter a valid mobile number (10 to 15 digits).'
     }
     const pwError = validatePasswordStrength(password)
     if (pwError) {
@@ -66,6 +70,7 @@ export default function Register() {
         confirm_password: confirmPassword,
         preferred_language: preferredLanguage,
         timezone,
+        mobile_number: mobileNumber.trim(),
       })
       navigate('/dashboard', { replace: true })
     } catch (error) {
@@ -116,6 +121,23 @@ export default function Register() {
           onChange={(e) => setEmail(e.target.value)}
           error={fieldErrors.email ? t(fieldErrors.email) : ''}
           required
+        />
+
+        <InputField
+          id="register-mobile"
+          label={t('auth.register.mobileOptionalLabel', {
+            defaultValue: 'Mobile number (optional)',
+          })}
+          type="tel"
+          autoComplete="tel"
+          placeholder="+91 98765 43210"
+          hint={t('auth.register.mobileOptionalHint', {
+            defaultValue: 'Optional mobile number for your profile.',
+          })}
+          icon={Phone}
+          value={mobileNumber}
+          onChange={(e) => setMobileNumber(e.target.value)}
+          error={fieldErrors.mobileNumber || ''}
         />
 
         <div className="space-y-1.5">

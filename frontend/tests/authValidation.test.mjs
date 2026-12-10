@@ -2,7 +2,12 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 
 import en from '../src/i18n/locales/en.js'
-import { isValidEmail, validatePasswordStrength } from '../src/utils/authValidation.js'
+import {
+  isValidEmail,
+  isValidMobileNumber,
+  normalizeMobileNumber,
+  validatePasswordStrength,
+} from '../src/utils/authValidation.js'
 import {
   clearAuthSession,
   getAccessToken,
@@ -10,10 +15,16 @@ import {
   setAuthSession,
 } from '../src/utils/tokenStorage.js'
 
-test('isValidEmail validates basic email formats', () => {
+test('isValidEmail and isValidMobileNumber validate formats cleanly', () => {
   assert.equal(isValidEmail('keerthi@company.com'), true)
   assert.equal(isValidEmail('bad-email'), false)
   assert.equal(isValidEmail(''), false)
+
+  assert.equal(normalizeMobileNumber(' +91 98765-43210 '), '+919876543210')
+  assert.equal(isValidMobileNumber('+91 98765-43210'), true)
+  assert.equal(isValidMobileNumber('9876543210'), true)
+  assert.equal(isValidMobileNumber('12345'), false)
+  assert.equal(isValidMobileNumber('abc'), false)
 })
 
 test('validatePasswordStrength enforces 8 chars min and 72 bytes max', () => {

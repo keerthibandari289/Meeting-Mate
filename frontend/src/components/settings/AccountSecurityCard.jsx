@@ -31,7 +31,7 @@ export function AccountSecurityCard() {
     setPasswordError('')
     setPasswordSuccess('')
 
-    if (user?.has_password && !currentPassword) {
+    if (user?.has_password !== false && !currentPassword) {
       setPasswordError(t('auth.login.missingPassword'))
       return
     }
@@ -50,7 +50,7 @@ export function AccountSecurityCard() {
       const authResponse = await authService.setAccountPassword({
         new_password: newPassword,
         confirm_password: confirmPassword,
-        current_password: user?.has_password ? currentPassword : null,
+        current_password: user?.has_password !== false ? currentPassword : null,
       })
       applySessionFromAuthResponse(authResponse)
       setCurrentPassword('')
@@ -109,7 +109,7 @@ export function AccountSecurityCard() {
       )}
 
       <form onSubmit={handleUpdatePassword} noValidate className="space-y-4">
-        {user?.has_password && (
+        {user?.has_password !== false && (
           <InputField
             id="settings-current-password"
             label={t('settings.security.currentPasswordLabel')}
@@ -119,6 +119,7 @@ export function AccountSecurityCard() {
             icon={Lock}
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
+            required
           />
         )}
 

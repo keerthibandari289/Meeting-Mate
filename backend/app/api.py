@@ -157,6 +157,7 @@ from app.schemas import (
     NotificationListResponse,
     NotificationReadAllResponse,
     NotificationRecord,
+    PasswordUpdateByCredentialsRequest,
     ProcessingStatusResponse,
     ReminderCreateRequest,
     ReminderListResponse,
@@ -661,6 +662,7 @@ def create_app(
             timezone=payload.timezone,
             password_hash=pw_hash,
             email_verified=1,
+            mobile_number=payload.mobile_number,
         )
         token, expires_in = create_access_token(
             user["id"],
@@ -738,6 +740,34 @@ def create_app(
             confirm_password=payload.confirm_password,
         )
         return GenericMessageResponse(**result)
+
+    @api.post(
+        "/auth/password/update",
+        response_model=GenericMessageResponse,
+        tags=["Auth"],
+    )
+    def update_password_by_credentials_endpoint(payload: PasswordUpdateByCredentialsRequest):
+        if payload.new_password != payload.confirm_password:
+            raise ValidationError("New passwords do not match.")
+
+        try:
+            auth_user = get_user_auth_record_by_email(payload.email)
+        except ValidationError as error:
+            raise AuthenticationError("Invalid email or current password.") from error
+
+        existing_hash = auth_user.get("password_hash") if auth_user else None
+        if (
+            auth_user is None
+            or not existing_hash
+            or not verify_password(payload.current_password, existing_hash)
+        ):
+            raise AuthenticationError("Invalid email or current password.")
+
+        pw_hash = hash_password(payload.new_password)
+        update_user_password_and_revoke_sessions(auth_user["id"], pw_hash)
+        return GenericMessageResponse(
+            message="Password updated successfully. Sign in with your new password."
+        )
 
     @api.post(
         "/auth/password/set",
@@ -1429,6 +1459,7 @@ def create_app(
             email=payload.email,
             preferred_language=payload.preferred_language,
             timezone=payload.timezone,
+            mobile_number=payload.mobile_number,
         )
         return UserRecord(**user)
 

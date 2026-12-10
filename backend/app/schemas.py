@@ -208,6 +208,7 @@ class UserProfileUpdateRequest(BaseModel):
     email: Optional[str] = None
     preferred_language: Optional[str] = None
     timezone: Optional[str] = None
+    mobile_number: Optional[str] = Field(default=None, max_length=24)
 
 
 class UserLanguageUpdateRequest(BaseModel):
@@ -574,6 +575,7 @@ class AuthRegisterRequest(BaseModel):
     confirm_password: Optional[str] = Field(default=None, min_length=8, max_length=72)
     preferred_language: str = Field(default="en", min_length=2, max_length=5)
     timezone: str = Field(default="UTC", min_length=1)
+    mobile_number: Optional[str] = Field(default=None, max_length=24)
 
 
 class AuthLoginRequest(BaseModel):
@@ -617,6 +619,13 @@ class AccountPasswordSetRequest(BaseModel):
     new_password: str = Field(..., min_length=8, max_length=72)
     confirm_password: Optional[str] = Field(default=None, min_length=8, max_length=72)
     current_password: Optional[str] = None
+
+
+class PasswordUpdateByCredentialsRequest(BaseModel):
+    email: str = Field(..., min_length=3)
+    current_password: str = Field(..., min_length=1)
+    new_password: str = Field(..., min_length=8, max_length=72)
+    confirm_password: str = Field(..., min_length=8, max_length=72)
 
 
 class AssistantChatRequest(BaseModel):
